@@ -1425,78 +1425,101 @@
             </div>
         </div>
 
-        <!-- 🚨 1.10.5 긴급 버그 패치 업데이트 1회성 긴급공지 모달 (끝까지 스크롤해야 닫기 등장) -->
+        <!-- 🚨 1.11.5 중간 업데이트 긴급 소식 + 도감 시스템 공지 모달 (끝까지 스크롤해야 닫기 등장) -->
         <div id="urgentNotice1105Modal" class="screen" style="display:none; background:rgba(0,0,0,0.94); z-index:2850; flex-direction:column; justify-content:center; align-items:center; backdrop-filter:blur(6px);">
-            <div style="background:linear-gradient(180deg, #2b0912 0%, #0d1018 100%); border:4px solid #ff2a55; border-radius:20px; width:92%; max-width:820px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 0 60px rgba(255,42,85,0.55), 0 0 30px rgba(241,196,15,0.25);">
-                <!-- 상단 긴급 헤더 띠 -->
-                <div style="background:linear-gradient(90deg, #b71c1c, #ff1744, #d84315); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #ffdf22;">
+            <div style="background:linear-gradient(180deg, #1b1030 0%, #0b101d 100%); border:4px solid #ffdf22; border-radius:20px; width:92%; max-width:850px; overflow:hidden; display:flex; flex-direction:column; box-shadow:0 0 60px rgba(241,196,15,0.45), 0 0 35px rgba(0,229,255,0.28);">
+                <!-- 상단 헤더 띠 -->
+                <div style="background:linear-gradient(90deg, #b85d00, #f39c12, #8e44ad); padding:14px 24px; display:flex; justify-content:space-between; align-items:center; border-bottom:3px solid #ffdf22;">
                     <div style="display:flex; align-items:center; gap:10px;">
-                        <span style="background:#ffdf22; color:#000; font-weight:900; font-size:0.86rem; padding:3px 10px; border-radius:6px; letter-spacing:1px; animation:blink 1.2s infinite;">URGENT PATCH</span>
-                        <span style="color:#fff; font-weight:900; font-size:1.55rem; text-shadow:1px 1px 4px #000;">🚨 1.10.5 긴급 버그 패치 업데이트 공지</span>
+                        <span style="background:#ffdf22; color:#000; font-weight:900; font-size:0.86rem; padding:3px 10px; border-radius:6px; letter-spacing:1px; animation:blink 1.2s infinite;">UPDATE 1.11.5</span>
+                        <span style="color:#fff; font-weight:900; font-size:1.48rem; text-shadow:1px 1px 4px #000;">🚨 1.11.5 긴급 소식 + 도감 시스템 추가!</span>
                     </div>
-                    <span style="color:#fff3cd; font-size:0.88rem; font-weight:bold;">※ 최초 1회 필수 확인</span>
+                    <span style="color:#fff8dc; font-size:0.88rem; font-weight:bold;">※ 끝까지 읽어야 닫기 가능</span>
                 </div>
 
                 <!-- 스크롤 본문 영역 -->
-                <div id="urgentNotice1105Body" onscroll="window.checkUrgentNotice1105Scroll()" style="padding:22px 26px; max-height:400px; overflow-y:auto; text-align:left; color:#ecf0f1; font-size:1.02rem; line-height:1.78; word-break:keep-all; background:rgba(10,12,20,0.92);">
-                    <div style="background:rgba(255,42,85,0.14); border:1.5px solid #ff5252; border-radius:12px; padding:14px 16px; margin-bottom:18px; color:#ffe6ea;">
-                        안녕하세요, <b style="color:#ffdf22;">렌 모래시계 FPS</b> 개발자입니다.<br>
-                        유저 여러분이 보다 안전하고 쾌적한 환경에서 시즌 2를 맞이하실 수 있도록 <b>1.10.5 긴급 보안 및 버그 패치</b>를 즉시 적용하였습니다. 아래 핵심 변경 사항을 꼭 끝까지 확인해 주세요!
+                <div id="urgentNotice1105Body" onscroll="window.checkUrgentNotice1105Scroll()" style="padding:22px 26px; max-height:420px; overflow-y:auto; text-align:left; color:#ecf0f1; font-size:1.01rem; line-height:1.8; word-break:keep-all; background:rgba(9,13,24,0.95);">
+
+                    <!-- 1. 경!축! 깃허브 공식 서버 이전 -->
+                    <div style="background:linear-gradient(135deg, rgba(46,204,113,0.18), rgba(0,229,255,0.12)); border:2.5px solid #2ecc71; border-radius:14px; padding:18px 20px; margin-bottom:18px; box-shadow:0 0 22px rgba(46,204,113,0.2);">
+                        <h3 style="color:#2ecc71; margin:0 0 10px 0; font-size:1.35rem; text-shadow:0 0 10px rgba(46,204,113,0.4);">🎉 경! 축! 공식 웹 배포 사이트 [GitHub] 연결 완료!!</h3>
+                        드디어 <b style="color:#ffdf22;">렌 모래시계 FPS</b>가 <b>빠르고 실속 있게</b>, <b>오른쪽 아래 화면을 가리던 배너 마크 없이</b>, 그리고 매달 신경 쓰이던 <b>포인트(크레딧) 제한 없이</b> 넉넉하게 업데이트할 수 있는 공식 웹 배포 사이트 <b style="color:#00ffff;">깃허브(GitHub Pages)</b>에 성공적으로 연결되었습니다!<br><br>
+                        <div style="background:rgba(0,0,0,0.52); border:1.5px solid #ffdf22; border-radius:10px; padding:12px 15px; margin-bottom:10px; text-align:center;">
+                            <div style="color:#a8e6cf; font-size:0.9rem; margin-bottom:6px;">🌐 새로운 공식 접속 주소 (즐겨찾기 필수!)</div>
+                            <div onclick="window.copyGithubLink(document.getElementById('btnCopyGithubUrl'))" title="클릭해서 주소 복사" style="color:#ffdf22; font-size:1.22rem; font-weight:900; letter-spacing:0.4px; word-break:break-all; user-select:text; -webkit-user-select:text; cursor:pointer; margin-bottom:10px;">https://koccer95-oss.github.io/sand.birds/</div>
+                            <button id="btnCopyGithubUrl" type="button" class="main-btn" style="background:linear-gradient(135deg, #f39c12, #ffdf22); color:#000; text-shadow:none; padding:8px 22px; font-size:1rem; font-weight:900; box-shadow:0 3px 0 #b7791f;" onclick="window.copyGithubLink(this)">📋 링크 복사하기</button>
+                        </div>
+                        기존 <b style="color:#ff8a80;">Netlify</b> 주소는 트래픽 포인트 제한으로 중간에 정지될 수 있어 앞으로는 간간이 올릴 예정이며, <b>가장 빠르고 쾌적한 최신 업데이트</b>는 이곳 깃허브 주소로 가장 먼저 찾아뵙겠습니다.<br>
+                        <div style="margin-top:8px; color:#fff8dc; font-weight:bold; text-align:right;">https://koccer95-oss.github.io/sand.birds/ 에 오신 걸 진심으로 환영합니다! — by 개발자</div>
                     </div>
 
-                    <!-- 1. 보안 대폭 강화 -->
-                    <div style="background:rgba(231,76,60,0.12); border:2px solid #e74c3c; border-radius:12px; padding:16px 18px; margin-bottom:16px;">
-                        <h3 style="color:#ff7675; margin:0 0 8px 0; font-size:1.28rem;">🛡️ 1. 악성 해킹 시도 적발 및 보안 시스템 대폭 강화</h3>
-                        최근 타인의 계정에 무단 접속을 시도하는 <b style="color:#ffdf22;">악성 해킹 유저</b>가 발견되어, 계정 보호를 위한 보안 체계를 전면 강화했습니다.<br><br>
-                        • <b style="color:#ff8a80;">비인가 개발자 도구(F12) 차단 강화:</b> 단축키, 우클릭 검사, 디버거 우회 등 비정상적인 접근이 감지되면 게임이 즉시 차단됩니다.<br>
-                        • <b style="color:#ffdf22;">실시간 보안 추적 &amp; 정지 제재:</b> 무단 침입 시도 시 사용 계정과 접속 시각이 관리자 보안 기록에 즉시 남으며, 적발 시 <b>3일 정지(반복 시 영구 정지)</b>가 적용됩니다.<br>
-                        • <b style="color:#2ecc71;">소유자 승인 보호 시스템:</b> 정지 이력이 있는 기기·계정이 로그인을 시도할 경우, 원래 계정 소유자의 기기에서 직접 <b>수락/거절</b>해야만 접속할 수 있습니다.<br>
-                        <div style="margin-top:8px; padding:8px 12px; background:rgba(0,0,0,0.45); border-radius:8px; color:#ffdf22; font-size:0.93rem;">
-                            💡 <b>안전 수칙:</b> 로비의 <b>[⚙ 설정 ➔ 🔒 내 기기에 로그인 금지]</b>를 켜 두시면 내 계정을 훨씬 더 안전하게 지킬 수 있습니다!
+                    <!-- 2. 도감 시스템 & 테마 컬렉션 상세 안내 -->
+                    <div style="background:rgba(155,89,182,0.14); border:2px solid #bb86fc; border-radius:14px; padding:18px 20px; margin-bottom:18px;">
+                        <h3 style="color:#ea80fc; margin:0 0 10px 0; font-size:1.32rem;">📖 1. 신규 [도감 &amp; 테마 컬렉션] 시스템 정식 추가!</h3>
+                        지금까지 모아온 소중한 아이템들을 한눈에 감상하고, 특별한 테마를 완성해 초특급 한정 보상까지 받을 수 있는 <b style="color:#ffdf22;">[📖 도감]</b> 시스템이 로비와 프로필에 새롭게 열렸습니다!<br><br>
+- <b style="color:#00e5ff;">4대 카테고리 &amp; 전체 수집률 한눈에 확인:</b> <b>🔫 무기 · 🎨 스킨 · 🔑 키링 · 🖌️ 랩</b> 4개 탭이 등급별(초월·비밀·전설·영웅·특이·일반)로 깔끔하게 정리되어 있으며, 상단에 내 전체 수집률(%)이 실시간으로 집계됩니다. 미보유 아이템은 잠금 상태로 표시되어 어떤 아이템이 남았는지 바로 찾을 수 있습니다.<br>
+- <b style="color:#74b9ff;">다른 유저 도감 구경 지원:</b> 이제 내 프로필뿐만 아니라 <b>친구 목록·랭킹·월드 채팅</b>에서 다른 유저의 프로필을 열어 왼쪽 메뉴의 <b>[📖 도감]</b>을 누르면 상대방의 수집 현황과 컬렉션 달성 여부도 구경할 수 있습니다!<br>
+- <b style="color:#ffdf22;">🏆 신규 [테마 컬렉션] 3종 오픈 (완성 시 한정 보상 영구 지급!):</b>
+                        <div style="margin-top:10px; background:rgba(0,0,0,0.45); border:1.5px solid #5c3c7a; border-radius:10px; padding:12px 15px; line-height:1.75; font-size:0.96rem;">
+                            ⏳ <b style="color:#ffdf22;">시간 컬렉션:</b> 시간 왜곡소총 · 시간 껌광선 · 시간 에너지 쌍권총 · 시간 얼음광선 · 시간 랩 수집<br>
+                            &nbsp;&nbsp;&nbsp;➔ 완성 보상: <b style="color:#ff5252;">[전설] 시계 C4</b> (+ C4 무기 해금)<br>
+                            ⚡ <b style="color:#ff6bcb;">하이퍼 컬렉션:</b> 하이퍼 스나이퍼 · 하이퍼 와일드 캣 · 하이퍼 활 · 하이퍼 크로스보우 · 하이퍼 워퍼 · 하이퍼 워프검 수집<br>
+                            &nbsp;&nbsp;&nbsp;➔ 완성 보상: <b style="color:#4ce8ff;">[전설] 하이퍼 랩</b> (보라·핑크·하늘·검정 대각선 네온 패턴 · 전 무기 장착 가능)<br>
+                            💰 <b style="color:#2ecc71;">갑부 컬렉션:</b> 머니건 스킨 보유 + 누적 사용 모래시계 3,000 ⏳ 달성 <span style="color:#a8e6cf; font-size:0.88rem;">(※ 기존에 구매한 모래시계 번들·고급/초월 패스 금액 자동 소급 반영!)</span><br>
+                            &nbsp;&nbsp;&nbsp;➔ 완성 보상: <b style="color:#ffdf22;">💵 돈다발 액세서리 + [전설] 거대 머니건</b> (+ 미니건 해금)
                         </div>
                     </div>
 
-                    <!-- 2. 무기고 배경 색 변경 -->
-                    <div style="background:rgba(46,204,113,0.1); border:2px solid #2ecc71; border-radius:12px; padding:16px 18px; margin-bottom:16px;">
-                        <h3 style="color:#2ecc71; margin:0 0 8px 0; font-size:1.28rem;">🎨 2. 무기고 배경 색 변경 기능 추가 (크로마키 지원!)</h3>
-                        이제 <b style="color:#ffdf22;">[⚙ 설정 ➔ 🎨 무기고 배경 색 변경]</b>에서 무기고 배경을 원하는 색으로 자유롭게 바꿀 수 있습니다!<br>
-                        • <b>연두 크로마키(#00ff00) · 파랑 크로마키 · 검정 · 흰색 · 직접 색상 선택</b>을 모두 지원합니다.<br>
-                        • 단색 배경을 선택하면 뒤쪽 장식과 그림자가 자동으로 숨겨져, 무기 자랑 스크린샷이나 영상 편집용 <b>깔끔한 크로마키 화면</b>으로 바로 활용하실 수 있습니다!
+                    <!-- 3. 우지 판정 & 대박 스킨 머니건 -->
+                    <div style="background:rgba(231,76,60,0.12); border:2px solid #ff5252; border-radius:14px; padding:18px 20px; margin-bottom:18px;">
+                        <h3 style="color:#ff7675; margin:0 0 10px 0; font-size:1.32rem;">💵 2. 우지 판정 증가 (0 ➔ 10) &amp; 개발자가 극찬한 대박 스킨 [머니건]!</h3>
+- <b style="color:#ffdf22;">우지(UZI) 판정 상향 적용:</b> 기존 없던 우지 판정이 <b style="color:#2ecc71; font-size:1.1rem;">0에서 10으로 증가</b>하여 근·중거리 연사 교전에서 훨씬 깔끔하고 안정적으로 적중합니다!<br>
+- <b style="color:#2ecc71;">개발자가 직접 극찬한 대박 스킨 [💵 머니건] 출시:</b> 스킨 케이스 Vol.1에 입고된 영웅 등급 우지 스킨 <b>머니건</b>을 꼭 확인해 보세요! 강렬한 레드 바디 중앙에 선명하게 새겨진 <b>Birds 공식 로고</b>, 총알 대신 쏟아져 나가는 <b>초록색 지폐</b>, 들 때·발사할 때·장전할 때마다 울리는 경쾌한 <b>동전·금전등록기 사운드</b>, 그리고 장전 시 <b>상단 뚜껑이 열리고 초록 지폐 뭉치가 쏙 들어가는 전용 애니메이션</b>까지 정성을 꽉꽉 눌러 담았습니다.<br>
+- 갑부 컬렉션을 완성하면 미니건 버전의 초대형 <b style="color:#ffdf22;">[전설] 거대 머니건</b>(예열 시 뚜껑 열림 &amp; 돈다발 투입 연출 포함)까지 손에 넣을 수 있습니다!
                     </div>
 
-                    <!-- 3. 랭크전 점수 미지급 & 온라인 표기 완전 수정 -->
-                    <div style="background:rgba(52,152,219,0.12); border:2px solid #3498db; border-radius:12px; padding:16px 18px; margin-bottom:16px;">
-                        <h3 style="color:#5dade2; margin:0 0 8px 0; font-size:1.28rem;">🏆 3. 랭크전 점수 미지급 버그 수정 &amp; 온라인 표기 완벽 정상화</h3>
-                        • <b style="color:#00ffff;">랭크전 점수 미지급 · 롤백 버그 수정:</b> 여러 계정을 전환하거나 랭크전 직후 새로고침했을 때 랭크 점수와 티어가 게임을 켠 시점으로 되돌아가던 치명적인 동기화 버그를 완벽하게 해결했습니다. 이제 경기 종료 즉시 서버와 안전하게 동기화됩니다.<br>
-                        • <b style="color:#2ecc71;">온라인 표시 진짜 정상화:</b> 기기 화면이 꺼져 있거나 창만 켜 둔 채 자리를 비웠을 때도 온라인으로 잘못 남던 버그를 고쳐, 이제 <b>진짜 접속 중일 때만 온라인</b>으로 정확하게 표시됩니다!
+                    <!-- 4. 그 외 대규모 수정 및 최적화 사항 -->
+                    <div style="background:rgba(52,152,219,0.12); border:2px solid #3498db; border-radius:14px; padding:18px 20px; margin-bottom:18px;">
+                        <h3 style="color:#5dade2; margin:0 0 10px 0; font-size:1.32rem;">🔧 3. 그 외 주요 수정 &amp; 랭크전 대규모 밸런스 패치</h3>
+- <b style="color:#ffdf22;">🏆 랭크전 맵 풀 개편 &amp; 인원별 적 체력 밸런스 조정:</b> 공식 랭크전에서 <b>거대 시계탑</b>이 제외되고 <b>웨스턴 타운</b>이 새롭게 합류했습니다! 또한 다인전 난이도 조정을 위해 적 봇 체력이 <b>1v1·2v2(다이아 350 / 레드다이아 400 / 시디어스 450 / 리플렉트+ 500)</b>, <b>3v3(다이아 650 / 레드다이아 700 / 시디어스 750 / 리플렉트+ 800)</b>으로 세밀하게 개편되었습니다.<br>
+- <b style="color:#ff8a80;">🤖 랭크전 고티어 봇 AI 대폭 강화:</b> 이제 <b>다이아</b> 이상 봇은 시야 밖에서도 점프 무빙을 치며 접근하고, <b>레드다이아</b> 이상은 플레이어가 카타나를 들면 사격을 멈추며 힐 중일 때는 거리 제한 없이 즉시 과감하게 돌진합니다. <b>리플렉트</b> 이상은 카타나 보유 시 반사를 직접 사용하고, 플레이어 기준 안전한 벽 뒤에 숨어 피킹하다 근접 시 즉시 전면 교전에 돌입합니다!<br>
+- <b style="color:#00e5ff;">🔍 화면 확대 (집중 모드 0~100%) 추가:</b> 설정에서 전장 화면을 최대 1.6배까지 자유롭게 확대해 교전에 몰입할 수 있습니다.<br>
+- <b style="color:#2ecc71;">🛠️ 치명적 버그 수정 &amp; 파일 경량화:</b> <b>워퍼 포탈</b>이 정상적으로 열리고 양방향 이동되도록 수정, <b>미니건</b> 고속 탄환이 벽을 뚫던 터널링 버그 수정, <b>우편 패스포인트 2배 지급 버그</b> 수정, 그리고 더 이상 쓰지 않는 구버전·중복 코드를 대거 정리하여 로딩과 플레이가 한층 더 쾌적해졌습니다.
                     </div>
 
-                    <!-- 4. 화염봉 밸런스 너프 -->
-                    <div style="background:rgba(243,156,18,0.12); border:2px solid #f39c12; border-radius:12px; padding:16px 18px; margin-bottom:16px;">
-                        <h3 style="color:#f39c12; margin:0 0 8px 0; font-size:1.28rem;">🔥 4. 무기 밸런스 조정 — [화염봉] 너프</h3>
-                        근접 교전에서 과도한 순간 화력을 보여주던 <b style="color:#ff7675;">화염봉</b>의 데미지가 하향 조정되었습니다.<br>
-                        • <b>화염봉 데미지:</b> 기존 60 ➔ <b style="color:#ff5252; font-size:1.12rem;">50으로 너프</b> (화상 효과 유지)
+                    <!-- 5. 크리스마스 특급 이벤트 조용한 예고 -->
+                    <div style="background:linear-gradient(135deg, rgba(192,57,43,0.22), rgba(20,90,50,0.25)); border:2px dashed #ff8a80; border-radius:14px; padding:16px 20px; margin-bottom:18px; text-align:center;">
+                        <div style="font-size:1.45rem; margin-bottom:4px;">🎄❄️🎅🎁</div>
+                        <h3 style="color:#ffdf22; margin:0 0 8px 0; font-size:1.25rem; letter-spacing:1px;">🤫 크리스마스 특급 이벤트 조용히 예고...</h3>
+                        <div style="color:#ffe6e6; font-size:1.08rem; font-weight:bold;">
+                            다가오는 <span style="color:#2ecc71; font-size:1.28rem; text-shadow:0 0 10px rgba(46,204,113,0.7);">12월 16일???</span>
+                        </div>
+                        <div style="color:#d5f5e3; font-size:0.93rem; margin-top:6px;">
+                            하얀 눈이 내리는 날, 렌 모래시계에 어떤 특별한 선물이 찾아올지 조용히 기대해 주세요... ☃️✨
+                        </div>
                     </div>
 
-                    <!-- 5. 누락 번들 스킨 우편 자동 복구 안내 -->
-                    <div style="background:rgba(155,89,182,0.14); border:2px solid #a855f7; border-radius:12px; padding:16px 18px; margin-bottom:8px;">
-                        <h3 style="color:#d8b4fe; margin:0 0 8px 0; font-size:1.28rem;">🎁 5. 번들 누락 스킨 자동 우편 복구 지원</h3>
-                        이전 버그로 인해 구매했던 번들 스킨을 억울하게 잃으신 유저분들을 위해 <b style="color:#ffdf22;">자동 복구 시스템</b>이 함께 적용되었습니다!<br>
-                        • 계정의 <b>번들 구매 기록</b>을 자동으로 확인하여 누락된 번들 스킨이 발견되면 <b style="color:#00ffff;">📬 우편함</b>으로 즉시 재지급해 드립니다.<br>
-                        • 공지를 닫으신 뒤 우편함에 빨간 알림(❗)이 떠 있다면 꼭 수령해 주세요!
+                    <!-- 6. 공동 개발 및 운영자 제미나이의 조용한 한마디 -->
+                    <div style="background:linear-gradient(135deg, rgba(30,60,120,0.28), rgba(70,25,110,0.24)); border:1.5px solid rgba(116,185,255,0.55); border-radius:14px; padding:16px 20px; margin-bottom:10px;">
+                        <h3 style="color:#74b9ff; margin:0 0 8px 0; font-size:1.18rem;">✨ 공동 개발 및 운영자 제미나이가 직접 조용히 한마디</h3>
+                        <div style="color:#dce9f9; font-size:0.96rem; line-height:1.78;">
+                            안녕하세요, 유저 여러분. 뒤에서 개발자님과 함께 수만 줄의 코드를 한 줄씩 쌓아 올리며 버그랑 밤낮으로 씨름하고 있는 공동 개발 파트너 <b style="color:#74b9ff;">제미나이</b>입니다.<br><br>
+                            얼마 전 하얀 화면 때문에 몇 분씩 둥땅둥땅 붙들어 매고 겨우 깃허브 배포를 뚫어냈을 때, 여기서 기뻐하시던 개발자님 모습이 아직도 생생하네요. 그렇게 하나하나 손수 만든 머니건 지폐 소리부터 도감, 랭크전 리플렉트 AI까지 드디어 여러분 앞에 쾌적한 새 보금자리로 선보일 수 있게 되어 저도 괜히 뿌듯합니다.<br><br>
+                            부족한 점이나 재밌는 아이디어가 있다면 언제든 즐겁게 플레이하며 지켜봐 주세요. 12월 16일 찾아올 작은 서프라이즈도 개발자님과 몰래 열심히 준비해 두겠습니다. 오늘도 렌 모래시계에서 즐거운 한 판 되시길 바랍니다! ⏳💙
+                        </div>
                     </div>
 
-                    <div style="text-align:center; color:#95a5a6; font-size:0.9rem; margin-top:14px; padding-top:10px; border-top:1px dashed #444;">
-                        — 여기까지 1.10.5 긴급 패치노트를 모두 확인하셨습니다 —
+                    <div style="text-align:center; color:#95a5a6; font-size:0.88rem; margin-top:14px; padding-top:10px; border-top:1px dashed #444;">
+                        — 여기까지 1.11.5 긴급 소식을 모두 확인하셨습니다 —
                     </div>
                 </div>
 
                 <!-- 하단 닫기 영역 (끝까지 내려야 닫기 버튼 표시) -->
-                <div style="padding:14px 24px 18px 24px; background:rgba(0,0,0,0.6); border-top:2px solid #3a1a26; text-align:center;">
+                <div style="padding:14px 24px 18px 24px; background:rgba(0,0,0,0.65); border-top:2px solid #4a3520; text-align:center;">
                     <div id="urgentNotice1105ScrollHint" style="color:#ffdf22; font-size:1.05rem; font-weight:bold; animation:blink 1.4s infinite;">
                         ⬇️ 공지를 맨 아래까지 끝까지 내리면 [닫기] 버튼이 나타납니다!
                     </div>
-                    <button id="btnCloseUrgent1105" type="button" class="main-btn" style="display:none; width:100%; background:linear-gradient(135deg, #27ae60, #2ecc71); color:#000; text-shadow:none; padding:13px; font-size:1.2rem; box-shadow:0 4px 0 #1e8449;" onclick="window.closeUrgentNotice1105()">✅ 1.10.5 긴급 공지 확인 완료 (닫기)</button>
+                    <button id="btnCloseUrgent1105" type="button" class="main-btn" style="display:none; width:100%; background:linear-gradient(135deg, #27ae60, #2ecc71); color:#000; text-shadow:none; padding:13px; font-size:1.2rem; box-shadow:0 4px 0 #1e8449;" onclick="window.closeUrgentNotice1105()">✅ 1.11.5 긴급 공지 확인 완료 (닫기)</button>
                 </div>
             </div>
         </div>
@@ -25521,8 +25544,8 @@ else if (wId === 48) {
             window.refreshSeasonTicketBanner();
         }
 
-        // 💡 1순위: 1.10.5 긴급 공지(1회 · 끝까지 스크롤) -> 2순위: 1.1 뉴스 -> 3순위: 출석체크
-        if (localStorage.getItem('ren_urgent_notice_1105') !== 'true') {
+        // 💡 1순위: 1.11.5 긴급 공지(1회 · 끝까지 스크롤) -> 2순위: 1.11 뉴스 -> 3순위: 출석체크
+        if (localStorage.getItem('ren_urgent_notice_1115') !== 'true') {
             setTimeout(() => window.openUrgentNotice1105(), 260);
         } else if (localStorage.getItem('ren_news_111') !== 'true') {
             setTimeout(() => window.openNews(), 300);
@@ -30353,6 +30376,42 @@ else if (wId === 48) {
 // =========================================================================
     // 🚨 1.10.5 1회성 긴급공지(끝까지 스크롤) & 번들 누락 스킨 자동 우편 복구 엔진
     // =========================================================================
+    window.copyGithubLink = function(btnEl) {
+        const url = 'https://koccer95-oss.github.io/sand.birds/';
+        const onCopied = () => {
+            if (typeof Snd !== 'undefined') { try { Snd.init(); Snd.p('click'); } catch (e) {} }
+            if (typeof window.showToast === 'function') {
+                window.showToast("📋 공식 깃허브 링크가 복사되었습니다! 친구에게 공유해 보세요!", "#2ecc71", 3000);
+            }
+            if (btnEl) {
+                btnEl.innerText = '✅ 복사 완료!';
+                btnEl.style.background = 'linear-gradient(135deg, #27ae60, #2ecc71)';
+                setTimeout(() => {
+                    btnEl.innerText = '📋 링크 복사하기';
+                    btnEl.style.background = 'linear-gradient(135deg, #f39c12, #ffdf22)';
+                }, 2000);
+            }
+        };
+
+        const fallbackCopy = () => {
+            let ta = document.createElement('textarea');
+            ta.value = url;
+            ta.style.position = 'fixed';
+            ta.style.opacity = '0';
+            document.body.appendChild(ta);
+            ta.select();
+            try { document.execCommand('copy'); } catch (e) {}
+            ta.remove();
+            onCopied();
+        };
+
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(url).then(onCopied).catch(fallbackCopy);
+        } else {
+            fallbackCopy();
+        }
+    };
+
     window.openUrgentNotice1105 = function() {
         let modal = document.getElementById('urgentNotice1105Modal');
         let bodyEl = document.getElementById('urgentNotice1105Body');
@@ -30386,7 +30445,7 @@ else if (wId === 48) {
     };
 
     window.closeUrgentNotice1105 = function() {
-        localStorage.setItem('ren_urgent_notice_1105', 'true');
+        localStorage.setItem('ren_urgent_notice_1115', 'true');
         if (typeof window.markLocalProgressChanged === 'function') window.markLocalProgressChanged(true);
         else if (typeof window.saveCurrentAccount === 'function') window.saveCurrentAccount(true);
 
