@@ -134,6 +134,7 @@
                 <div id="loginChoiceUI" style="display:none; flex-direction:column; gap:15px; margin-bottom:20px;">
                     <button class="main-btn" style="background:#9b59b6; box-shadow:0 6px 0 #8e44ad; width:100%;" onclick="window.showLoginMode('signup')">📝 새로운 계정 만들기 (회원가입)</button>
                     <button class="main-btn" style="background:#3498db; box-shadow:0 6px 0 #2980b9; width:100%;" onclick="window.showLoginMode('login')">🔑 기존 계정 접속 (로그인)</button>
+                    <button class="main-btn" style="background:linear-gradient(135deg, #27ae60, #2ecc71); color:#000; text-shadow:none; box-shadow:0 6px 0 #1e8449; width:100%;" onclick="window.startGuestLogin()">⚡ 게스트로 바로 플레이 (체험용)</button>
                 </div>
 
                 <div id="loginFormUI" style="display:none;">
@@ -29790,7 +29791,8 @@ else if (wId === 48) {
             if (typeof window.showLoginMode === 'function') window.showLoginMode('login');
             return;
         }
-        if (window.optSkipLogo) {
+        if (window.optSkipLogo || sessionStorage.getItem('ren_skip_logo_once') === 'true') {
+            sessionStorage.removeItem('ren_skip_logo_once');
             window.checkForcePlatform();
         } else {
             let logo = document.getElementById('logoScreen');
@@ -30571,6 +30573,13 @@ else if (wId === 48) {
         document.getElementById('nickModal').style.display = 'flex';
         nickIn.value = ''; pwIn.value = '';
 
+        if (localStorage.getItem('ren_is_guest') === 'true' && savedNick) {
+            document.getElementById('nickModal').style.display = 'none';
+            window.cloudBootSyncDone = false;
+            window.proceedToStartup();
+            return;
+        }
+
         if (savedNick && !savedPw) {
             window.currentLoginMode = 'legacy';
             if (savedNick.length > 14) { savedNick = savedNick.substring(0, 14); localStorage.setItem('ren_nick', savedNick); }
@@ -30912,8 +30921,23 @@ else if (wId === 48) {
         }
     };
 
-    // 💡 비밀번호 입력 필수 클라우드 로그아웃
+    // 💡 비밀번호 입력 필수 클라우드 로그아웃 (게스트는 즉시 계정 영구 삭제)
     window.logout = function() {
+        if (localStorage.getItem('ren_is_guest') === 'true') {
+            window.cConfirm("⚡ <b>게스트 로그아웃</b><br>로그아웃하면 현재 게스트 계정과 모든 체험 기록이 <b style='color:#ff5252;'>즉시 삭제</b>됩니다.<br>계속하시겠습니까?", async () => {
+                if (typeof window.sendMyPresenceOffline === 'function') await window.sendMyPresenceOffline(false);
+                for (let i = localStorage.length - 1; i >= 0; i--) {
+                    let k = localStorage.key(i);
+                    if (!window.DEVICE_LOCAL_KEEP_KEYS.includes(k)) localStorage.removeItem(k);
+                }
+                localStorage.removeItem('ren_is_guest');
+                localStorage.removeItem('ren_nick');
+                localStorage.removeItem('ren_password');
+                sessionStorage.setItem('ren_skip_logo_once', 'true');
+                location.reload();
+            });
+            return;
+        }
         let curPw = localStorage.getItem('ren_password');
         window.cPrompt("🚪 <b>로그아웃 본인 확인</b><br>현재 계정의 비밀번호를 입력하세요.", "현재 비밀번호 입력", (inputPw) => {
             if (!inputPw) return;
@@ -38795,6 +38819,95 @@ window.OFFICIAL_PORTAL_URL = 'https://여기에-공식포털-주소-입력';
         let noti = document.getElementById('newsNoti');
         if (noti) noti.style.display = (localStorage.getItem('ren_news_114') === 'true') ? 'none' : 'inline';
     }, 500);
+// =========================================================================
+    // ⚡ 게스트 바로 플레이 엔진 (서버 랭킹·클라우드 미적용 · 로그아웃 시 영구 삭제)
+    // =========================================================================
+    window.isGuestMode = function() {
+        return localStorage.getItem('ren_is_guest') === 'true';
+    };
+
+    window.startGuestLogin = function() {
+        if (typeof window.checkSecurityBan === 'function' && window.checkSecurityBan()) return;
+        for (let i = localStorage.length - 1; i >= 0; i--) {
+            let k = localStorage.key(i);
+            if (!window.DEVICE_LOCAL_KEEP_KEYS.includes(k)) localStorage.removeItem(k);
+        }
+        let guestNick = 'Guest_' + Math.floor(1000 + Math.random() * 9000);
+        localStorage.setItem('ren_is_guest', 'true');
+        localStorage.setItem('ren_nick', guestNick);
+        localStorage.removeItem('ren_password');
+        localStorage.setItem('ren_nick_set_by_user', 'true');
+        localStorage.setItem('ren_pw_v2_upgraded', 'true');
+        sessionStorage.setItem('ren_skip_logo_once', 'true');
+        location.reload();
+    };
+
+    // 게스트 계정은 서버 랭킹 · 클라우드 계정 · 프로필 · 기기 기록에 일절 반영되지 않도록 차단
+    (function hookGuestModeGuards() {
+        if (window._guestGuardsHooked) return;
+        window._guestGuardsHooked = true;
+
+        const blockSilent = (fnName, retVal) => {
+            if (typeof window[fnName] !== 'function') return;
+            const orig = window[fnName];
+            window[fnName] = function() {
+                if (window.isGuestMode()) return retVal;
+                return orig.apply(this, arguments);
+            };
+        };
+
+        blockSilent('uploadMyRankingToCloud', Promise.resolve());
+        blockSilent('uploadMyProfileToCloud', Promise.resolve());
+        blockSilent('syncAccountToCloud', Promise.resolve(false));
+        blockSilent('saveCurrentAccount', undefined);
+        blockSilent('markLocalProgressChanged', undefined);
+        blockSilent('flushDirtyCloudOnExit', undefined);
+        blockSilent('registerDeviceOnCloud', Promise.resolve());
+        blockSilent('recordDeviceNickHistory', undefined);
+
+        const blockWithToast = (fnName, msg) => {
+            if (typeof window[fnName] !== 'function') return;
+            const orig = window[fnName];
+            window[fnName] = function() {
+                if (window.isGuestMode()) {
+                    if (typeof window.showToast === 'function') window.showToast(msg, '#f1c40f', 2800);
+                    return;
+                }
+                return orig.apply(this, arguments);
+            };
+        };
+
+        blockWithToast('manualCloudSync', '⚡ 게스트 계정은 서버 동기화를 지원하지 않습니다.');
+        blockWithToast('changeNickname', '⚡ 게스트 계정은 닉네임을 변경할 수 없습니다. 로그아웃 후 회원가입해 주세요.');
+        blockWithToast('freeResetPasswordOnce', '⚡ 게스트 계정은 비밀번호를 설정할 수 없습니다.');
+        blockWithToast('toggleLockDeviceLogin', '⚡ 게스트 계정은 기기 잠금을 사용할 수 없습니다.');
+        blockWithToast('toggleTwoFactorAuth', '⚡ 게스트 계정은 2차 인증을 사용할 수 없습니다.');
+
+        // 기기 닉네임 이력에 Guest_ 흔적이 남지 않도록 정리
+        try {
+            let hist = JSON.parse(localStorage.getItem('ren_device_nick_history')) || [];
+            if (Array.isArray(hist)) {
+                let cleaned = hist.filter(n => !/^Guest_\d+$/i.test(String(n || '')));
+                if (cleaned.length !== hist.length) localStorage.setItem('ren_device_nick_history', JSON.stringify(cleaned));
+            }
+        } catch (e) {}
+
+        // 로비 입장 시 게스트 안내 토스트 표시
+        if (typeof window.enterLobby === 'function') {
+            const origEnter = window.enterLobby;
+            window.enterLobby = function() {
+                let res = origEnter.apply(this, arguments);
+                if (window.isGuestMode()) {
+                    setTimeout(() => {
+                        if (typeof window.showToast === 'function') {
+                            window.showToast('⚡ 게스트 모드로 접속됨! (서버 랭킹 미적용 · 로그아웃 시 계정 삭제)', '#2ecc71', 4200);
+                        }
+                    }, 400);
+                }
+                return res;
+            };
+        }
+    })();
 </script>
 </body>
 </html>
