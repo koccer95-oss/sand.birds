@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>렌 모래시계 FPS(v.1.13 크리스마스)</title>
+    <title>렌 모래시계 FPS(v.1.14 크리스마스 2차)</title>
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%231a120b'/><rect x='3' y='3' width='58' height='58' rx='12' fill='none' stroke='%23ffdf22' stroke-width='4'/><rect x='16' y='11' width='32' height='6' rx='2' fill='%23d4af37'/><rect x='16' y='47' width='32' height='6' rx='2' fill='%23d4af37'/><polygon points='19,17 45,17 32,32' fill='%23ffdf22'/><polygon points='19,47 45,47 32,32' fill='%23f39c12'/></svg>">
     <!-- 💡 실시간 P2P 멀티플레이를 위한 PeerJS 통신 엔진 추가 -->
     <script src="https://unpkg.com/peerjs@1.4.7/dist/peerjs.min.js"></script>
@@ -162,7 +162,7 @@
                             <span style="display:inline-block; background:#ff5252; color:#fff; font-size:0.78rem; font-weight:900; padding:2px 9px; border-radius:999px; letter-spacing:0.6px; margin-right:6px;">❄️ 기간 한정</span>
                             <span style="color:#ffdf22; font-size:1.55rem; font-weight:900; text-shadow:1px 1px 4px #000;">눈싸움 난투</span>
                             <div style="color:#d6f5ff; font-size:0.9rem; margin-top:4px; font-weight:bold;">
-                                🏢 눈덮인 아파트 놀이터 · 땅을 눌러 눈덩이 제작(4초) · [우클릭/특수] 아군에게 건네주기 · 사망 없음 · 먼저 <b>25점</b> 승리!
+                                🏢 눈덮인 아파트 놀이터 · ❄️ 탄창 무한 눈덩이 · 📱 모바일 조준 후 떼서 투척 · 사망 없음 · 먼저 <b>30점</b> 승리!
                             </div>
                         </div>
                     </div>
@@ -221,6 +221,17 @@
                         </div>
                     </div>
                 </div>
+                <div id="online2v2CoopBanner" style="background:linear-gradient(135deg, #102a43 0%, #1e4e79 52%, #1b4332 100%); border:2.5px solid #2ecc71; border-radius:15px; padding:14px 20px; width:calc(100% - 40px); margin:0 auto 14px auto; box-shadow:0 0 22px rgba(46,204,113,0.35); display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+                    <div style="text-align:left;">
+                        <div style="color:#2ecc71; font-size:1.45rem; font-weight:900; text-shadow:1px 1px 3px #000;">🤝 2대2 온라인 (협동 봇전)</div>
+                        <div style="color:#d5f5e3; font-size:0.92rem; margin-top:3px; font-weight:bold;">친구와 방 코드로 한 팀(BLUE)이 되어 상대 봇 2명(RED)과 2v2 대결! (목표 10점)</div>
+                    </div>
+                    <div style="display:flex; gap:10px; flex-shrink:0;">
+                        <button type="button" class="main-btn" style="background:linear-gradient(135deg,#27ae60,#2ecc71); color:#000; text-shadow:none; padding:10px 18px; font-size:1.05rem; box-shadow:0 4px 0 #145a32;" onclick="window.createOnline2v2Room()">🔒 방 코드 만들기</button>
+                        <button type="button" class="main-btn" style="background:linear-gradient(135deg,#2980b9,#3498db); color:#fff; padding:10px 18px; font-size:1.05rem; box-shadow:0 4px 0 #154360;" onclick="window.joinOnline2v2Room()">🔑 방 입장</button>
+                    </div>
+                </div>
+
                 <!-- ⏳ 시즌 2 공식 랭크전 진행중 배너 -->
                 <div id="rankSeasonEndTimer" style="width:calc(100% - 40px); margin:0 auto 8px auto; padding:8px 20px; background:linear-gradient(90deg, rgba(160,90,30,0.38), rgba(241,196,15,0.28), rgba(160,90,30,0.38)); border:2px solid #ffdf22; border-radius:12px; text-align:center; color:#ffdf22; font-size:1.18rem; font-weight:900; letter-spacing:1px; text-shadow:0 0 10px rgba(255,223,34,0.7), 1px 1px 2px #000;">🔥 시즌 2 진행중! ⏳</div>
 
@@ -1561,118 +1572,127 @@
             </div>
         </div>
 
-        <!-- 🎄 1.13 크리스마스 대 축제 업데이트 뉴스 모달 -->
+        <!-- 🎄🌙 1.14 크리스마스 2차 업데이트 & 어드민 이벤트 예고 뉴스 모달 -->
         <div id="newsModal" class="screen" style="display:none; background:rgba(0,0,0,0.94); z-index:2500; flex-direction:column; justify-content:center; align-items:center; backdrop-filter:blur(6px);">
-            <div style="background:linear-gradient(180deg, #2b090e 0%, #0d1d17 55%, #091526 100%); border:4px solid #ffdf22; border-radius:20px; padding:22px 26px; width:92%; max-width:920px; text-align:left; box-shadow:0 0 65px rgba(231,76,60,0.5), 0 0 35px rgba(46,204,113,0.35);">
+            <div style="background:linear-gradient(180deg, #0b1330 0%, #1d0c1c 50%, #091c14 100%); border:4px solid #ffdf22; border-radius:20px; padding:22px 26px; width:92%; max-width:920px; text-align:left; box-shadow:0 0 65px rgba(0,229,255,0.38), 0 0 38px rgba(46,204,113,0.35);">
                 <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px; gap:12px;">
                     <div>
-                        <div style="display:inline-block; background:linear-gradient(90deg, #e74c3c, #ffdf22, #2ecc71); color:#000; font-weight:900; font-size:0.86rem; padding:3px 14px; border-radius:20px; margin-bottom:6px; letter-spacing:1px;">UPDATE 1.13 · GRAND CHRISTMAS FESTIVAL</div>
-                        <h2 style="color:#ffdf22; margin:0; font-size:2.1rem; text-shadow:0 0 18px rgba(231,76,60,0.85), 2px 2px 4px #000;">🎄🎅 1.13 크리스마스 대 축제 업데이트!</h2>
-                        <div style="color:#d5f5e3; font-size:1.05rem; margin-top:4px; font-weight:bold;">❄️ 드디어 렌 모래시계에 크리스마스가 하루 일찍 찾아왔습니다! ❄️</div>
+                        <div style="display:inline-block; background:linear-gradient(90deg, #00e5ff, #ffdf22, #2ecc71); color:#000; font-weight:900; font-size:0.84rem; padding:3px 14px; border-radius:20px; margin-bottom:6px; letter-spacing:1px;">UPDATE 1.14 · CHRISTMAS PART 2 &amp; ADMIN EVENT</div>
+                        <h2 style="color:#ffdf22; margin:0; font-size:2rem; text-shadow:0 0 18px rgba(255,223,34,0.75), 2px 2px 4px #000;">🎄🌙 1.14 크리스마스 2차 업데이트 &amp; 어드민 이벤트 예고!</h2>
+                        <div style="color:#d6f5ff; font-size:1.02rem; margin-top:4px; font-weight:bold;">❄️ 한밤중 꼬불꼬불 마을 지붕 위 전투부터 24시간 공식 서버, 그리고 3연속 어드민 이벤트까지! ❄️</div>
                     </div>
-                    <div style="flex-shrink:0; background:linear-gradient(135deg, rgba(192,57,43,0.55), rgba(20,90,50,0.55)); border:2px solid #ffdf22; border-radius:14px; padding:8px 16px; text-align:center;">
-                        <div style="color:#ffdf22; font-weight:900; font-size:1.65rem; line-height:1.1;">v1.13</div>
-                        <div style="color:#74f0ff; font-size:0.78rem; font-weight:bold;">CHRISTMAS</div>
+                    <div style="flex-shrink:0; background:linear-gradient(135deg, rgba(16,44,94,0.75), rgba(20,90,50,0.65)); border:2px solid #ffdf22; border-radius:14px; padding:8px 16px; text-align:center;">
+                        <div style="color:#ffdf22; font-weight:900; font-size:1.65rem; line-height:1.1;">v1.14</div>
+                        <div style="color:#2ecc71; font-size:0.78rem; font-weight:bold;">XMAS PT.2</div>
                     </div>
                 </div>
 
-                <div style="color:#ecf0f1; font-size:1.01rem; line-height:1.82; margin-bottom:14px; background:rgba(9,13,22,0.95); padding:20px; border-radius:14px; border:2px solid #6b2d2d; max-height:480px; overflow-y:auto; word-break:keep-all;">
+                <div style="color:#ecf0f1; font-size:1.01rem; line-height:1.85; margin-bottom:14px; background:rgba(8,12,24,0.96); padding:20px; border-radius:14px; border:2px solid #3c5478; max-height:480px; overflow-y:auto; word-break:keep-all;">
 
-                    <!-- 🎨 [맨 위] 얼음 무기 3종 · 루돌프 스킨 · 트리 따발폭총 실시간 쇼케이스 -->
-                    <canvas id="news113TopCvs" width="760" height="225" style="width:100%; height:auto; border-radius:12px; border:2px solid #ffdf22; margin-bottom:14px; box-shadow:0 0 28px rgba(255,223,34,0.32);"></canvas>
-
-                    <!-- 🏭 [그 아래 길게] 신규 맵 산타 선물공장 와이드 파노라마 -->
-                    <canvas id="news113FactoryCvs" width="760" height="175" style="width:100%; height:auto; border-radius:12px; border:2px solid #e74c3c; margin-bottom:18px; box-shadow:0 0 24px rgba(231,76,60,0.35);"></canvas>
+                    <!-- 🌙 [맨 위] 신규 맵 마을 지붕 실시간 파노라마 쇼케이스 -->
+                    <canvas id="news114RoofCvs" width="760" height="215" style="width:100%; height:auto; border-radius:12px; border:2px solid #74f0ff; margin-bottom:16px; box-shadow:0 0 28px rgba(116,240,255,0.35);"></canvas>
 
                     <!-- 🎄 환영 인사 배너 -->
-                    <div style="background:linear-gradient(90deg, rgba(183,28,28,0.82), rgba(20,90,50,0.78), rgba(183,28,28,0.82)); border:2.5px solid #ffdf22; border-radius:14px; padding:15px 18px; margin-bottom:20px; text-align:center; box-shadow:0 0 20px rgba(255,223,34,0.28);">
-                        <div style="color:#fff8dc; font-size:1.2rem; font-weight:900; margin-bottom:4px;">🎁 드디어 렌 모래시계에 크리스마스가 하루 일찍 찾아왔습니다! 🎁</div>
-                        <div style="color:#e8f8f5; font-size:0.98rem;">
-                            기다려 주신 모든 유저 여러분을 위해 역대 최대 규모 연말 축제를 준비했습니다.<br>
-                            신규 맵 2종, 기간 한정 눈싸움 난투, 신규 얼음 무기, 초고퀄리티 크리스탈·크리스마스 스킨과 대대적인 밸런스 패치까지 지금 바로 즐겨보세요!
+                    <div style="background:linear-gradient(90deg, rgba(18,45,98,0.85), rgba(138,24,40,0.78), rgba(16,84,48,0.85)); border:2.5px solid #ffdf22; border-radius:14px; padding:15px 18px; margin-bottom:20px; text-align:center; box-shadow:0 0 22px rgba(255,223,34,0.28);">
+                        <div style="color:#fff8dc; font-size:1.22rem; font-weight:900; margin-bottom:4px;">🎅 크리스마스 축제는 끝나지 않았다! v1.14 2차 대규모 업데이트 오픈! 🎄</div>
+                        <div style="color:#e8f8f5; font-size:0.97rem;">
+                            1차 크리스마스 축제에 보내주신 뜨거운 성원에 보답하기 위해 <b>신규 맵, 24시간 공식 서버, 핵심 버그 수정, Birds 공식 포털 연동</b>,<br>
+                            그리고 모두가 기다려 온 <b>🔥 3연속 깜짝 어드민 이벤트</b>까지 꽉 채워 돌아왔습니다!
                         </div>
                     </div>
 
-                    <!-- 🎅 1. 크리스마스 관련 특급 소식 -->
-                    <h3 style="color:#ffdf22; border-bottom:2px solid #e74c3c; padding-bottom:6px; margin-top:0; font-size:1.38rem;">🎄 1. 크리스마스 관련 특급 소식 총정리!</h3>
-                    <div style="background:linear-gradient(135deg, rgba(192,57,43,0.18), rgba(20,90,50,0.22)); padding:16px 18px; border-radius:12px; border:1.5px solid #2ecc71; margin-bottom:18px;">
-                        • <b style="color:#ffdf22;">🏠 크리스마스 오두막 로비 &amp; 신규 신선한 BGM 적용:</b><br>
-                        &nbsp;&nbsp;크리스마스 대 축제가 정식 시작되었습니다! 로비가 따뜻한 나무 오두막과 눈 내리는 양쪽 창문, 반짝이는 대형 크리스마스 트리, 산처럼 쌓인 선물상자 더미로 완전히 새 단장했으며, 경쾌하고 신선한 <b style="color:#74f0ff;">신규 겨울 카니발 BGM</b>이 로비에 울려 퍼집니다.<br><br>
-
-                        • <b style="color:#ff8a80;">🏭 신규 정규 맵 [산타 선물공장] 추가:</b><br>
-                        &nbsp;&nbsp;위 파노라마에서 미리 보신 것처럼, 눈 내리는 창밖 풍경과 끊임없이 선물이 실려 나가는 <b style="color:#ffdf22;">컨베이어 벨트</b>, 알록달록한 선물상자 엄폐물과 2층 포장 작업대가 어우러진 신규 전장 <b>산타 선물공장</b>이 일반전·랭크전에 합류했습니다!<br><br>
-
-                        • <b style="color:#74f0ff;">❄️ 기간 한정 [눈싸움 난투] 모드 &amp; 이벤트 맵 [눈 내리는 아파트 놀이터] 오픈:</b><br>
-                        &nbsp;&nbsp;전투 시작 창 맨 위에 기간 한정으로 <b style="color:#74f0ff;">눈싸움 난투</b>가 열렸습니다! 무기고에는 없는 전용 무기 <b>[눈덩이]</b>만 들고 싸우는 유쾌한 겨울 모드입니다.<br>
-                        &nbsp;&nbsp;▸ <b>눈덩이 제작:</b> 눈 덮인 놀이터 바닥을 클릭(터치)해 <b>4초</b>간 기다리면 눈덩이 1개가 장전됩니다.<br>
-                        &nbsp;&nbsp;▸ <b>팀원 건네주기:</b> <b>[우클릭 / 특수]</b> 키를 눌러 가까운 아군에게 내 눈덩이를 건네줄 수 있습니다.<br>
-                        &nbsp;&nbsp;▸ <b>점수 규칙 &amp; 매칭:</b> 사망 없이 맞히면 우리 팀 <b>+1점</b>, 맞으면 상대 팀 <b>+1점</b>! 먼저 <b>25점</b>을 달성하면 승리하며, <b>2v2 봇전</b>과 친구와 함께하는 <b>P2P 2v2 협동전(방 만들기/코드 입장)</b>을 모두 지원합니다.<br>
-                        &nbsp;&nbsp;▸ <b>전용 이벤트 맵:</b> 한국 아파트 단지(101~105동) 앞 미끄럼틀·정글짐·그네·시소·눈더미 엄폐물이 가득한 <b>[눈 내리는 아파트 놀이터]</b>에서 짜릿한 눈싸움을 펼쳐보세요!
-
-                        <!-- 🏢 [아파트 설명 바로 아래] 눈 내리는 아파트 놀이터 맵 이미지 -->
-                        <canvas id="news113AptCvs" width="760" height="180" style="width:100%; height:auto; border-radius:10px; border:2px solid #74f0ff; margin:12px 0 14px 0; box-shadow:0 0 20px rgba(116,240,255,0.28);"></canvas>
-
-                        • <b style="color:#ffdf22;">🎄 크리스마스 전용 재화(트리), 상점, 10일 출석 &amp; 한정 퀘스트 추가:</b><br>
-                        &nbsp;&nbsp;▸ <b>재화 획득:</b> 전투 1판 완료 시 <b>+1 🎄</b>, 승리 시 <b>+2 🎄</b>를 획득하며, 크리스마스 일일 퀘스트로도 대량 수급할 수 있습니다.<br>
-                        &nbsp;&nbsp;▸ <b>크리스마스 상점:</b> 5 🎄(1회) / 50 🎄(10+1회)로 여는 <b>크리스마스 상자</b>에서 <b>1% 전설 [🎄 트리 따발폭총]</b>과 얼음/선물 포장 랩, 트리·눈송이·얼음 키링이 등장하며, 상점에서 <b>[전설] 캔디케인 단검(100 🎄)</b>과 <b>[영웅] 크리스마스 썰매 방패(75 🎄)</b>도 직접 구매 가능합니다!<br>
-                        &nbsp;&nbsp;▸ <b>10일 출석체크:</b> 매일 접속만 해도 <b>산타 옷(4일차)</b>, <b>선물상자 액세서리(9일차)</b>, 그리고 대망의 10일차 최종 보상 <b>[전설] 크리스마스 8MM 저격소총</b>까지 전부 지급합니다.<br>
-                        &nbsp;&nbsp;▸ <b>눈싸움 3승 1회 한정 퀘스트:</b> 눈싸움 난투에서 3회 승리하면 눈덩이를 고속 연사하는 특이 등급 우지 스킨 <b>[❄️ 눈덩이 발사기]</b>를 드립니다!<br><br>
-
-                        • <b style="color:#ea80fc;">🎁 [크리스마스 스킨 케이스] 출시 (149 ⏳ / 스킨 티켓 10장):</b><br>
-                        &nbsp;&nbsp;상점에 100% 미보유 중복 없는 크리스마스 한정 스킨 케이스 5종이 추가되었습니다!<br>
-                        &nbsp;&nbsp;▸ <b>[전설] 크리스마스 나팔(전쟁의 뿔):</b> 입에 대고 불면 <i>"We Wish You a Merry Christmas"</i> 첫 소절을 연주합니다!<br>
-                        &nbsp;&nbsp;▸ <b>[전설] 캔디케인 창</b> · <b>[영웅] 눈덩이 새총</b>(눈덩이 통째 투척) · <b>[일반] 진저브레드 워프검</b>(갈색 쿠키 워프 파티클) · <b>[일반] 진저브레드 Atk소총</b><br><br>
-
-                        • <b style="color:#00e5ff;">💎❄️ [전설 얼음 번들 2] 전격 입고 (50 💎):</b><br>
-                        &nbsp;&nbsp;최상위 <b>비밀 등급 고퀄리티 스킨 3종</b> — <b>크리스탈 카타나</b>(전용 교차 검기 &amp; 시원하고 찰진 크리스탈 반사음 + 반사마다 랜덤 각도), <b>크리스탈 와일드 캣</b>, <b>크리스탈 고드름 투척기</b>와 원본 무기 3종 해금, 그리고 <b>200 🎄 트리</b> + <b>🥶 얼어버림 이모트(T키 댄스)</b>까지 한 번에 만나보세요!<br><br>
-
-                        • <b style="color:#ffdf22;">🏆 신규 도감 [🎄 크리스마스 컬렉션] 오픈:</b><br>
-                        &nbsp;&nbsp;눈덩이 새총, 눈덩이 발사기, 크리스마스 샷건, 캔디케인 AK, 썰매 방패, 크리스마스 스킨 케이스·번들 1·2 스킨, 트리 따발폭총 등 14종을 모두 모으면 귀여운 <b>🦌 루돌프 캐릭터 스킨(빨간 코·사슴의 배·사슴색) + 루돌프 뿔 모자</b>를 영구 지급합니다!
+                    <!-- 🌙 1. 신규 맵: 마을 지붕 -->
+                    <h3 style="color:#74f0ff; border-bottom:2px solid #00e5ff; padding-bottom:6px; margin-top:0; font-size:1.36rem;">🌙 1. 신규 맵 [마을 지붕]이 추가되었습니다!</h3>
+                    <div style="background:linear-gradient(135deg, rgba(15,32,68,0.55), rgba(32,18,52,0.45)); padding:16px 18px; border-radius:12px; border:1.5px solid #3498db; margin-bottom:18px;">
+                        <b style="color:#ffdf22;">🏠 한밤중 눈 덮인 꼬불꼬불 마을 지붕 위의 짜릿한 고지대 교전!</b><br>
+                        초승달과 반짝이는 별빛 아래, 따뜻한 창문 불빛이 켜진 8채의 집 지붕들이 서로 다른 높이로 꼬불꼬불하게 이어지는 신규 전장 <b style="color:#74f0ff;">[마을 지붕]</b>이 일반전·랭크전·2대2 온라인에 합류했습니다!<br><br>
+                        • <b style="color:#ffdf22;">입체적인 지붕 전투:</b> 높낮이가 다른 지붕과 2층 다락 지붕을 넘나들며 고지대를 선점하세요. 골목으로 떨어져도 나무 상자를 밟고 다시 지붕 위로 단숨에 복귀할 수 있습니다.<br>
+                        • <b style="color:#ff8a80;">🎅 굴뚝 산타의 깜짝 등장:</b> 전장 한쪽 지붕 굴뚝에서는 산타 할아버지가 쏙 들어갔다가 반짝이는 황금 연기와 함께 뿅! 튀어나와 <b>"호호호! 🎁"</b> 하며 여러분을 응원하고 있답니다!
                     </div>
 
-                    <!-- 🧊 2. 신규 무기: 고드름 발사기 (고드름 투척기) -->
-                    <h3 style="color:#00e5ff; border-bottom:2px solid #00e5ff; padding-bottom:6px; margin-top:0; font-size:1.38rem;">🧊 2. 신규 무기 [고드름 투척기 (고드름 발사기)] 출시!</h3>
-                    <div style="background:rgba(0,180,220,0.12); padding:15px 18px; border-radius:12px; border:1.5px solid #00bcd4; margin-bottom:18px;">
-                        <canvas id="news113IcicleCvs" width="760" height="135" style="width:100%; height:auto; border-radius:10px; border:1.5px solid #00e5ff; margin-bottom:12px; box-shadow:0 0 18px rgba(0,229,255,0.28);"></canvas>
-                        • <b style="color:#ffdf22;">고급 보조무기 (330 ⏳ · 3발 점사 · 탄창 15발):</b> 날카로운 고드름을 3발씩 빠르게 점사합니다.<br>
-                        • <b style="color:#74f0ff;">극강의 헤드샷 &amp; 가시 함정:</b> 몸통 <b>20</b> / 치명적 헤드샷 <b>65</b> 데미지! 벽이나 바닥에 꽂힌 고드름은 <b>4초간 가시 함정</b>으로 남아 밟은 적에게 피해를 줍니다.<br>
-                        • <b style="color:#ff7675;">💥 신규 상태이상 [동상 파열]:</b> 적중마다 동상 게이지가 <b>+10%</b> 누적되며, <b>100%</b>에 도달하면 동상 파열이 터져 <b>4초간 받는 피해 150% 증가 · 이동속도 0.75배</b> 디버프를 겁니다! (스킨 케이스 Vol.1에 전용 영웅 스킨 <b>[못 발사기]</b>도 함께 입고!)
+                    <!-- 🌐 2. 24시간 공식 서버 개편 -->
+                    <h3 style="color:#2ecc71; border-bottom:2px solid #2ecc71; padding-bottom:6px; margin-top:0; font-size:1.36rem;">🌐 2. 공식 서버 전면 개편 — 방장 없이 24시간 가동!</h3>
+                    <div style="background:rgba(46,204,113,0.12); padding:16px 18px; border-radius:12px; border:1.5px solid #27ae60; margin-bottom:18px;">
+                        기존 공식 서버는 유저 한 명이 방장이 되는 P2P 방식이었기 때문에, 방장이 나가거나 네트워크가 끊기면 방 전체가 멈추는 불편함이 있었습니다.<br>
+                        이제 공식 서버가 <b style="color:#2ecc71;">실시간 클라우드 서버(Firebase)</b>에 직접 연결되어 <b>방장이 없어도 24시간 내내 끊김 없이 돌아갑니다!</b><br>
+                        새벽이든 낮이든 원할 때 언제든 즉시 입장해 전 세계 유저들과 쾌적한 FFA 난투를 즐겨보세요!
                     </div>
 
-                    <!-- 🎁 뉴스 중간 깜짝 쿠폰 안내 -->
-                    <div style="background:linear-gradient(135deg, rgba(231,76,60,0.16), rgba(46,204,113,0.18)); border:1.5px dashed #ffdf22; border-radius:12px; padding:13px 16px; margin-bottom:18px; color:#fff8dc; font-size:0.97rem; line-height:1.7;">
-                        🎁 <b style="color:#ffdf22;">여기까지 꼼꼼히 읽어주신 여러분을 위한 깜짝 선물!</b><br>
-                        로비 코드 입력칸에 <b style="color:#74f0ff; background:rgba(0,0,0,0.45); padding:2px 8px; border-radius:6px; letter-spacing:0.8px;">christmas1</b> 을 입력해 보세요. 캐롤이 흘러나오는 한정 이모트 <b style="color:#2ecc71;">[🎄 크리스마스 댄스]</b>를 바로 선물해 드립니다! 전투 중 <b>[T]키</b>(모바일 💃 버튼)를 눌러 신나게 춤춰보세요!
+                    <!-- 🛡️ 3. 워퍼 벽뚫 버그 수정 -->
+                    <h3 style="color:#ea80fc; border-bottom:2px solid #9b59b6; padding-bottom:6px; margin-top:0; font-size:1.36rem;">🛡️ 3. 워퍼 벽뚫(비밀 공간 진입) 버그 완벽 수정!</h3>
+                    <div style="background:rgba(155,89,182,0.14); padding:15px 18px; border-radius:12px; border:1.5px solid #9b59b6; margin-bottom:18px;">
+                        공식 서버 등에서 고지대 아래쪽으로 워퍼 포탈을 설치해 벽 안쪽의 <b style="color:#ea80fc;">비밀 공간으로 들어가 버리는 벽뚫 버그</b>를 완전히 수정했습니다!<br>
+                        이제 지형 내부나 천장·벽으로 완전히 막힌 밀폐 공간에는 포탈 설치와 이동이 원천 차단되며, 벽 바로 바깥을 조준했을 때는 안전하게 바깥쪽으로 보정되어 공정하고 쾌적한 전투를 즐길 수 있습니다.
                     </div>
 
-                    <!-- ⚖️ 3. 대규모 무기 밸런스 패치 -->
-                    <h3 style="color:#ff7675; border-bottom:2px solid #ff5252; padding-bottom:6px; margin-top:0; font-size:1.38rem;">⚖️ 3. 대규모 무기 밸런스 패치</h3>
-                    <div style="background:rgba(231,76,60,0.1); padding:15px 18px; border-radius:12px; border:1.5px solid #c0392b; margin-bottom:18px; line-height:1.85;">
-                        🔻 <b style="color:#ff7675;">저격소총 너프:</b> 몸통 데미지가 <b>150</b>으로 감소했습니다. (헤드샷 즉사 유지)<br>
-                        🔻 <b style="color:#ff7675;">엑소건 너프:</b> 직격 몸 데미지 <b>65</b>, 벽 폭발 파편 데미지 <b>35</b>로 너프되었습니다.<br>
-                        🔻 <b style="color:#ff7675;">화염병 너프:</b> 폭발 및 화염 장판 틱 데미지가 <b>20</b>으로 너프되었습니다.<br>
-                        🛠️ <b style="color:#74f0ff;">얼음 광선 버그 수정:</b> 빙결과 함께 데미지가 들어가던 버그를 수정하여 <b>0 데미지 · 4초 순수 빙결</b> 무기로 정상화했습니다.<br>
-                        🔺 <b style="color:#2ecc71;">카타나 버프:</b> 기본 베기 데미지가 <b>90</b>으로 대폭 상향되었습니다! (반사 중 일반 공격 불가 정상 적용)<br>
-                        🔻 <b style="color:#ff7675;">쌍날검 너프:</b> 연속 베기 데미지가 기존 대비 10만큼 감소했습니다. (70 ➔ <b>60</b>)<br>
-                        🔻 <b style="color:#ff7675;">크로스보우 너프:</b> 장전 시간이 <b>0.5초 증가</b>했습니다. (1.0초 ➔ <b>1.5초</b>)<br>
-                        🔻 <b style="color:#ff7675;">콜트 워커 대폭 너프:</b> 과도한 화력을 조정해 몸 데미지 <b>140</b> / 헤드 데미지 <b>290</b>으로 대폭 너프되었습니다.<br>
-                        ⚖️ <b style="color:#ffdf22;">추가 조정:</b> 워프검 데미지 <b>70</b> 버프 · 워프스톤 쿨타임 <b>2초 감소(13초)</b> · 창 데미지 <b>45</b> 너프
+                    <!-- 🎁 뉴스 중간 깜짝 쿠폰 안내 (christmas2) -->
+                    <div style="background:linear-gradient(135deg, rgba(192,57,43,0.28), rgba(241,196,15,0.16), rgba(20,90,50,0.28)); border:2px dashed #ffdf22; border-radius:14px; padding:15px 18px; margin-bottom:20px; color:#fff8dc; font-size:1rem; line-height:1.75; box-shadow:0 0 18px rgba(255,223,34,0.2);">
+                        🎁 <b style="color:#ffdf22; font-size:1.12rem;">여기까지 읽으셨다면 깜짝 쿠폰 보상을 받아가세요!</b><br>
+                        로비 코드 입력칸에 <b style="color:#ffdf22; background:rgba(0,0,0,0.6); padding:3px 10px; border-radius:8px; border:1px solid #ffdf22; letter-spacing:1.2px; font-size:1.08rem;">christmas2</b> 를 입력하면,<br>
+                        처치한 적을 빨간 리본 선물상자로 곱게 포장했다가 <b>"팡!"</b> 터뜨리는 한정 피니셔 <b style="color:#2ecc71;">[🎁 선물포장 피니셔]</b>를 즉시 드립니다! (획득 후 무기고 ➔ 피니셔에서 장착!)
                     </div>
 
-                    <!-- ✨ 4. 그 외 기타 소식 -->
-                    <h3 style="color:#2ecc71; border-bottom:2px solid #2ecc71; padding-bottom:6px; margin-top:0; font-size:1.38rem;">✨ 4. 그 외 기타 소식 &amp; 디테일 개선</h3>
-                    <div style="background:rgba(46,204,113,0.1); padding:15px 18px; border-radius:12px; border:1.5px solid #27ae60; margin-bottom:18px;">
-                        • <b style="color:#ffdf22;">❄️ 기존 인기 맵 크리스마스 겨울 장식 추가:</b> 항구(꽁꽁 언 바다 &amp; 얼어붙은 화물선), 공원, 대규모 전장, 스테이션, 전주 한옥마을 등 일부 맵에 눈 내리는 효과, 크리스마스 트리, 눈사람, 선물상자 엄폐물 장식이 추가되었습니다!<br>
-                        • <b style="color:#74f0ff;">🎬 전용 모션 &amp; 이스터에그 강화:</b> <b>캔디케인 단검</b> 장착 2바퀴 회전·우클릭 앞으로 훅 찌르기·PC <b>[B]</b>키 2바퀴 회전 이스터에그 추가! <b>전쟁의 뿔</b>(전 스킨 포함) 사용 시 입에 대고 부는 모션과 음파·음표 연출이 추가되었습니다.<br>
-                        • <b style="color:#ea80fc;">🛠️ 버그 수정:</b> 한복·양복 코스튬 겹침 버그 수정, 진압 방패로 쌍절곤·쌍날검 2타 방어 시 게임 멈춤 오류 수정, 신규 크리스마스·동지 번들 무기 증발 방지 영구 보호 등록 완료!
+                    <!-- 🔥 4. 어드민 이벤트 3회 예고 + 어드민 랩 쇼케이스 -->
+                    <h3 style="color:#2ecc71; border-bottom:2px solid #2ecc71; padding-bottom:6px; margin-top:0; font-size:1.38rem;">🔥👑 4. 깜짝 어드민 이벤트 3연속 예고!</h3>
+                    <div style="background:linear-gradient(135deg, rgba(10,46,20,0.65), rgba(14,24,18,0.92)); padding:16px 18px; border-radius:14px; border:2px solid #2ecc71; margin-bottom:18px; box-shadow:0 0 22px rgba(46,204,113,0.25);">
+                        <!-- 💻 어드민 랩 라이브 쇼케이스 캔버스 -->
+                        <canvas id="news114AdminWrapCvs" width="760" height="175" style="width:100%; height:auto; border-radius:10px; border:2px solid #2ecc71; margin-bottom:14px; box-shadow:0 0 20px rgba(46,204,113,0.4);"></canvas>
+
+                        <div style="color:#a9dfbf; font-size:0.99rem; margin-bottom:12px;">
+                            초록빛 매트릭스 코드가 흐르는 전설의 비밀 등급 <b style="color:#2ecc71;">[💻 어드민 랩]</b>과 역대급 우편 보상을 얻을 수 있는 <b style="color:#ffdf22;">깜짝 어드민 이벤트</b>가 연말을 맞아 총 3차례 찾아옵니다! 로비 배너에서 실시간 카운트다운을 확인하세요!
+                        </div>
+
+                        <div style="display:grid; grid-template-columns:repeat(3, 1fr); gap:10px; margin-bottom:14px; text-align:center;">
+                            <div style="background:rgba(0,0,0,0.55); border:1.5px solid #2ecc71; border-radius:10px; padding:10px 8px;">
+                                <div style="color:#2ecc71; font-weight:900; font-size:0.86rem;">🔥 1회차</div>
+                                <div style="color:#fff; font-weight:900; font-size:1.05rem; margin:3px 0;">12월 21일</div>
+                                <div style="color:#ffdf22; font-size:0.88rem; font-weight:bold;">오전 11:45 ~ 오후 12:05</div>
+                            </div>
+                            <div style="background:rgba(192,57,43,0.32); border:2px solid #ffdf22; border-radius:10px; padding:10px 8px; box-shadow:0 0 14px rgba(255,223,34,0.28);">
+                                <div style="color:#ff8a80; font-weight:900; font-size:0.86rem;">🎄 2회차 (크리스마스 당일!)</div>
+                                <div style="color:#ffdf22; font-weight:900; font-size:1.08rem; margin:3px 0;">12월 25일</div>
+                                <div style="color:#fff; font-size:0.88rem; font-weight:bold;">오후 4:00 ~ 오후 4:20</div>
+                            </div>
+                            <div style="background:rgba(0,0,0,0.55); border:1.5px solid #2ecc71; border-radius:10px; padding:10px 8px;">
+                                <div style="color:#2ecc71; font-weight:900; font-size:0.86rem;">🔥 3회차</div>
+                                <div style="color:#fff; font-weight:900; font-size:1.05rem; margin:3px 0;">12월 27일</div>
+                                <div style="color:#ffdf22; font-size:0.88rem; font-weight:bold;">오전 11:50 ~ 오후 12:10</div>
+                            </div>
+                        </div>
+
+                        <div style="background:rgba(0,0,0,0.45); border-radius:10px; padding:11px 14px; font-size:0.95rem; line-height:1.75; border:1px solid rgba(46,204,113,0.4);">
+                            • <b style="color:#2ecc71;">이벤트 전용 코드 개편:</b> 기존 admin1·admin2 코드는 종료되며, 이벤트 시간 중 <b style="color:#ffdf22;">[admin3]</b> 입력 시 <b>어드민 랩</b> 획득!<br>
+                            • <b style="color:#ffdf22;">특급 우편함 선물:</b> 이벤트 시간 내 접속만 해도 <b>🎄 트리 30개</b> + 보호 크레딧 3 + 더블 크레딧 3 + 50 ⏳ + 룰렛 3회 + 2 💎 자동 발송!<br>
+                            • <b style="color:#74f0ff;">이벤트 버프:</b> 진행 시간 동안 모든 재화 획득량 <b>2배</b> &amp; 공식 랭크전 패배 시 <b>RP 차감 면제</b>!
+                        </div>
                     </div>
 
-                    <!-- 🍬🍪 [맨 아래] 캔디케인 단검 & 진저브레드 Atk소총 쇼케이스 -->
-                    <canvas id="news113BottomCvs" width="760" height="165" style="width:100%; height:auto; border-radius:12px; border:2px solid #ff8a80; margin-bottom:16px; box-shadow:0 0 22px rgba(231,76,60,0.28);"></canvas>
+                    <!-- 🌐 5. Birds 공식 포털 연결 -->
+                    <h3 style="color:#00e5ff; border-bottom:2px solid #00bcd4; padding-bottom:6px; margin-top:0; font-size:1.36rem;">🌐 5. 렌 모래시계가 [Birds 공식 포털]에 연결되었습니다!</h3>
+                    <div style="background:linear-gradient(135deg, rgba(14,68,128,0.45), rgba(10,36,68,0.7)); padding:16px 18px; border-radius:12px; border:1.5px solid #00e5ff; margin-bottom:18px; display:flex; justify-content:space-between; align-items:center; gap:14px; flex-wrap:wrap;">
+                        <div style="flex:1; min-width:260px;">
+                            이제 로비 상단 레벨 마크 바로 왼쪽에 <b style="color:#74f0ff;">[🌐 공식 포털]</b> 버튼이 추가되었습니다!<br>
+                            같은 개발자(<b>Birds STUDIO</b>)가 만든 다양한 웹 게임과 AI 프로젝트들을 별도 설치 없이 <b>무료로 빠르게</b> 플레이해 보세요!
+                        </div>
+                        <button type="button" class="main-btn" style="background:linear-gradient(135deg,#1e88e5,#00bcd4); color:#fff; border:2px solid #74f0ff; padding:10px 18px; font-size:1rem; box-shadow:0 4px 0 #0d47a1; white-space:nowrap;" onclick="window.open('https://koccer95-oss.github.io/birds.games/', '_blank', 'noopener,noreferrer')">🌐 Birds 공식 포털 바로가기 ↗</button>
+                    </div>
+
+                    <!-- ✨ 6. 기타 변경사항 -->
+                    <h3 style="color:#ffdf22; border-bottom:2px solid #f39c12; padding-bottom:6px; margin-top:0; font-size:1.36rem;">✨ 6. 기타 변경사항 &amp; 개선 내역</h3>
+                    <div style="background:rgba(243,156,18,0.1); padding:15px 18px; border-radius:12px; border:1.5px solid #f39c12; margin-bottom:18px; line-height:1.85;">
+                        • <b style="color:#2ecc71;">🤝 [2대2 온라인 (협동 봇전)] 신규 추가:</b> 전투 선택창 랭크전 위 배너에서 <b>방 코드 만들기 / 방 입장</b>으로 친구와 한 팀(BLUE)이 되어 상대 봇 2명(RED)과 2v2 대결을 펼칠 수 있습니다!<br>
+                        • <b style="color:#74f0ff;">❄️ [눈싸움 난투] 플레이 쾌적화 개편:</b> 눈덩이가 <b>탄창 무한</b>으로 바뀌어 쉬지 않고 시원하게 던질 수 있으며, 모바일에서는 <b>조준 후 손을 떼면 발사</b>되도록 조작감이 개선되었습니다. 목표 점수도 <b>30점</b>으로 상향되었고, 눈싸움 3승 퀘스트 수령 불가 버그를 수정했습니다!<br>
+                        • <b style="color:#ea80fc;">💃 공식 서버 이모트(춤) 허용 &amp; 티베깅 방지 시스템:</b> 이제 공식 서버에서도 자유롭게 춤을 추고 다른 유저에게 보여줄 수 있습니다! 단, <b>누군가가 사망 대기 상태일 때는 티베깅 방지를 위해 춤이 즉시 끊기고 사용할 수 없도록</b> 스마트하게 제어됩니다.<br>
+                        • <b style="color:#ff8a80;">🛠️ 안정성 및 버그 수정:</b> 크리스마스 출석 4일차 내부 코드 오류 수정, 부메랑·투척물 렌더링 최적화, 해킹 피해 계정 긴급 복구 시 2차 인증·기기 잠금 일괄 해제 보안 강화를 완료했습니다.
+                    </div>
+
+                    <div style="text-align:right; font-size:0.78rem; color:rgba(155, 180, 205, 0.28); margin:-10px 4px 10px 0; letter-spacing:0.4px; user-select:text;">
+                        🤫 ...1은 춤, 2는 선물포장... 어드민 이벤트도 3번인데, 혹시 3번째 크리스마스도 있지 않을까? 🌲
+                    </div>
 
                     <hr style="border: 1px solid #444; margin: 16px 0 12px 0;">
-                    <div id="newsWaitTxt" style="text-align:center; color:#bdc3c7; margin-bottom:12px; font-size:1.05rem; font-weight:bold;">(1.13 크리스마스 패치노트를 읽어보시면 5초 뒤 정독 보상이 등장합니다...)</div>
-                    <button id="btnNewsReward" class="main-btn" style="display:none; background:linear-gradient(90deg, #27ae60, #ffdf22, #e74c3c); color:#000; text-shadow:none; width:100%; margin-bottom:6px; box-shadow:0 4px 0 #145a32; font-size:1.25rem; font-weight:900; animation: blink 1.5s infinite;" onclick="window.claimNewsReward113()">🎄 1.13 크리스마스 패치노트 정독 완료! (10 🎄 트리 받기)</button>
+                    <div id="newsWaitTxt" style="text-align:center; color:#bdc3c7; margin-bottom:12px; font-size:1.05rem; font-weight:bold;">(1.14 크리스마스 2차 패치노트를 읽어보시면 5초 뒤 정독 보상이 등장합니다...)</div>
+                    <button id="btnNewsReward" class="main-btn" style="display:none; background:linear-gradient(90deg, #00bcd4, #ffdf22, #2ecc71); color:#000; text-shadow:none; width:100%; margin-bottom:6px; box-shadow:0 4px 0 #145a32; font-size:1.25rem; font-weight:900; animation: blink 1.5s infinite;" onclick="window.claimNewsReward114()">🎄 1.14 패치노트 정독 완료! (10 🎄 트리 + 4 💎 다이아 받기)</button>
                 </div>
 
                 <button class="main-btn" style="background:#555; width:100%; margin-top:4px;" onclick="window.closeNews()">닫기</button>
@@ -2133,6 +2153,8 @@
                         <div id="pwDigitalTime" style="margin-top:-2px; background:rgba(38,20,8,0.92); border:1.5px solid #f1c40f; border-radius:8px; padding:2px 8px; color:#ffdf22; font-size:0.78rem; font-weight:900; font-family:monospace; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,0.6);">00:00:00</div>
                     </div>
 
+                    <button type="button" id="btnOfficialPortal" onclick="window.open('https://koccer95-oss.github.io/birds.games/', '_blank', 'noopener,noreferrer')" style="background:linear-gradient(135deg,#1e88e5,#00bcd4); color:#fff; border:2px solid #74f0ff; border-radius:12px; padding:10px 14px; font-size:0.95rem; font-weight:900; cursor:pointer; box-shadow:0 4px 0 #0d47a1, 0 0 14px rgba(0,229,255,0.45); white-space:nowrap; text-shadow:1px 1px 2px rgba(0,0,0,0.6);">🌐 공식 포털</button>
+
                     <div onclick="window.openUserProfile()" title="내 프로필 보기" style="background: linear-gradient(135deg, #f1c40f, #f39c12); color: #fff; font-weight: bold; font-size: 1.8rem; width: 60px; height: 60px; border-radius: 50%; display:flex; align-items:center; justify-content:center; border: 3px solid #fff; box-shadow: 0 0 20px rgba(241,196,15,0.8); cursor: pointer; text-shadow: 2px 2px 4px #000;">
                         <span id="valLevel">1</span>
                     </div>
@@ -2345,7 +2367,7 @@
                             <div style="width:100%; margin-top:10px; padding:8px 14px; background:rgba(155,89,182,0.18); border:2px solid #ea80fc; border-radius:10px; display:flex; align-items:center; justify-content:space-between; gap:10px; box-sizing:border-box;">
                                 <div style="text-align:left;">
                                     <div style="color:#ea80fc; font-weight:900; font-size:1.05rem;">💃 덩실덩실 댄스</div>
-                                    <div style="color:#bdc3c7; font-size:0.82rem;">PC [T] / 모바일 [좌측 💃 버튼] · 기본 BGM과 함께 덩실덩실! (공식서버 불가)</div>
+                                    <div style="color:#bdc3c7; font-size:0.82rem;">PC [T] / 모바일 [좌측 💃 버튼] · 기본 BGM과 함께 덩실덩실! (공식서버: 사망 대기자 없을 때 가능)</div>
                                 </div>
                                 <button id="btnBuyDanceDung" class="buy-equip-btn" style="background:#ea80fc; color:#000; padding:8px 14px; font-size:0.98rem; flex:0 0 auto; min-width:120px; box-shadow:0 4px 0 #8e44ad;" onclick="window.buyDanceDung()">100 ⏳ 구매</button>
                             </div>
@@ -14476,7 +14498,7 @@ else if (wId === 48) {
                 setXqBtn('btnXq3', 'xq3-prog', quests.xmasSFWins || 0, 1, !!quests.cXmas3, '5 🎄');
                 let snowWins = parseInt(localStorage.getItem('ren_xmas_snow_wins')) || 0;
                 let snowClaimed = localStorage.getItem('ren_xmas_snow_quest_claimed') === 'true';
-                setXqBtn('btnXq4', 'xq4-prog', snowWins, 4, snowClaimed, '⭐ 눈덩이 발사기');
+                setXqBtn('btnXq4', 'xq4-prog', snowWins, 3, snowClaimed, '⭐ 눈덩이 발사기');
             } else if (xqBox) { xqBox.style.display = 'none'; }
 
             let hasNoti = false;
@@ -14484,7 +14506,7 @@ else if (wId === 48) {
                 if (!quests.cXmas1 && (quests.xmasSFPlays || 0) >= 3) hasNoti = true;
                 if (!quests.cXmas2 && (quests.xmasKills || 0) >= 15) hasNoti = true;
                 if (!quests.cXmas3 && (quests.xmasSFWins || 0) >= 1) hasNoti = true;
-                if (localStorage.getItem('ren_xmas_snow_quest_claimed') !== 'true' && (parseInt(localStorage.getItem('ren_xmas_snow_wins')) || 0) >= 4) hasNoti = true;
+                if (localStorage.getItem('ren_xmas_snow_quest_claimed') !== 'true' && (parseInt(localStorage.getItem('ren_xmas_snow_wins')) || 0) >= 3) hasNoti = true;
             }
             if(!quests.c1 && quests.kills>=10) hasNoti = true;
             if(!quests.c2 && quests.wins>=2) hasNoti = true;
@@ -15326,6 +15348,7 @@ else if (wId === 48) {
             let rwTxt = "";
             if (m.reward && m.reward.hg) rwTxt += `${m.reward.hg} ⏳ `;
             if (m.reward && m.reward.dia) rwTxt += `${m.reward.dia} 💎 `;
+            if (m.reward && m.reward.tree) rwTxt += `${m.reward.tree} 🎄 `;
             if (m.reward && m.reward.rp) rwTxt += `🏅 ${m.reward.rp > 0 ? '+' : ''}${m.reward.rp} RP `;
             if (m.reward && m.reward.passPoints) rwTxt += `🎟️ 패스 포인트 ${m.reward.passPoints > 0 ? '+' : ''}${m.reward.passPoints} `;
             if (m.reward && m.reward.protectCredit) rwTxt += `🛡️ 보호 크레딧 ${m.reward.protectCredit}개 `;
@@ -15374,6 +15397,11 @@ else if (wId === 48) {
 
         if (mail.reward && mail.reward.hg) hourglasses += mail.reward.hg;
         if (mail.reward && mail.reward.dia) diamonds += mail.reward.dia;
+        if (mail.reward && mail.reward.tree) {
+            window.xmasTrees = (parseInt(localStorage.getItem('ren_xmas_trees')) || 0) + (parseInt(mail.reward.tree) || 0);
+            localStorage.setItem('ren_xmas_trees', window.xmasTrees);
+            if (typeof window.syncLobbyTreeCurrencyUI === 'function') window.syncLobbyTreeCurrencyUI();
+        }
         if (mail.reward && mail.reward.rp) {
             window.playerRP = Math.max(0, (parseInt(window.playerRP) || 0) + (parseInt(mail.reward.rp) || 0));
             localStorage.setItem('ren_ranked_rp', window.playerRP);
@@ -15473,6 +15501,11 @@ else if (wId === 48) {
             if (!mail.isRead) {
                 if (mail.reward && mail.reward.hg) hourglasses += mail.reward.hg;
                 if (mail.reward && mail.reward.dia) diamonds += mail.reward.dia;
+                if (mail.reward && mail.reward.tree) {
+                    window.xmasTrees = (parseInt(localStorage.getItem('ren_xmas_trees')) || 0) + (parseInt(mail.reward.tree) || 0);
+                    localStorage.setItem('ren_xmas_trees', window.xmasTrees);
+                    if (typeof window.syncLobbyTreeCurrencyUI === 'function') window.syncLobbyTreeCurrencyUI();
+                }
                 if (mail.reward && mail.reward.protectCredit) {
                     window.rankProtectCredits = (window.rankProtectCredits || 0) + mail.reward.protectCredit;
                     localStorage.setItem('ren_rank_protect_credits', window.rankProtectCredits);
@@ -16422,7 +16455,7 @@ else if (wId === 48) {
         if (hourglasses < 100) {
             return window.showToast("모래시계가 부족합니다! (100 ⏳ 필요)", "#e74c3c");
         }
-        window.cConfirm(`<b style="color:#ea80fc;">💃 덩실덩실 댄스</b>를 <b style="color:#f1c40f;">100 ⏳</b>에 구매하시겠습니까?<br><span style="color:#bdc3c7; font-size:0.9rem;">(PC: T키 / 모바일: 좌측 💃 버튼 · 공식서버 사용 불가)</span>`, () => {
+        window.cConfirm(`<b style="color:#ea80fc;">💃 덩실덩실 댄스</b>를 <b style="color:#f1c40f;">100 ⏳</b>에 구매하시겠습니까?<br><span style="color:#bdc3c7; font-size:0.9rem;">(PC: T키 / 모바일: 좌측 💃 버튼 · 공식서버: 사망 대기자 없을 때 가능)</span>`, () => {
             if (hourglasses < 100) return window.showToast("모래시계가 부족합니다!", "#e74c3c");
             hourglasses -= 100;
             localStorage.setItem('ren_hourglass', hourglasses);
@@ -16895,13 +16928,12 @@ else if (wId === 48) {
                 window.updateMenuUI();
             }
         }
-        // 💡 어드민 랩 지급 비밀 코드 (어드민 이벤트 기간용)
-        else if (code === 'admin1' || code === 'admin2') {
+        else if (code === 'admin3') {
             if (typeof window.updateTimeAndBanners === 'function') window.updateTimeAndBanners();
-            let curEventIdx = window.forceHiddenAdminEvent ? 'force' : window.adminEventIndex;
-            let codeKey = 'ren_code_' + code + '_' + curEventIdx;
+            let curEventIdx = window.forceHiddenAdminEvent ? ('force_' + (window.forceHiddenAdminEventUntil || 0)) : ('xmas_' + window.adminEventIndex);
+            let codeKey = 'ren_code_admin3_' + curEventIdx;
 
-            if (!window.isSecretEventActive()) return window.showToast("❌ 현재 어드민 이벤트 기간이 아닙니다!", "#e74c3c");
+            if (!window.isHiddenAdminEvent) return window.showToast("❌ 현재 어드민 이벤트 기간이 아닙니다!", "#e74c3c");
             if (localStorage.getItem(codeKey)) return window.showToast("이번 회차의 어드민 코드는 이미 사용하셨습니다! 다음 시간을 노리세요.", "#e74c3c");
             
             window.adminWraps = JSON.parse(localStorage.getItem('ren_admin_wraps')) || [];
@@ -17235,7 +17267,6 @@ else if (wId === 48) {
         }
     };
 
-    // 🔓 [개발자 전용] 해킹 피해 계정 긴급 복구 (비밀번호 강제 재설정 + 해커 기기 잠금 해제)
     window.adminRecoverHackedAccount = async function() {
         if (localStorage.getItem('ren_dev_verified') !== 'true') {
             return window.showToast("🔒 개발자 인증 계정 전용 기능입니다!", "#e74c3c");
@@ -17267,6 +17298,9 @@ else if (wId === 48) {
             acc.pw = newPw;
             acc.blockOtherDevices = false;
             acc.allowedDeviceId = '';
+            acc.twofaEnabled = false;
+            acc.twofaEpoch = 0;
+            acc.ownerDeviceId = '';
             acc.updatedAt = nextTs;
             if (!acc.data || typeof acc.data !== 'object') acc.data = {};
             if (oldHackerPw && oldHackerPw !== newPw) {
@@ -17276,18 +17310,25 @@ else if (wId === 48) {
             acc.data.ren_password = newPw;
             acc.data.ren_pw_v2_upgraded = 'true';
             acc.data.ren_lock_other_devices = 'false';
+            acc.data.ren_twofa_enabled = 'false';
             delete acc.data.ren_allowed_device_id;
+            delete acc.data.ren_twofa_epoch;
+            delete acc.data.ren_account_owner_device;
 
-            let putRes = await fetch(`${baseUrl}/accounts/${targetKey}.json`, {
-                method: 'PUT',
-                headers: { 'Content-Type': 'application/json' },
-                body: JSON.stringify(acc)
-            });
+            let [putRes] = await Promise.all([
+                fetch(`${baseUrl}/accounts/${targetKey}.json`, {
+                    method: 'PUT',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(acc)
+                }),
+                fetch(`${baseUrl}/banned_history/twofa_approved/${targetKey}.json`, { method: 'DELETE' }).catch(() => {}),
+                fetch(`${baseUrl}/login_approvals/${targetKey}.json`, { method: 'DELETE' }).catch(() => {})
+            ]);
             if (!putRes.ok) throw new Error('HTTP ' + putRes.status);
 
             document.getElementById('adminHackNickInput').value = '';
             document.getElementById('adminHackNewPwInput').value = '';
-            window.cAlert(`✅ <b>[${acc.nick}] 계정 긴급 복구 완료!</b><br><br>임시 새 비밀번호: <b style="color:#ffdf22; font-size:1.3rem;">${newPw}</b><br>기기 잠금이 해제되었으며, 해커는 자동 로그아웃됩니다.<br>원래 유저에게 새 비밀번호를 전달하고 로그인 후 <b>[🔒 내 기기에 로그인 금지]</b>를 켜라고 안내해 주세요!`);
+            window.cAlert(`✅ <b>[${acc.nick}] 계정 긴급 복구 완료!</b><br><br>임시 새 비밀번호: <b style="color:#ffdf22; font-size:1.3rem;">${newPw}</b><br>• <b>이 기기만 사용(기기 잠금)</b> 해제 완료<br>• <b>2단계 인증 &amp; 기존 소유 기기 고정</b> 초기화 완료<br>• 해커는 자동 로그아웃되며 옛 비밀번호 재접속 시 즉시 정지됩니다.<br><br>원래 유저에게 새 비밀번호를 전달하고 로그인 후 보안 설정을 다시 켜라고 안내해 주세요!`);
         } catch (e) {
             window.showToast("❌ 계정 복구 실패: " + (e.message || '서버 오류'), "#e74c3c", 3500);
         }
@@ -17553,6 +17594,14 @@ else if (wId === 48) {
                 window.showToast("이미 [시공간 워퍼] 스킨을 보유 중입니다!", "#f1c40f");
             }
         }
+        else if (code.toLowerCase() === 'admin') {
+            let until = Date.now() + (20 * 60 * 1000);
+            window.forceHiddenAdminEventUntil = until;
+            window.forceHiddenAdminEvent = true;
+            localStorage.setItem('ren_force_admin_until', String(until));
+            if (typeof window.updateTimeAndBanners === 'function') window.updateTimeAndBanners();
+            window.showToast("🔥 [테스트] 깜짝 어드민 이벤트가 20분간 시작되었습니다!", "#2ecc71", 4000);
+        }
         else {
             window.showToast("❌ 유효하지 않은 관리자 코드입니다.", "#e74c3c");
         }
@@ -17624,19 +17673,25 @@ else if (wId === 48) {
     // ----------------------------------------------------
     // 6. 인게임 코어 시스템 및 온라인 렌더링
     // ----------------------------------------------------
-    window.startOfficialServerMode = function() {
-        isArcade = false; window.isOfficialServer = true; window.isPrivateRoom = false; window.privateRoomCode = null;
-        window.isRankedMode = false;
-        teamSize = 20; targetScore = 999999; currentMap = 'massive'; 
+    window.startOfficialServerMode = async function() {
+        if (typeof window.checkOfficialServerAvailable === 'function') {
+            let canEnter = await window.checkOfficialServerAvailable();
+            if (!canEnter) return;
+        }
+        isArcade = false;
+        window.isOfficialServer = true;
+        window.isFirebaseOfficial = true;
+        window.isPrivateRoom = false; window.privateRoomCode = null;
+        window.isSnowballCoop = false; window.isSnowballCoopHost = false; window.snowCoopRoomCode = null;
+        window.isOnline2v2Coop = false; window.isOnline2v2Host = false; window.online2v2RoomCode = null;
+        window.isSurvivalMode = false; window.isRankedMode = false; window.isZombieMode = false;
+        window.isTrainingMode = false; window.isMapMakerBattle = false;
+        teamSize = 20; targetScore = 999999; currentMap = 'massive';
         isBurningForest = false;
-        document.getElementById('targetScoreTxt').innerText = "🌐 공식 서버 개인전 (전원 적!)";
-        window.switchScreen('gameUI'); 
-        window.initFPSNetwork('renfps-kr-v48-channel-3'); 
-        
-        setTimeout(() => {
-            if (myPlayer) myPlayer.team = Math.floor(Math.random() * 10000) + 10; // 💡 10 이상의 완벽한 랜덤 고유 팀번호 발급! (팀킬 방지 룰에 의해 서로를 적으로 인식)
-            initGame();
-        }, 1000);
+        document.getElementById('targetScoreTxt').innerText = "🌐 24시간 공식 서버 (전원 적!)";
+        window.switchScreen('gameUI');
+        initGame();
+        window.initFirebaseOfficialServer();
     };
 
     window.createPrivateRoom = function() {
@@ -17688,17 +17743,22 @@ else if (wId === 48) {
                 window.showToast("🚨 랭크전 탈주로 20 RP 차감됨!", "#e74c3c");
             }
             gameState = 'MENU';
+            if (window.isFirebaseOfficial && typeof window.stopFirebaseOfficialServer === 'function') {
+                window.stopFirebaseOfficialServer();
+            }
             if (window.isOfficialServer) {
                 if (hostConn) { hostConn.close(); hostConn = null; }
                 if (peer) { peer.destroy(); peer = null; }
                 guestConns.forEach(c => c.close()); guestConns = [];
                 isHost = false; window.networkPlayers = {};
             }
+            window.isFirebaseOfficial = false;
             let wasMmBattle = !!window.isMapMakerBattle;
             let backToWm = !!window.mmReturnToWeaponMaker;
             if (WEAPONS[901]) delete WEAPONS[901];
             window.activeCustomWeapon = null;
             window.isOfficialServer = false; window.isPrivateRoom = false; window.isSnowballCoop = false; window.isSnowballCoopHost = false; window.snowCoopRoomCode = null;
+            window.isOnline2v2Coop = false; window.isOnline2v2Host = false; window.online2v2RoomCode = null;
             window.isSurvivalMode = false; isArcade = false; window.isTrainingMode = false; window.isMapMakerBattle = false; window.mmReturnToWeaponMaker = false;
             
             if (wasMmBattle && backToWm && typeof window.openWeaponMakerEditor === 'function') {
@@ -17720,12 +17780,13 @@ else if (wId === 48) {
         document.getElementById('modeSelectModal').style.display = 'none';
         window.isOfficialServer = false; window.isPrivateRoom = false;
         window.isSnowballCoop = false; window.isSnowballCoopHost = false; window.snowCoopRoomCode = null;
+        window.isOnline2v2Coop = false; window.isOnline2v2Host = false; window.online2v2RoomCode = null;
         window.isSurvivalMode = false; window.isRankedMode = false; window.isZombieMode = false;
         isArcade = true; arcadeType = 'snowball_brawl';
-        teamSize = 2; targetScore = 25; currentMap = 'apt_playground'; isBurningForest = false;
-        document.getElementById('targetScoreTxt').innerText = "25 (❄️ 눈싸움 난투 2v2)";
+        teamSize = 2; targetScore = 30; currentMap = 'apt_playground'; isBurningForest = false;
+        document.getElementById('targetScoreTxt').innerText = "30 (❄️ 눈싸움 난투 2v2)";
         window.switchScreen('gameUI'); initGame();
-        window.showToast("❄️ 눈싸움 난투! 눈 쌓인 바닥을 눌러 눈덩이를 만들고 25점을 먼저 얻으세요!", "#74f0ff", 3500);
+        window.showToast("❄️ 눈싸움 난투! 무한 눈덩이로 30점을 먼저 얻으세요!", "#74f0ff", 3500);
     };
 
     window.initSnowballCoopNetwork = function(code, asHost) {
@@ -17762,10 +17823,11 @@ else if (wId === 48) {
         document.getElementById('modeSelectModal').style.display = 'none';
         window.isOfficialServer = true; window.isPrivateRoom = true;
         window.isSnowballCoop = true; window.isSnowballCoopHost = true; window.snowCoopRoomCode = code;
+        window.isOnline2v2Coop = false; window.isOnline2v2Host = false; window.online2v2RoomCode = null;
         window.isSurvivalMode = false; window.isRankedMode = false; window.isZombieMode = false;
         isArcade = true; arcadeType = 'snowball_brawl';
-        teamSize = 2; targetScore = 25; currentMap = 'apt_playground'; isBurningForest = false;
-        document.getElementById('targetScoreTxt').innerText = `25 (❄️ 협동 방 [${code}])`;
+        teamSize = 2; targetScore = 30; currentMap = 'apt_playground'; isBurningForest = false;
+        document.getElementById('targetScoreTxt').innerText = `30 (❄️ 협동 방 [${code}])`;
         window.switchScreen('gameUI');
         window.initSnowballCoopNetwork(code, true);
         initGame();
@@ -17778,20 +17840,99 @@ else if (wId === 48) {
             document.getElementById('modeSelectModal').style.display = 'none';
             window.isOfficialServer = true; window.isPrivateRoom = true;
             window.isSnowballCoop = true; window.isSnowballCoopHost = false; window.snowCoopRoomCode = code;
+            window.isOnline2v2Coop = false; window.isOnline2v2Host = false; window.online2v2RoomCode = null;
             window.isSurvivalMode = false; window.isRankedMode = false; window.isZombieMode = false;
             isArcade = true; arcadeType = 'snowball_brawl';
-            teamSize = 2; targetScore = 25; currentMap = 'apt_playground'; isBurningForest = false;
-            document.getElementById('targetScoreTxt').innerText = `25 (❄️ 협동 방 [${code}])`;
+            teamSize = 2; targetScore = 30; currentMap = 'apt_playground'; isBurningForest = false;
+            document.getElementById('targetScoreTxt').innerText = `30 (❄️ 협동 방 [${code}])`;
             window.switchScreen('gameUI');
             window.initSnowballCoopNetwork(code, false);
             initGame();
         });
     };
 
+    window.initOnline2v2Network = function(code, asHost) {
+        if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+        hostConn = null; guestConns = []; window.networkPlayers = {};
+        let roomId = 'renfps-2v2-' + code;
+        window.PUBLIC_ROOM = roomId;
+
+        if (asHost) {
+            isHost = true;
+            peer = new Peer(roomId, { config: { 'iceServers': [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
+            peer.on('open', () => {
+                window.showToast(`🤝 2대2 온라인 방 생성! [코드: ${code}] 친구에게 코드를 알려주세요!`, "#2ecc71", 4500);
+            });
+            peer.on('connection', setupHost);
+            peer.on('error', () => window.showToast("❌ 방 생성 오류! 다시 시도해 주세요.", "#e74c3c"));
+        } else {
+            isHost = false;
+            peer = new Peer(myPeerId, { config: { 'iceServers': [{ urls: 'stun:stun.l.google.com:19302' }, { urls: 'stun:stun1.l.google.com:19302' }] } });
+            peer.on('open', () => {
+                hostConn = peer.connect(roomId, { reliable: true });
+                hostConn.on('open', () => {
+                    setupGuest(hostConn);
+                    window.showToast(`✅ [코드: ${code}] 2대2 온라인 방 입장 완료!`, "#2ecc71", 3200);
+                });
+                hostConn.on('error', () => window.showToast("❌ 방에 연결할 수 없습니다. 코드를 확인하세요!", "#e74c3c"));
+            });
+            peer.on('error', () => window.showToast("❌ 해당 코드의 2대2 방을 찾을 수 없습니다!", "#e74c3c"));
+        }
+    };
+
+    window.createOnline2v2Room = function() {
+        let code = Math.floor(1000 + Math.random() * 9000).toString();
+        document.getElementById('modeSelectModal').style.display = 'none';
+        window.isOfficialServer = true; window.isPrivateRoom = true;
+        window.isSnowballCoop = false; window.isSnowballCoopHost = false; window.snowCoopRoomCode = null;
+        window.isOnline2v2Coop = true; window.isOnline2v2Host = true; window.online2v2RoomCode = code;
+        window.isSurvivalMode = false; window.isRankedMode = false; window.isZombieMode = false;
+        isArcade = false; teamSize = 2; targetScore = 10; isBurningForest = false;
+        let mapPool = ['port', 'park', 'antarctic', 'haeundae', 'forest', 'jeonju', 'clocktower', 'santa_factory', 'village_roof', 'western'];
+        currentMap = mapPool[Math.floor(Math.random() * mapPool.length)];
+        document.getElementById('targetScoreTxt').innerText = `10 (🤝 2대2 온라인 [${code}])`;
+        window.switchScreen('gameUI');
+        window.initOnline2v2Network(code, true);
+        initGame();
+    };
+
+    window.joinOnline2v2Room = function() {
+        window.cPrompt("입장할 2대2 온라인 방 코드 4자리를 입력하세요:", "예: 1234", (code) => {
+            if (!code || !/^\d{4}$/.test(code.trim())) return window.showToast("코드는 4자리 숫자여야 합니다.", "#e74c3c");
+            code = code.trim();
+            document.getElementById('modeSelectModal').style.display = 'none';
+            window.isOfficialServer = true; window.isPrivateRoom = true;
+            window.isSnowballCoop = false; window.isSnowballCoopHost = false; window.snowCoopRoomCode = null;
+            window.isOnline2v2Coop = true; window.isOnline2v2Host = false; window.online2v2RoomCode = code;
+            window.isSurvivalMode = false; window.isRankedMode = false; window.isZombieMode = false;
+            isArcade = false; teamSize = 2; targetScore = 10; currentMap = 'port'; isBurningForest = false;
+            document.getElementById('targetScoreTxt').innerText = `10 (🤝 2대2 온라인 [${code}])`;
+            window.switchScreen('gameUI');
+            window.initOnline2v2Network(code, false);
+            initGame();
+        });
+    };
+
+    window.handleOnline2v2Event = function(data) {
+        if (!window.isOnline2v2Coop) return;
+        if (data.action === 'map_sync' && !isHost) {
+            if (data.map && MAP_DATA[data.map] && currentMap !== data.map) {
+                currentMap = data.map;
+                platforms = []; decorations = [];
+                MAP_DATA[currentMap].init();
+                if (myPlayer) { myPlayer.x = 300; myPlayer.y = 100; myPlayer.vx = 0; myPlayer.vy = 0; }
+            }
+            if (data.score) { score = data.score; updateScoreUI(); }
+        } else if (data.action === 'gameover' && !isHost && gameState === 'PLAYING') {
+            endGame(data.winnerTeam);
+        }
+    };
+
     window.openModeSelect = function() {
         if (window._staleSessionLocked) {
             return window.showToast("🔄 다른 기기에서 계정이 동기화되었습니다! 새로고침 후 시작해 주세요.", "#f1c40f", 3500);
         }
+        window.isOnline2v2Coop = false; window.isOnline2v2Host = false; window.online2v2RoomCode = null;
         let sbBan = document.getElementById('snowballBrawlModeBanner');
         if (sbBan) sbBan.style.display = window.isChristmasEventActive ? 'flex' : 'none';
         document.getElementById('modeSelectModal').style.display = 'flex';
@@ -18241,7 +18382,9 @@ else if (wId === 48) {
                     let safeKbX = (typeof kbX === 'number' && !isNaN(kbX)) ? Math.round(Math.max(-22, Math.min(22, kbX)) * 10) / 10 : 0;
                     let safeKbY = (typeof kbY === 'number' && !isNaN(kbY)) ? Math.round(Math.max(-16, Math.min(14, kbY)) * 10) / 10 : 0;
                     let packet = { type: 'hit', targetId: targetId, dmg: numDmg, hitType: type, senderTeam: myPlayer.team, kbX: safeKbX, kbY: safeKbY, pierceShield: isPierce };
-                    if (isHost) {
+                    if (window.isFirebaseOfficial) {
+                        window.fbOfficialSend(packet);
+                    } else if (isHost) {
                         guestConns.forEach(gc => { if (gc && gc.open) { try { gc.send(packet); } catch(e) {} } });
                     } else if (hostConn && hostConn.open) {
                         try { hostConn.send(packet); } catch(e) {}
@@ -18331,7 +18474,7 @@ else if (wId === 48) {
             const setupSnowEnt = (ent, idxOffset) => {
                 ent.loadout = { 1: 78, 2: 78, 3: 78, 4: 78 };
                 ent.activeSlot = 1;
-                ent.mags = { 1: 1, 2: 0, 4: 0 };
+                ent.mags = { 1: 999, 2: 0, 4: 0 };
                 ent.hp = 999999; ent.maxHp = 999999;
                 ent.snowCraftTimer = 0; ent.snowHitFlash = 0;
                 ent.x = ent.team === 1 ? (180 + idxOffset * 90) : (MAP_DATA[currentMap].width - 280 - idxOffset * 90);
@@ -18351,6 +18494,17 @@ else if (wId === 48) {
                     let enemyBot = createEntity(2, false);
                     setupSnowEnt(enemyBot, i);
                     entities.push(enemyBot);
+                }
+            }
+        } else if (window.isOnline2v2Coop) {
+            myPlayer = createEntity(1, true);
+            myPlayer.nickname = localStorage.getItem('ren_nick') || '플레이어';
+            myPlayer.x = window.isOnline2v2Host ? 200 : 300;
+            myPlayer.y = 100;
+            entities.push(myPlayer);
+            if (window.isOnline2v2Host) {
+                for (let i = 0; i < 2; i++) {
+                    entities.push(createEntity(2, false));
                 }
             }
         } else if (window.isOfficialServer || window.isPrivateRoom) {
@@ -19280,6 +19434,8 @@ else if (wId === 48) {
     // 💡 멀티플레이어 온라인 통신 엔진 (파티 모드 삭제 완료)
     // ==========================================
     window.kickFromOfficialServer = function(reasonHtml) {
+        if (typeof window.stopFirebaseOfficialServer === 'function') window.stopFirebaseOfficialServer();
+        window.isFirebaseOfficial = false;
         window.isOfficialServer = false;
         if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
         hostConn = null;
@@ -19361,6 +19517,9 @@ else if (wId === 48) {
     function setupHost(c) {
         const bindEvents = () => {
             if (!guestConns.includes(c)) guestConns.push(c);
+            if (window.isOnline2v2Coop && isHost && c.open) {
+                try { c.send({ type: 'coop2v2_event', action: 'map_sync', map: currentMap, score: score }); } catch (e) {}
+            }
             c.on('data', data => {
                 if(data.type === 'sync') { 
                     window.networkPlayers[data.id] = data.state; 
@@ -19371,7 +19530,8 @@ else if (wId === 48) {
                 else if(data.type === 'shoot') { replicateShoot(data); guestConns.forEach(gc => { if(gc.open && gc.peer !== c.peer) gc.send(data); }); }
                 else if(data.type === 'hit') { applyNetworkHit(data); guestConns.forEach(gc => { if(gc.open && gc.peer !== c.peer) gc.send(data); }); }
                 else if(data.type === 'snow_event') { window.handleSnowCoopEvent(data); guestConns.forEach(gc => { if(gc.open && gc.peer !== c.peer) gc.send(data); }); }
-                else if(data.type === 'throw_inst' || data.type === 'throw_charge') { replicateThrow(data); guestConns.forEach(gc => { if(gc.open && gc.peer !== c.peer) gc.send(data); }); } // 💡 투척물 중계!
+                else if(data.type === 'coop2v2_event') { window.handleOnline2v2Event(data); guestConns.forEach(gc => { if(gc.open && gc.peer !== c.peer) gc.send(data); }); }
+                else if(data.type === 'throw_inst' || data.type === 'throw_charge') { replicateThrow(data); guestConns.forEach(gc => { if(gc.open && gc.peer !== c.peer) gc.send(data); }); }
             });
             c.on('close', () => removeGuest(c)); c.on('error', () => removeGuest(c));
         };
@@ -19415,7 +19575,8 @@ else if (wId === 48) {
             else if(data.type === 'shoot') { replicateShoot(data); }
             else if(data.type === 'hit') { applyNetworkHit(data); }
             else if(data.type === 'snow_event') { window.handleSnowCoopEvent(data); }
-            else if(data.type === 'throw_inst' || data.type === 'throw_charge') { replicateThrow(data); } // 💡 투척물 수신!
+            else if(data.type === 'coop2v2_event') { window.handleOnline2v2Event(data); }
+            else if(data.type === 'throw_inst' || data.type === 'throw_charge') { replicateThrow(data); }
         });
         c.on('close', () => { window.showToast("방장과의 연결이 끊어졌습니다.", "#e74c3c"); });
     }
@@ -19459,15 +19620,19 @@ else if (wId === 48) {
     window.sendMyNetworkSync = function() {
         if(!window.isOfficialServer || !myPlayer) return;
         let safeHp = (typeof myPlayer.hp === 'number' && !isNaN(myPlayer.hp)) ? Math.max(0, Math.floor(myPlayer.hp)) : myPlayer.maxHp;
-        let state = { x: Math.round(myPlayer.x), y: Math.round(myPlayer.y), hp: safeHp, maxHp: myPlayer.maxHp, dir: myPlayer.dir, aimX: Math.round(myPlayer.aimX), aimY: Math.round(myPlayer.aimY), wId: myPlayer.loadout[myPlayer.activeSlot], name: myPlayer.nickname, team: myPlayer.team, respawnTimer: Math.max(0, Math.round(myPlayer.respawnTimer || 0)), level: playerLevel, rp: window.playerRP, isDev: (localStorage.getItem('ren_dev_verified') === 'true'), deflectTimer: Math.round(myPlayer.deflectTimer||0), twinBlockTimer: Math.round(myPlayer.twinBlockTimer||0), shieldDropTimer: Math.max(0, Math.round(myPlayer.shieldDropTimer||0)), snowballs: myPlayer.mags[1] || 0, snowCraftTimer: Math.round(myPlayer.snowCraftTimer || 0) };
-        let syncedBots = (window.isSnowballCoop && isHost)
+        let state = { x: Math.round(myPlayer.x), y: Math.round(myPlayer.y), hp: safeHp, maxHp: myPlayer.maxHp, dir: myPlayer.dir, aimX: Math.round(myPlayer.aimX), aimY: Math.round(myPlayer.aimY), wId: myPlayer.loadout[myPlayer.activeSlot], name: myPlayer.nickname, team: myPlayer.team, respawnTimer: Math.max(0, Math.round(myPlayer.respawnTimer || 0)), level: playerLevel, rp: window.playerRP, isDev: (localStorage.getItem('ren_dev_verified') === 'true'), deflectTimer: Math.round(myPlayer.deflectTimer||0), twinBlockTimer: Math.round(myPlayer.twinBlockTimer||0), shieldDropTimer: Math.max(0, Math.round(myPlayer.shieldDropTimer||0)), snowballs: myPlayer.mags[1] || 0, snowCraftTimer: Math.round(myPlayer.snowCraftTimer || 0), isDancing: !!myPlayer.isDancing, danceType: myPlayer.danceType || null };
+        let syncedBots = ((window.isSnowballCoop || window.isOnline2v2Coop) && isHost)
             ? entities.filter(e => !e.isPlayer && !e.isNetworkPlayer).map(b => ({
-                id: 'bot_' + b.id, x: Math.round(b.x), y: Math.round(b.y), hp: b.hp, maxHp: b.maxHp,
-                dir: b.dir, aimX: Math.round(b.aimX), aimY: Math.round(b.aimY), wId: 78,
-                name: b.nickname, team: b.team, respawnTimer: 0,
+                id: 'bot_' + b.id, x: Math.round(b.x), y: Math.round(b.y), hp: Math.max(0, Math.floor(b.hp)), maxHp: b.maxHp,
+                dir: b.dir, aimX: Math.round(b.aimX), aimY: Math.round(b.aimY), wId: window.isSnowballCoop ? 78 : b.loadout[b.activeSlot],
+                name: b.nickname, team: b.team, respawnTimer: Math.max(0, Math.round(b.respawnTimer || 0)),
                 snowballs: b.mags[1] || 0, snowCraftTimer: Math.round(b.snowCraftTimer || 0)
             }))
             : [];
+        if (window.isFirebaseOfficial && typeof window.fbOfficialSyncState === 'function') {
+            window.fbOfficialSyncState(state);
+            return;
+        }
         let packet = { type: 'sync', id: myPeerId, state: state, bots: syncedBots, score: isHost ? score : undefined };
 
         if(isHost) {
@@ -19477,6 +19642,241 @@ else if (wId === 48) {
             try { hostConn.send(packet); } catch(e) {}
         }
     };
+
+    window.isFirebaseOfficial = false;
+    window._fbOff = { sse: null, sseOk: false, pollTimer: null, cleanTimer: null, lastPutAt: 0, lastHash: '', lastHp: -1, seenEvents: {}, seenHits: {} };
+
+    window.fbOfficialSyncState = function(state) {
+        if (!window.isFirebaseOfficial) return;
+        let baseUrl = (typeof window.getS2VoteBaseUrl === 'function') ? window.getS2VoteBaseUrl() : '';
+        if (!baseUrl) return;
+
+        let now = Date.now();
+        let st = window._fbOff;
+        let urgent = (state.hp <= 0 && st.lastHp > 0) || (state.hp > 0 && st.lastHp <= 0) || (state.hp !== st.lastHp);
+        let hash = `${state.x},${state.y},${state.hp},${state.dir},${state.aimX},${state.aimY},${state.wId},${state.respawnTimer},${state.deflectTimer},${state.twinBlockTimer},${state.shieldDropTimer},${state.isDancing ? state.danceType : 0}`;
+
+        if (!urgent) {
+            if (now - st.lastPutAt < 100) return;
+            if (hash === st.lastHash && now - st.lastPutAt < 2500) return;
+        }
+        st.lastPutAt = now;
+        st.lastHash = hash;
+        st.lastHp = state.hp;
+
+        fetch(`${baseUrl}/official_server/players/${encodeURIComponent(myPeerId)}.json`, {
+            method: 'PUT',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ ...state, ts: now })
+        }).catch(() => {});
+    };
+
+    window.fbOfficialSend = function(packet) {
+        if (!window.isFirebaseOfficial || !packet) return;
+        let baseUrl = (typeof window.getS2VoteBaseUrl === 'function') ? window.getS2VoteBaseUrl() : '';
+        if (!baseUrl) return;
+
+        let payload = { ...packet, ts: Date.now() };
+        if (packet.type === 'hit' && packet.targetId) {
+            fetch(`${baseUrl}/official_server/hits/${encodeURIComponent(packet.targetId)}.json`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(() => {});
+        } else {
+            fetch(`${baseUrl}/official_server/events.json`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            }).catch(() => {});
+        }
+    };
+
+    window.stopFirebaseOfficialServer = function(useKeepalive = false) {
+        let st = window._fbOff;
+        if (st.sse) { try { st.sse.close(); } catch (e) {} st.sse = null; }
+        if (st.pollTimer) { clearInterval(st.pollTimer); st.pollTimer = null; }
+        if (st.cleanTimer) { clearInterval(st.cleanTimer); st.cleanTimer = null; }
+        st.sseOk = false;
+        st.seenEvents = {};
+        st.seenHits = {};
+        st.lastHash = '';
+        st.lastHp = -1;
+
+        let baseUrl = (typeof window.getS2VoteBaseUrl === 'function') ? window.getS2VoteBaseUrl() : '';
+        if (baseUrl && window.isFirebaseOfficial) {
+            let opts = { method: 'DELETE' };
+            if (useKeepalive) opts.keepalive = true;
+            fetch(`${baseUrl}/official_server/players/${encodeURIComponent(myPeerId)}.json`, opts).catch(() => {});
+            fetch(`${baseUrl}/official_server/hits/${encodeURIComponent(myPeerId)}.json`, opts).catch(() => {});
+        }
+    };
+
+    window.initFirebaseOfficialServer = function() {
+        window.stopFirebaseOfficialServer(false);
+        if (peer) { try { peer.destroy(); } catch (e) {} peer = null; }
+        hostConn = null; guestConns = []; isHost = false; window.networkPlayers = {};
+
+        let baseUrl = (typeof window.getS2VoteBaseUrl === 'function') ? window.getS2VoteBaseUrl() : '';
+        if (!baseUrl) {
+            window.showToast("❌ Firebase 서버 주소가 연결되지 않았습니다.", "#e74c3c");
+            return;
+        }
+        window.isFirebaseOfficial = true;
+        let st = window._fbOff;
+
+        const removeNetPlayer = (pid) => {
+            delete window.networkPlayers[pid];
+            let idx = entities.findIndex(e => e && e.networkId === pid);
+            if (idx !== -1) entities.splice(idx, 1);
+        };
+
+        const handlePlayerNode = (pid, d, isPatch = false) => {
+            if (!pid || pid === myPeerId) return;
+            if (!d) { removeNetPlayer(pid); return; }
+            if (Date.now() - (d.ts || Date.now()) > 9000) { removeNetPlayer(pid); return; }
+            if (isPatch && window.networkPlayers[pid]) Object.assign(window.networkPlayers[pid], d);
+            else window.networkPlayers[pid] = d;
+        };
+
+        const handleEventNode = (evId, d, silentInit = false) => {
+            if (!evId || !d || st.seenEvents[evId]) return;
+            st.seenEvents[evId] = d.ts || Date.now();
+            if (silentInit || d.id === myPeerId) return;
+            if (Date.now() - (d.ts || 0) > 4000) return;
+            if (d.type === 'shoot') replicateShoot(d);
+            else if (d.type === 'throw_inst' || d.type === 'throw_charge') replicateThrow(d);
+        };
+
+        const handleHitNode = (hitId, d, silentInit = false) => {
+            if (!hitId || !d || st.seenHits[hitId]) return;
+            st.seenHits[hitId] = Date.now();
+            fetch(`${baseUrl}/official_server/hits/${encodeURIComponent(myPeerId)}/${encodeURIComponent(hitId)}.json`, { method: 'DELETE' }).catch(() => {});
+            if (silentInit || Date.now() - (d.ts || 0) > 5000) return;
+            applyNetworkHit(d);
+        };
+
+        const applySnapshot = (root, isInit) => {
+            let now = Date.now();
+            let players = (root && root.players) ? root.players : {};
+            let activeIds = new Set();
+            for (let pid in players) {
+                if (pid === myPeerId) continue;
+                let np = players[pid];
+                if (np && now - (np.ts || 0) <= 9000) {
+                    activeIds.add(pid);
+                    window.networkPlayers[pid] = np;
+                } else {
+                    removeNetPlayer(pid);
+                    if (np && now - (np.ts || 0) > 12000) {
+                        fetch(`${baseUrl}/official_server/players/${encodeURIComponent(pid)}.json`, { method: 'DELETE' }).catch(() => {});
+                    }
+                }
+            }
+            for (let pid in window.networkPlayers) {
+                if (!activeIds.has(pid)) removeNetPlayer(pid);
+            }
+            let evs = (root && root.events) ? root.events : {};
+            for (let evId in evs) handleEventNode(evId, evs[evId], isInit);
+            let myHits = (root && root.hits && root.hits[myPeerId]) ? root.hits[myPeerId] : {};
+            for (let hitId in myHits) handleHitNode(hitId, myHits[hitId], isInit);
+        };
+
+        const startFallbackPoll = () => {
+            if (st.pollTimer) return;
+            let first = true;
+            const doPoll = async () => {
+                if (!window.isFirebaseOfficial || st.sseOk) return;
+                try {
+                    let res = await fetch(`${baseUrl}/official_server.json`, { cache: 'no-store' });
+                    if (res.ok) { applySnapshot(await res.json(), first); first = false; }
+                } catch (e) {}
+            };
+            doPoll();
+            st.pollTimer = setInterval(doPoll, 180);
+        };
+
+        if (typeof EventSource !== 'undefined') {
+            try {
+                let es = new EventSource(`${baseUrl}/official_server.json`);
+                st.sse = es;
+                let inited = false;
+                const onStream = (evType) => (e) => {
+                    if (!window.isFirebaseOfficial) return;
+                    st.sseOk = true;
+                    if (st.pollTimer) { clearInterval(st.pollTimer); st.pollTimer = null; }
+                    let msg;
+                    try { msg = JSON.parse(e.data); } catch (err) { return; }
+                    let path = msg.path || '/';
+                    let d = msg.data;
+
+                    if (path === '/') {
+                        applySnapshot(d, !inited);
+                        inited = true;
+                    } else if (path === '/players') {
+                        if (d) { for (let pid in d) handlePlayerNode(pid, d[pid], evType === 'patch'); }
+                    } else if (path.startsWith('/players/')) {
+                        let parts = path.split('/').filter(Boolean);
+                        if (parts.length === 2) handlePlayerNode(parts[1], d, evType === 'patch');
+                        else if (parts.length === 3 && parts[1] !== myPeerId) {
+                            if (!window.networkPlayers[parts[1]]) window.networkPlayers[parts[1]] = {};
+                            window.networkPlayers[parts[1]][parts[2]] = d;
+                        }
+                    } else if (path === '/events') {
+                        if (d) { for (let evId in d) handleEventNode(evId, d[evId], false); }
+                    } else if (path.startsWith('/events/')) {
+                        let evId = path.split('/')[2];
+                        handleEventNode(evId, d, false);
+                    } else if (path === `/hits/${myPeerId}`) {
+                        if (d) { for (let hitId in d) handleHitNode(hitId, d[hitId], false); }
+                    } else if (path.startsWith(`/hits/${myPeerId}/`)) {
+                        let hitId = path.split('/')[3];
+                        handleHitNode(hitId, d, false);
+                    }
+                };
+                es.addEventListener('put', onStream('put'));
+                es.addEventListener('patch', onStream('patch'));
+                es.onerror = () => { st.sseOk = false; startFallbackPoll(); };
+                setTimeout(() => { if (window.isFirebaseOfficial && !st.sseOk) startFallbackPoll(); }, 3000);
+            } catch (e) {
+                startFallbackPoll();
+            }
+        } else {
+            startFallbackPoll();
+        }
+
+        // 오래된 유령 유저·지난 이벤트 자동 정리 (24시간 DB 최적화)
+        st.cleanTimer = setInterval(() => {
+            if (!window.isFirebaseOfficial) return;
+            let now = Date.now();
+            for (let pid in window.networkPlayers) {
+                let np = window.networkPlayers[pid];
+                if (np && now - (np.ts || 0) > 8500) {
+                    removeNetPlayer(pid);
+                    fetch(`${baseUrl}/official_server/players/${encodeURIComponent(pid)}.json`, { method: 'DELETE' }).catch(() => {});
+                }
+            }
+            for (let evId in st.seenEvents) {
+                if (now - st.seenEvents[evId] > 8000) {
+                    delete st.seenEvents[evId];
+                    fetch(`${baseUrl}/official_server/events/${encodeURIComponent(evId)}.json`, { method: 'DELETE' }).catch(() => {});
+                }
+            }
+            for (let hId in st.seenHits) {
+                if (now - st.seenHits[hId] > 10000) delete st.seenHits[hId];
+            }
+        }, 2500);
+
+        window.sendMyNetworkSync();
+        window.showToast("🌐 24시간 Firebase 공식 서버 접속 완료! (방장 없음)", "#2ecc71", 3000);
+    };
+
+    if (!window._fbOffExitHooked) {
+        window._fbOffExitHooked = true;
+        window.addEventListener('pagehide', () => {
+            if (window.isFirebaseOfficial) window.stopFirebaseOfficialServer(true);
+        });
+    }
 
     // 내 위치/체력을 지속적으로 서버로 전송 및 다른 유저 동기화
     setInterval(() => {
@@ -19521,6 +19921,13 @@ else if (wId === 48) {
                 if (np.snowballs !== undefined) existing.mags[1] = np.snowballs;
                 if (np.snowCraftTimer !== undefined) existing.snowCraftTimer = np.snowCraftTimer;
                 if (np.isDev !== undefined) existing.isDev = !!np.isDev;
+                if (np.isDancing !== undefined) {
+                    if (np.isDancing && (!existing.isDancing || existing.danceType !== np.danceType)) {
+                        existing.danceStartTick = timeTick;
+                    }
+                    existing.isDancing = !!np.isDancing;
+                    existing.danceType = np.danceType || null;
+                }
             }
         }
     }, 50);
@@ -19827,13 +20234,8 @@ else if (wId === 48) {
             }
         }
         else if (wep.id === 78) {
-            if (myPlayer.snowCraftTimer > 0) {
-                ammoEl.innerHTML = `<span style="color:#74f0ff; font-size:1.7rem;">❄️ 제작중 ${(myPlayer.snowCraftTimer / 60).toFixed(1)}s</span>`;
-            } else {
-                let sb = myPlayer.mags[1] || 0;
-                ammoEl.innerText = `❄️ ${sb} / ${wep.mag}`;
-                ammoEl.style.color = sb > 0 ? "#74f0ff" : "#ff7675";
-            }
+            ammoEl.innerText = `❄️ ∞`;
+            ammoEl.style.color = "#74f0ff";
         }
         // 💡 전기톱 연료 UI 삭제! 무한 동력을 깔끔하게 표시합니다.
         else if (wep.id === 11) { ammoEl.innerText = `∞`; ammoEl.style.color = "#f39c12"; } 
@@ -19933,7 +20335,8 @@ else if (wId === 48) {
                             spawnParticle(px, py - 4, jpSkin === 'trampoline_pad' ? '#3498db' : '#00ffff', 12, 4);
                             if (p.isPlayer && window.isOfficialServer) {
                                 let packet = { type: 'throw_inst', id: myPeerId, wId: 74, tx: Math.round(px), ty: Math.round(py), skin: jpSkin, wrap: jpWrap };
-                                if (isHost) guestConns.forEach(gc => { if (gc && gc.open) gc.send(packet); });
+                                if (window.isFirebaseOfficial) window.fbOfficialSend(packet);
+                                else if (isHost) guestConns.forEach(gc => { if (gc && gc.open) gc.send(packet); });
                                 else if (hostConn && hostConn.open) hostConn.send(packet);
                             }
                             window.keys['Digit4'] = false;
@@ -20010,7 +20413,8 @@ else if (wId === 48) {
                     // 💡 [멀티플레이어 동기화] 즉발 투척물(화염병, 섬광, 플레어 등) 서버 전송!
                     if (p.isPlayer && window.isOfficialServer) {
                         let packet = { type: 'throw_inst', id: myPeerId, wId: wId, tx: Math.round(targetX), ty: Math.round(targetY) };
-                        if (isHost) guestConns.forEach(gc => gc.send(packet));
+                        if (window.isFirebaseOfficial) window.fbOfficialSend(packet);
+                        else if (isHost) guestConns.forEach(gc => gc.send(packet));
                         else if (hostConn && hostConn.open) hostConn.send(packet);
                     }
                 }
@@ -20146,7 +20550,7 @@ else if (wId === 48) {
             // 💡 [버그 픽스] 부메랑(69)을 추가하여 꾹 누르고 조준(차지) 중일 때 사운드와 총알이 1초에 60번씩 연사되던 버그 완벽 차단!
             let isSticky = [42, 21, 58, 62, 69].includes(p.loadout[p.activeSlot]); 
             // 💡 샷건(36) 포함: 모바일 우측 조이스틱 조준 후 뗄 때 발사!
-            let isSniperType = [5, 6, 9, 35, 36, 49, 50, 56, 76].includes(p.loadout[p.activeSlot]);
+            let isSniperType = [5, 6, 9, 35, 36, 49, 50, 56, 76, 78].includes(p.loadout[p.activeSlot]);
 
             if (isSniperType && window.isMobileMode) {
                 // 💡 모바일 조준-릴리즈 모드 (드래그 조준 후 손을 뗄 때 발사!)
@@ -20243,7 +20647,8 @@ else if (wId === 48) {
                 // 💡 [멀티플레이어 동기화] 차징 투척물(C4, 가시공, 부메랑 등) 서버 전송!
                 if (p.isPlayer && window.isOfficialServer) {
                     let packet = { type: 'throw_charge', id: myPeerId, wId: wId, tx: Math.round(targetX), ty: Math.round(targetY), pwr: Math.round(p.chargePower) };
-                    if (isHost) guestConns.forEach(gc => gc.send(packet));
+                    if (window.isFirebaseOfficial) window.fbOfficialSend(packet);
+                    else if (isHost) guestConns.forEach(gc => gc.send(packet));
                     else if (hostConn && hostConn.open) hostConn.send(packet);
                 }
                 p.isCharging = false; p.chargePower = 0;
@@ -21041,11 +21446,16 @@ else if (wId === 48) {
             window.matchUsedWeps[wId === 18 ? 17 : wId] = true;
         }
         
-        // 💡 다른 유저들에게 나의 사격 이펙트 및 투사체 전송!
-        if (p.isPlayer && window.isOfficialServer && !isNet) {
-            let packet = { type: 'shoot', id: myPeerId, wId: wId, tx: Math.round(tx), ty: Math.round(ty) };
-            if (isHost) guestConns.forEach(gc => gc.send(packet));
-            else if (hostConn && hostConn.open) hostConn.send(packet);
+        if (window.isOfficialServer && !isNet) {
+            if (p.isPlayer) {
+                let packet = { type: 'shoot', id: myPeerId, wId: wId, tx: Math.round(tx), ty: Math.round(ty) };
+                if (window.isFirebaseOfficial) window.fbOfficialSend(packet);
+                else if (isHost) guestConns.forEach(gc => { if (gc && gc.open) gc.send(packet); });
+                else if (hostConn && hostConn.open) hostConn.send(packet);
+            } else if (window.isOnline2v2Coop && isHost && !p.isNetworkPlayer) {
+                let packet = { type: 'shoot', id: 'bot_' + p.id, wId: wId, tx: Math.round(tx), ty: Math.round(ty) };
+                guestConns.forEach(gc => { if (gc && gc.open) gc.send(packet); });
+            }
         }
         let pMags = p.mags[wep.cat];
 
@@ -21230,39 +21640,6 @@ else if (wId === 48) {
                 if(p.isPlayer && slotIdx===p.activeSlot) screenShake = wep.camShake;
                 if(p.isPlayer && slotIdx===p.activeSlot) { p.reloading = wep.reload; updateAmmoUI(); }
             } else if (wep.type === 'snowball_brawl') {
-                if (!isNet) {
-                    if ((p.mags[1] || 0) <= 0) {
-                        if (p.isPlayer && now - (p._lastNoSnowToast || 0) > 1400) {
-                            p._lastNoSnowToast = now;
-                            window.showToast("❄️ 눈덩이가 없습니다! 눈 쌓인 바닥을 눌러 4초간 만들어 보세요.", "#74f0ff", 1800);
-                        }
-                        return;
-                    }
-                    p.mags[1]--;
-                    if (p.snowCraftTimer > 0) p.snowCraftTimer = 0;
-                    if (p.isPlayer) updateAmmoUI();
-                }
-                bullets.push({
-                    x: cx, y: cy, startX: cx, startY: cy,
-                    vx: Math.cos(angle) * wep.speed, vy: Math.sin(angle) * wep.speed - 2.5,
-                    life: 110, dmg: 0, team: p.team, color: '#ffffff',
-                    wId: 78, ownerId: p.id, isSnowball: true, isSnowballBrawlBall: true
-                });
-                if (p.isPlayer) { Snd.p('throw'); screenShake = wep.camShake; }
-                spawnParticle(cx + Math.cos(angle) * 20, cy + Math.sin(angle) * 20, '#ffffff', 5, 3);
-            } else if (wep.type === 'snowball_brawl') {
-                if (!isNet) {
-                    if ((p.mags[1] || 0) <= 0) {
-                        if (p.isPlayer && now - (p._lastNoSnowToast || 0) > 1400) {
-                            p._lastNoSnowToast = now;
-                            window.showToast("❄️ 눈덩이가 없습니다! 눈 쌓인 바닥을 눌러 4초간 만들어 보세요.", "#74f0ff", 1800);
-                        }
-                        return;
-                    }
-                    p.mags[1]--;
-                    if (p.snowCraftTimer > 0) p.snowCraftTimer = 0;
-                    if (p.isPlayer) updateAmmoUI();
-                }
                 bullets.push({
                     x: cx, y: cy, startX: cx, startY: cy,
                     vx: Math.cos(angle) * wep.speed, vy: Math.sin(angle) * wep.speed - 2.5,
@@ -21338,21 +21715,65 @@ else if (wId === 48) {
             }
         } else if (wep.type === 'warper') {
             if (!window.portalList) window.portalList = [];
-            let myPortals = window.portalList.filter(pt => pt.ownerId === p.id);
-            if (myPortals.length >= 2) window.portalList = window.portalList.filter(pt => pt !== myPortals[0]);
-            
-            // 🌌 맵 경계 보정 + 바닥/발판 자동 착지 스냅 (발판 위 85px 이내 클릭 시 바닥에 딱 붙음)
+            if (typeof window.isPortalPosBlocked !== 'function') {
+                window.isPortalPosBlocked = function(px, py) {
+                    let left = px - 18, right = px + 18;
+                    let top = py - 58, bottom = py - 2;
+                    let solidPlats = platforms.filter(pl => pl && !pl.isWater);
+
+                    for (let i = 0; i < solidPlats.length; i++) {
+                        let pl = solidPlats[i];
+                        if (pl.isFloor && px >= pl.x && px <= pl.x + pl.w && py > pl.y + 4) return true;
+                        if (right > pl.x && left < pl.x + pl.w && bottom > pl.y && top < pl.y + pl.h) return true;
+                    }
+
+                    // 천장과 좌우 벽으로 완전히 둘러싸인 밀폐 공간 차단
+                    let ceiling = solidPlats.find(pl => !pl.isFloor && px >= pl.x && px <= pl.x + pl.w && (pl.y + pl.h) <= top + 4 && (top - (pl.y + pl.h)) < 450);
+                    if (ceiling) {
+                        let ceilBot = ceiling.y + ceiling.h;
+                        let hasLeftWall = solidPlats.some(w => w !== ceiling && !w.isFloor && (w.x + w.w) <= px && (w.x + w.w) >= ceiling.x - 25 && w.y <= ceilBot + 15 && (w.y + w.h) >= py - 10);
+                        let hasRightWall = solidPlats.some(w => w !== ceiling && !w.isFloor && w.x >= px && w.x <= (ceiling.x + ceiling.w) + 25 && w.y <= ceilBot + 15 && (w.y + w.h) >= py - 10);
+                        if (hasLeftWall && hasRightWall) return true;
+                    }
+                    return false;
+                };
+            }
+
             let mapW = MAP_DATA[currentMap].width;
             let mapH = MAP_DATA[currentMap].height;
             let finalX = Math.max(35, Math.min(mapW - 35, tx));
             let finalY = Math.max(85, Math.min(mapH - 40, ty + 28));
-            let bestSnapDist = 9999;
+
+            // 벽 바로 바깥을 클릭했을 때 몸통이 벽에 끼지 않게 살짝 바깥으로 보정
             platforms.forEach(plat => {
-                if (!plat.isWater && finalX >= plat.x && finalX <= plat.x + plat.w && ty >= plat.y - 85 && ty <= plat.y + plat.h) {
-                    let d = Math.abs(ty - plat.y);
-                    if (d < bestSnapDist) { bestSnapDist = d; finalY = plat.y; }
+                if (!plat || plat.isWater || plat.isFloor) return;
+                if (ty >= plat.y - 10 && ty <= plat.y + plat.h) {
+                    if (tx < plat.x && finalX + 18 > plat.x) finalX = Math.max(35, plat.x - 19);
+                    else if (tx > plat.x + plat.w && finalX - 18 < plat.x + plat.w) finalX = Math.min(mapW - 35, plat.x + plat.w + 19);
                 }
             });
+
+            let bestSnapDist = 9999;
+            platforms.forEach(plat => {
+                if (!plat.isWater && finalX >= plat.x && finalX <= plat.x + plat.w && ty >= plat.y - 85 && ty <= plat.y + 45) {
+                    if (!window.isPortalPosBlocked(finalX, plat.y)) {
+                        let d = Math.abs(ty - plat.y);
+                        if (d < bestSnapDist) { bestSnapDist = d; finalY = plat.y; }
+                    }
+                }
+            });
+
+            if (window.isPortalPosBlocked(finalX, finalY)) {
+                if ((wep.cat === 1 || wep.cat === 2) && !isNet && wep.mag < 999) {
+                    p.mags[wep.cat] = Math.min(wep.mag, (p.mags[wep.cat] || 0) + 1);
+                    if (p.isPlayer && slotIdx === p.activeSlot) updateAmmoUI();
+                }
+                if (p.isPlayer && !isNet) window.showToast("🚫 지형 내부나 막힌 공간에는 포탈을 설치할 수 없습니다!", "#e74c3c", 2000);
+                return;
+            }
+
+            let myPortals = window.portalList.filter(pt => pt.ownerId === p.id);
+            if (myPortals.length >= 2) window.portalList = window.portalList.filter(pt => pt !== myPortals[0]);
 
             window.portalList.push({ x: finalX, y: finalY, ownerId: p.id, team: p.team, skin: skin || null });
             spawnParticle(finalX, finalY - 28, skin === 'spacetime_warper' ? '#ff9100' : (skin === 'hyper_warper' ? '#00ffff' : '#ea80fc'), 16, 5);
@@ -21686,6 +22107,11 @@ else if (wId === 48) {
     };
 
     function endGame(winnerTeam) {
+        if (gameState === 'GAMEOVER') return;
+        if (window.isOnline2v2Coop && isHost) {
+            let gPkt = { type: 'coop2v2_event', action: 'gameover', winnerTeam: winnerTeam };
+            guestConns.forEach(gc => { if (gc && gc.open) { try { gc.send(gPkt); } catch (e) {} } });
+        }
         if (window.isMapMakerBattle) {
             window.matchTempKills = {};
             gameState = 'GAMEOVER';
@@ -22425,7 +22851,7 @@ else if (wId === 48) {
                 }
             }
             // 💡 킬 점수 도달 시 멋대로 게임 종료되는 버그 완벽 차단!
-            if (!window.isTrainingMode && !(isArcade && (arcadeType === 'juggernaut' || arcadeType === 'domination' || arcadeType === 'payload' || arcadeType === 'token' || arcadeType === 'relay')) && !window.isSurvivalMode && score[killer.team] >= targetScore) { endGame(killer.team); }
+            if (!window.isTrainingMode && !(window.isOnline2v2Coop && !isHost) && !(isArcade && (arcadeType === 'juggernaut' || arcadeType === 'domination' || arcadeType === 'payload' || arcadeType === 'token' || arcadeType === 'relay')) && !window.isSurvivalMode && score[killer.team] >= targetScore) { endGame(killer.team); }
         }
     }
 
@@ -23040,8 +23466,15 @@ else if (wId === 48) {
                 }); 
             }
 
-            if (p.isDancing && (p.hp <= 0 || p.respawnTimer > 0 || p.freezeTime > 0 || p.healTimer > 0)) {
+            let officialDeadLock = (typeof window.isAnyOfficialPlayerDead === 'function' && window.isAnyOfficialPlayerDead());
+            if (officialDeadLock && p === myPlayer && window.isDancePickerOpen && typeof window.closeDancePicker === 'function') {
+                window.closeDancePicker();
+            }
+            if (p.isDancing && (officialDeadLock || p.hp <= 0 || p.respawnTimer > 0 || p.freezeTime > 0 || p.healTimer > 0)) {
                 if (typeof window.stopPlayerDance === 'function') window.stopPlayerDance(p);
+                if (officialDeadLock && p === myPlayer) {
+                    window.showToast("🚫 사망 대기 중인 유저가 있어 춤이 중단되었습니다!", "#e74c3c", 2200);
+                }
             }
             if (p.timeStopTimer > 0) {
                 p.timeStopTimer -= dt * timeScale;
@@ -23380,13 +23813,6 @@ else if (wId === 48) {
                     g.x += g.vx * timeScale; g.y += g.vy * timeScale; g.timer -= timeScale;
                     let owner = entities.find(e => e.id === g.ownerId);
                     
-                    if (owner) { // 줄 연결
-                        let oSkin = owner.isPlayer ? equippedSkins[owner.loadout[owner.activeSlot]] : null;
-                        ctx.strokeStyle = oSkin === 'fishing_rod' ? 'rgba(255, 255, 255, 0.6)' : '#34495e'; // 낚시줄은 반투명 하얀색
-                        ctx.lineWidth = oSkin === 'fishing_rod' ? 1 : 2;
-                        ctx.beginPath(); ctx.moveTo(owner.x+owner.w/2, owner.y+owner.h/2); ctx.lineTo(g.x, g.y); ctx.stroke();
-                    }
-                    
                     let hitEnt = null;
                     entities.forEach(e => { if(e.team !== g.team && e.hp > 0 && e.respawnTimer <= 0 && Math.hypot((e.x+e.w/2)-g.x, (e.y+e.h/2)-g.y) < 30) hitEnt = e; });
                     
@@ -23412,16 +23838,6 @@ else if (wId === 48) {
                         grenades.splice(i, 1); continue;
                     }
                     if(g.timer <= 0) { grenades.splice(i, 1); continue; }
-                }
-                
-                let ownerForDraw = entities.find(e => e.id === g.ownerId);
-                let drawSkin = ownerForDraw && ownerForDraw.isPlayer ? equippedSkins[ownerForDraw.loadout[ownerForDraw.activeSlot]] : null;
-                
-                if (drawSkin === 'fishing_rod') {
-                    ctx.font = "16px Arial"; ctx.textAlign="center"; ctx.textBaseline="middle";
-                    ctx.fillText("🪝", g.x, g.y); // 낚시 바늘 아이콘!
-                } else {
-                    ctx.fillStyle = '#7f8c8d'; ctx.beginPath(); ctx.arc(g.x, g.y, 6, 0, Math.PI*2); ctx.fill();
                 }
                 continue;
             }
@@ -23469,10 +23885,6 @@ else if (wId === 48) {
                     }
                 }
                 
-                // 가시공 그리기 (물리 루프 안에서 한 번에 렌더링!)
-                ctx.save(); ctx.translate(g.x, g.y); if(!g.hitGround) ctx.rotate(g.angle);
-                window.drawWeaponArt(ctx, 62, false, g.skin, false);
-                ctx.restore();
                 continue;
             }
             // 👇 워프스톤 날아가는 돌맹이 렌더링 및 공간 이동 로직!
@@ -23739,10 +24151,6 @@ else if (wId === 48) {
                     }
                 });
                 if (g.y > 2000) { let owner = entities.find(e => e.id === g.ownerId); if(owner) owner.activeBoomerang = false; grenades.splice(i, 1); }
-                
-                ctx.save(); ctx.translate(g.x, g.y); ctx.rotate(g.angle);
-                window.drawWeaponArt(ctx, 69, false, g.skin, false);
-                ctx.restore();
                 continue;
             }
 
@@ -24733,13 +25141,13 @@ else if (wId === 48) {
                 if (e.hp <= 0 || e.respawnTimer > 0 || e.isGhost || e.isSkeletonBoss || e.isDummy) continue;
                 if (e.team !== pt.team || (e.portalCd || 0) > 0) continue;
 
-                // 🌌 넉넉한 차원문 몸통 겹침(AABB) 판정 (걸어가거나 점프해 닿아도 즉시 워프)
                 let inPortal = (e.x + e.w > pt.x - 42 && e.x < pt.x + 42 && e.y + e.h > pt.y - 76 && e.y < pt.y + 12);
                 if (inPortal) {
+                    if (typeof window.isPortalPosBlocked === 'function' && window.isPortalPosBlocked(otherPt.x, otherPt.y)) continue;
                     e.x = Math.max(0, Math.min(MAP_DATA[currentMap].width - e.w, otherPt.x - e.w / 2));
                     e.y = otherPt.y - e.h - 2;
                     e.vy = 0;
-                    e.portalCd = 55; // 약 0.9초 왕복 핑퐁 방지 쿨타임 (포탈은 유지되어 양방향 이동 가능!)
+                    e.portalCd = 55;
                     let pCol = pt.skin === 'spacetime_warper' ? '#ff9100' : (pt.skin === 'hyper_warper' ? '#00ffff' : '#ea80fc');
                     spawnParticle(pt.x, pt.y - 30, pCol, 24, 7);
                     spawnParticle(otherPt.x, otherPt.y - 30, pCol, 24, 7);
@@ -24908,7 +25316,7 @@ else if (wId === 48) {
             ctx.translate(-cameraX + shakeX, -cameraY + shakeY);
         }
 
-        if (currentMap === 'antarctic' || currentMap === 'apt_playground' || (window.isChristmasEventActive && ['park', 'massive', 'station', 'jeonju'].includes(currentMap))) {
+        if (currentMap === 'antarctic' || currentMap === 'apt_playground' || currentMap === 'village_roof' || (window.isChristmasEventActive && ['park', 'massive', 'station', 'jeonju'].includes(currentMap))) {
             ctx.fillStyle = 'rgba(255,255,255,0.85)';
             let sCnt = currentMap === 'station' ? 220 : 150;
             for (let i = 0; i < sCnt; i++) {
@@ -25050,6 +25458,176 @@ else if (wId === 48) {
                 ctx.fillStyle = '#2c3e50'; ctx.fillRect(d.x - 4, d.y - 180, 8, 180);
                 ctx.fillStyle = 'rgba(255,234,167,0.22)'; ctx.beginPath(); ctx.arc(d.x, d.y - 184, 34, 0, Math.PI * 2); ctx.fill();
                 ctx.fillStyle = '#fff5b8'; ctx.beginPath(); ctx.arc(d.x, d.y - 184, 10, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+            else if (d.type === 'vr_night_sky') {
+                // 🌙 한밤중 초승달 & 반짝이는 별빛 + 먼 마을 산 실루엣
+                ctx.save();
+                let moonX = 360 + cameraX * 0.72;
+                let moonY = 120 + cameraY * 0.25;
+                ctx.fillStyle = 'rgba(255, 245, 180, 0.14)';
+                ctx.beginPath(); ctx.arc(moonX, moonY, 85, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#fff5b8'; ctx.shadowBlur = 28; ctx.shadowColor = '#ffeaa7';
+                ctx.beginPath(); ctx.arc(moonX, moonY, 44, 0, Math.PI * 2); ctx.fill();
+                ctx.shadowBlur = 0;
+                ctx.fillStyle = '#09122e';
+                ctx.beginPath(); ctx.arc(moonX + 18, moonY - 10, 38, 0, Math.PI * 2); ctx.fill();
+
+                for (let s = 0; s < 75; s++) {
+                    let sx = (s * 197 + 43) % md.width;
+                    let sy = 24 + ((s * 83) % 340);
+                    let tw = 0.45 + 0.55 * Math.sin(timeTick * 0.06 + s * 1.7);
+                    ctx.fillStyle = `rgba(255, 250, 210, ${tw})`;
+                    ctx.beginPath(); ctx.arc(sx, sy, (s % 3 === 0) ? 2.4 : 1.5, 0, Math.PI * 2); ctx.fill();
+                }
+
+                // 먼 설산 실루엣
+                ctx.fillStyle = 'rgba(14, 24, 52, 0.78)';
+                ctx.beginPath(); ctx.moveTo(0, 820);
+                for (let mx = 0; mx <= md.width + 300; mx += 320) {
+                    ctx.lineTo(mx + 160, 480 + ((mx / 320) % 2) * 55);
+                    ctx.lineTo(mx + 320, 680);
+                }
+                ctx.lineTo(md.width, 820); ctx.closePath(); ctx.fill();
+                ctx.restore();
+            }
+            else if (d.type === 'vr_house_body') {
+                // 🏠 지붕 아래 따뜻한 불빛이 켜진 마을 집 벽체
+                ctx.save();
+                let hy = d.y + 18;
+                let hh = Math.max(40, 815 - hy);
+                ctx.fillStyle = d.wallCol || '#2c2538';
+                ctx.fillRect(d.x + 8, hy, d.w - 16, hh);
+                ctx.strokeStyle = 'rgba(0,0,0,0.45)'; ctx.lineWidth = 3;
+                ctx.strokeRect(d.x + 8, hy, d.w - 16, hh);
+
+                let cols = Math.max(2, Math.floor((d.w - 50) / 76));
+                let gap = (d.w - 36) / cols;
+                for (let r = 0; r < 2; r++) {
+                    let wy = hy + 28 + r * 68;
+                    if (wy + 40 > 800) break;
+                    for (let c = 0; c < cols; c++) {
+                        let wx = d.x + 26 + c * gap;
+                        let lit = ((c + r + Math.floor(d.x / 100)) % 3 !== 0);
+                        ctx.fillStyle = lit ? '#ffd97d' : '#1b2236';
+                        if (lit) { ctx.shadowBlur = 14; ctx.shadowColor = 'rgba(255, 208, 96, 0.75)'; }
+                        ctx.fillRect(wx, wy, 36, 38);
+                        ctx.shadowBlur = 0;
+                        ctx.strokeStyle = '#3b2416'; ctx.lineWidth = 3;
+                        ctx.strokeRect(wx, wy, 36, 38);
+                        ctx.beginPath();
+                        ctx.moveTo(wx + 18, wy); ctx.lineTo(wx + 18, wy + 38);
+                        ctx.moveTo(wx, wy + 19); ctx.lineTo(wx + 36, wy + 19);
+                        ctx.stroke();
+                    }
+                }
+                ctx.restore();
+            }
+            else if (d.type === 'vr_chimney') {
+                // 🧱 일반 굴뚝 + 밤공기 속 모락모락 연기
+                ctx.save();
+                ctx.fillStyle = '#7b3228'; ctx.fillRect(d.x - 16, d.y - 46, 32, 46);
+                ctx.strokeStyle = '#4a1c16'; ctx.lineWidth = 2; ctx.strokeRect(d.x - 16, d.y - 46, 32, 46);
+                ctx.fillStyle = '#923d30'; ctx.fillRect(d.x - 20, d.y - 54, 40, 10);
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(d.x - 20, d.y - 57, 40, 5);
+                let sm = (timeTick * 0.7 + d.x) % 55;
+                ctx.fillStyle = `rgba(220, 235, 255, ${Math.max(0, 0.38 - sm / 150)})`;
+                ctx.beginPath(); ctx.arc(d.x + Math.sin(timeTick * 0.05 + d.x) * 8, d.y - 65 - sm, 8 + sm * 0.16, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+            }
+            else if (d.type === 'vr_santa_chimney') {
+                // 🎅 한쪽 지붕 위에서 산타가 굴뚝에 들어갔다가 나왔다가 하는 연출!
+                let cyc = (timeTick % 320) / 320;
+                let pop = 0;
+                let isWaving = false;
+                if (cyc < 0.20) {
+                    pop = Math.sin((cyc / 0.20) * (Math.PI / 2));
+                } else if (cyc < 0.56) {
+                    pop = 1; isWaving = true;
+                } else if (cyc < 0.76) {
+                    pop = 1 - Math.sin(((cyc - 0.56) / 0.20) * (Math.PI / 2));
+                } else {
+                    pop = 0;
+                }
+
+                let rimY = d.y - 62;
+                ctx.save();
+                // 1) 굴뚝 안쪽 어두운 구멍
+                ctx.fillStyle = '#140b0a';
+                ctx.fillRect(d.x - 24, rimY, 48, 12);
+
+                // 2) 굴뚝 입구 위쪽만 보이도록 클리핑 후 산타 렌더링 (들어가면 깔끔히 숨김!)
+                ctx.save();
+                ctx.beginPath();
+                ctx.rect(d.x - 75, rimY - 115, 150, 117);
+                ctx.clip();
+
+                let sy = rimY + 46 - pop * 66;
+                let bob = isWaving ? Math.sin(timeTick * 0.22) * 2.5 : 0;
+                let santaY = sy + bob;
+
+                // 산타 선물 보따리 (등 뒤)
+                ctx.fillStyle = '#b9770e';
+                ctx.beginPath(); ctx.arc(d.x - 22, santaY + 18, 14, 0, Math.PI * 2); ctx.fill();
+                ctx.strokeStyle = '#7e5109'; ctx.lineWidth = 2; ctx.stroke();
+
+                // 산타 빨간 몸통 + 흰 털 라인 + 검은 벨트
+                ctx.fillStyle = '#d92626';
+                ctx.beginPath(); ctx.roundRect(d.x - 19, santaY + 4, 38, 42, [10, 10, 0, 0]); ctx.fill();
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(d.x - 4, santaY + 5, 8, 40);
+                ctx.fillStyle = '#111111'; ctx.fillRect(d.x - 19, santaY + 26, 38, 6);
+                ctx.fillStyle = '#ffdf22'; ctx.fillRect(d.x - 5, santaY + 25, 10, 8);
+
+                // 흔드는 오른팔
+                let waveAng = isWaving ? (-0.9 + Math.sin(timeTick * 0.35) * 0.5) : -0.25;
+                ctx.save();
+                ctx.translate(d.x + 17, santaY + 12);
+                ctx.rotate(waveAng);
+                ctx.fillStyle = '#d92626'; ctx.fillRect(0, -4, 18, 8);
+                ctx.fillStyle = '#ffffff'; ctx.fillRect(14, -5, 5, 10);
+                ctx.fillStyle = '#ffe0bd'; ctx.beginPath(); ctx.arc(21, 0, 4.5, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+
+                // 산타 얼굴 + 풍성한 흰 수염 + 빨간 코 + 눈
+                ctx.fillStyle = '#ffe0bd';
+                ctx.beginPath(); ctx.arc(d.x, santaY - 7, 13, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.arc(d.x, santaY + 3, 13, 0, Math.PI); ctx.fill();
+                ctx.beginPath(); ctx.arc(d.x - 7, santaY + 2, 6, 0, Math.PI * 2); ctx.arc(d.x + 7, santaY + 2, 6, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#111'; ctx.beginPath(); ctx.arc(d.x - 4.5, santaY - 9, 2, 0, Math.PI * 2); ctx.arc(d.x + 4.5, santaY - 9, 2, 0, Math.PI * 2); ctx.fill();
+                ctx.fillStyle = '#ff6b6b'; ctx.beginPath(); ctx.arc(d.x, santaY - 4.5, 2.8, 0, Math.PI * 2); ctx.fill();
+
+                // 산타 모자
+                ctx.fillStyle = '#d92626';
+                ctx.beginPath(); ctx.moveTo(d.x - 14, santaY - 14); ctx.quadraticCurveTo(d.x - 2, santaY - 38, d.x + 18, santaY - 22); ctx.lineTo(d.x + 13, santaY - 14); ctx.closePath(); ctx.fill();
+                ctx.fillStyle = '#ffffff';
+                ctx.beginPath(); ctx.roundRect(d.x - 16, santaY - 18, 32, 6, 3); ctx.fill();
+                ctx.beginPath(); ctx.arc(d.x + 19, santaY - 21, 4.5, 0, Math.PI * 2); ctx.fill();
+                ctx.restore();
+
+                // 3) 산타 앞쪽을 덮는 붉은 벽돌 굴뚝 몸통 & 눈 덮인 테두리
+                ctx.fillStyle = '#8e2d24';
+                ctx.fillRect(d.x - 26, rimY + 6, 52, 56);
+                ctx.strokeStyle = '#4a140f'; ctx.lineWidth = 2;
+                ctx.strokeRect(d.x - 26, rimY + 6, 52, 56);
+                ctx.strokeStyle = 'rgba(255,255,255,0.16)'; ctx.lineWidth = 1.4;
+                for (let by = rimY + 18; by < d.y - 4; by += 12) {
+                    ctx.beginPath(); ctx.moveTo(d.x - 26, by); ctx.lineTo(d.x + 26, by); ctx.stroke();
+                }
+                ctx.fillStyle = '#a93226'; ctx.fillRect(d.x - 32, rimY - 2, 64, 12);
+                ctx.strokeStyle = '#4a140f'; ctx.lineWidth = 2; ctx.strokeRect(d.x - 32, rimY - 2, 64, 12);
+                ctx.fillStyle = '#ffffff'; ctx.beginPath(); ctx.roundRect(d.x - 33, rimY - 6, 66, 7, 4); ctx.fill();
+
+                // 4) 산타가 나와 있을 때 말풍선 / 들어가 있을 때 황금 반짝이 연기
+                if (isWaving) {
+                    ctx.fillStyle = 'rgba(0, 0, 0, 0.72)';
+                    ctx.beginPath(); ctx.roundRect(d.x - 42, rimY - 82, 84, 22, 9); ctx.fill();
+                    ctx.strokeStyle = '#ffdf22'; ctx.lineWidth = 1.5; ctx.stroke();
+                    ctx.fillStyle = '#ffdf22'; ctx.font = 'bold 12px "Malgun Gothic"'; ctx.textAlign = 'center';
+                    ctx.fillText('호호호! 🎁', d.x, rimY - 67);
+                } else if (pop < 0.15 && Math.random() < 0.25) {
+                    spawnParticle(d.x + (Math.random() - 0.5) * 28, rimY - 8, Math.random() < 0.5 ? '#ffdf22' : '#ffffff', 1, 2.2);
+                }
                 ctx.restore();
             }
             else if (d.type === 'tt_rift') {
@@ -26005,6 +26583,36 @@ else if (wId === 48) {
                 ctx.beginPath(); ctx.roundRect(plat.x + 4, plat.y, plat.w - 8, 20, [20, 20, 8, 8]); ctx.fill();
                 ctx.strokeStyle = '#9fd3eb'; ctx.lineWidth = 3;
                 ctx.beginPath(); ctx.roundRect(plat.x, plat.y, plat.w, plat.h, [28, 28, 0, 0]); ctx.stroke();
+                ctx.restore();
+            } else if (plat.isVillageRoof) {
+                ctx.save();
+                let baseCol = plat.roofCol || '#3d2c42';
+                // 지붕 처마 & 기와 본체
+                ctx.fillStyle = baseCol;
+                ctx.beginPath();
+                ctx.moveTo(plat.x - 8, plat.y + plat.h);
+                ctx.lineTo(plat.x + 6, plat.y);
+                ctx.lineTo(plat.x + plat.w - 6, plat.y);
+                ctx.lineTo(plat.x + plat.w + 8, plat.y + plat.h);
+                ctx.closePath();
+                ctx.fill();
+                ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 2.5; ctx.stroke();
+
+                // 기와 세로선 디테일
+                ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 1.5;
+                for (let tx = plat.x + 18; tx < plat.x + plat.w - 10; tx += 22) {
+                    ctx.beginPath(); ctx.moveTo(tx, plat.y + 8); ctx.lineTo(tx - 3, plat.y + plat.h - 2); ctx.stroke();
+                }
+
+                // 두툼하게 쌓인 하얀 눈 + 고드름 장식
+                ctx.fillStyle = '#eef8ff';
+                ctx.beginPath(); ctx.roundRect(plat.x - 4, plat.y - 3, plat.w + 8, 11, [6, 6, 4, 4]); ctx.fill();
+                ctx.fillStyle = '#b9e5fa';
+                for (let ix = plat.x + 14; ix < plat.x + plat.w - 14; ix += 34) {
+                    ctx.beginPath();
+                    ctx.moveTo(ix, plat.y + 8); ctx.lineTo(ix + 5, plat.y + 8); ctx.lineTo(ix + 2.5, plat.y + 17 + (ix % 6));
+                    ctx.closePath(); ctx.fill();
+                }
                 ctx.restore();
             } else if (plat.isPlaygroundSlide || plat.isPlaygroundGym) {
                 ctx.save();
@@ -27349,6 +27957,13 @@ else if (wId === 48) {
                 }
                 ctx.restore();
             }
+            else if (g.isBoomerang) {
+                ctx.save();
+                ctx.translate(g.x, g.y);
+                ctx.rotate(g.angle || 0);
+                window.drawWeaponArt(ctx, 69, false, g.skin, false);
+                ctx.restore();
+            }
             else if(g.isBlackhole) {
                 ctx.fillStyle = g.isSkull ? '#555' : '#9b59b6'; ctx.beginPath(); ctx.arc(g.x, g.y, 6 + Math.sin(timeTick*0.5)*2, 0, Math.PI*2); ctx.fill();
             }
@@ -27556,6 +28171,7 @@ else if (wId === 48) {
             } 
         });
         if (typeof window.drawReflectDropFinishers === 'function') window.drawReflectDropFinishers(ctx, timeScale);
+        if (typeof window.drawGiftWrapFinishers === 'function') window.drawGiftWrapFinishers(ctx, timeScale);
         particles.forEach(p => {
             ctx.globalAlpha = Math.max(0, p.life);
             if (p.shape === 'streak') {
@@ -28021,25 +28637,6 @@ else if (wId === 48) {
             e.preventDefault();
         }
 
-        // ❄️ 눈싸움 난투: 눈 덮인 바닥을 클릭/터치하면 4초간 눈덩이 1개 제작
-        if (!interacted && isArcade && arcadeType === 'snowball_brawl' && myPlayer.loadout[myPlayer.activeSlot] === 78 && cy >= 725) {
-            if (!myPlayer.onGround) {
-                window.showToast("❄️ 땅에 착지한 상태에서 눈덩이를 만들 수 있습니다!", "#bdc3c7", 1500);
-            } else if ((myPlayer.mags[1] || 0) >= WEAPONS[78].mag) {
-                window.showToast(`❄️ 눈덩이가 가득 찼습니다! (최대 ${WEAPONS[78].mag}개)`, "#f1c40f", 1500);
-            } else if ((myPlayer.snowCraftTimer || 0) <= 0) {
-                myPlayer.snowCraftTimer = 240;
-                myPlayer.vx = 0;
-                Snd.p('pickup');
-                updateAmmoUI();
-                window.showToast("❄️ 눈덩이 만드는 중... (4초 대기)", "#74f0ff", 1800);
-            }
-            window.isMouseDown = false;
-            myPlayer.clickFired = true;
-            e.preventDefault();
-            return;
-        }
-
         // 🌌 모바일 워퍼(59): 화면의 원하는 위치를 직접 터치하면 그 자리에 포탈 즉시 생성!
         if (!interacted && window.isMobileMode && !isEditingUI && myPlayer.loadout[myPlayer.activeSlot] === 59 && myPlayer.respawnTimer <= 0 && myPlayer.freezeTime <= 0 && (myPlayer.timeStopTimer || 0) <= 0) {
             Snd.init();
@@ -28463,8 +29060,8 @@ else if (wId === 48) {
             window.refreshSeasonTicketBanner();
         }
 
-        // 🎄 1순위: 1.13 크리스마스 뉴스 -> 2순위: 출석체크
-        if (localStorage.getItem('ren_news_113') !== 'true') {
+        // 🎄🌙 1순위: 1.14 크리스마스 2차 뉴스 -> 2순위: 출석체크
+        if (localStorage.getItem('ren_news_114') !== 'true') {
             setTimeout(() => window.openNews(), 300);
         } else if (localStorage.getItem('ren_claimed_today') !== 'true') {
             setTimeout(() => window.openAttendanceModal(), 300);
@@ -28602,8 +29199,7 @@ else if (wId === 48) {
             if(isEditingUI) return; e.preventDefault();
             let t = e.changedTouches[0]; aimTouchId = t.identifier; window.isAiming = true; 
             
-            // 💡 샷건(36) 포함: 조준 후 뗄 때 발사 / 워퍼(59)는 화면 직접 터치 전용!
-            if (myPlayer && [5, 6, 9, 35, 36, 49, 50, 52, 56, 76].includes(myPlayer.loadout[myPlayer.activeSlot])) {
+            if (myPlayer && [5, 6, 9, 35, 36, 49, 50, 52, 56, 76, 78].includes(myPlayer.loadout[myPlayer.activeSlot])) {
                 window.isSniperAiming = true; window.isMouseDown = false;
             } else if (myPlayer && myPlayer.loadout[myPlayer.activeSlot] === 59) {
                 window.isSniperAiming = false; window.isMouseDown = false;
@@ -28831,42 +29427,63 @@ else if (wId === 48) {
         window.isIceEventTeaser = (m === 11 && d < 7);
         window.iceEventDaysLeft = Math.ceil((targetIceDate - nowTime) / 86400000);
 
-        let adminEvents = window.getAdminEvents ? window.getAdminEvents(y) : [];
-        let nextEventTime = null, activeEndTime = null, isActiveEvent = false, eventIndex = -1;
+        window.getAdminEvents = function(yr) {
+            return [
+                { t: new Date(yr, 11, 21, 11, 45, 0).getTime(), d: 20, label: '12/21 오전 11:45 ~ 12:05' },
+                { t: new Date(yr, 11, 25, 16, 0, 0).getTime(),  d: 20, label: '12/25 오후 4:00 ~ 4:20' },
+                { t: new Date(yr, 11, 27, 11, 50, 0).getTime(), d: 20, label: '12/27 오전 11:50 ~ 오후 12:10' }
+            ];
+        };
+        window.isSecretEventActive = function() { return !!window.isHiddenAdminEvent; };
+
+        let forceUntil = parseInt(localStorage.getItem('ren_force_admin_until')) || window.forceHiddenAdminEventUntil || 0;
+        if (forceUntil > nowTime) {
+            window.forceHiddenAdminEventUntil = forceUntil;
+            window.forceHiddenAdminEvent = true;
+        } else {
+            if (forceUntil > 0) localStorage.removeItem('ren_force_admin_until');
+            window.forceHiddenAdminEventUntil = 0;
+            window.forceHiddenAdminEvent = false;
+        }
+
+        let adminEvents = window.getAdminEvents(y);
+        let nextEventTime = null, nextEventLabel = '', activeEndTime = null, isActiveEvent = false, eventIndex = -1;
         for (let i = 0; i < adminEvents.length; i++) {
             let ev = adminEvents[i];
             let endT = ev.t + (ev.d * 60 * 1000);
             if (nowTime >= ev.t && nowTime < endT) { isActiveEvent = true; eventIndex = i; activeEndTime = endT; break; }
-            else if (nowTime < ev.t && (nextEventTime === null || ev.t < nextEventTime)) nextEventTime = ev.t;
+            else if (nowTime < ev.t && (nextEventTime === null || ev.t < nextEventTime)) { nextEventTime = ev.t; nextEventLabel = ev.label || ''; }
         }
+        if (window.forceHiddenAdminEvent && !isActiveEvent) activeEndTime = window.forceHiddenAdminEventUntil;
         window.isHiddenAdminEvent = window.forceHiddenAdminEvent || isActiveEvent;
         window.adminEventIndex = eventIndex;
 
-        // 💡 100일 축제: 11월 21일(토) 00:00 시작 ~ 27일(금) 23:59 종료
         let launchDate = new Date(y, 7, 15, 0, 0, 0).getTime();
         let daysSinceLaunch = Math.floor((nowTime - launchDate) / 86400000) + 1;
         let target100Date = new Date(y, 10, 21, 0, 0, 0).getTime();
         window.is100DayEvent = (nowTime >= target100Date && nowTime < new Date(y, 10, 28, 0, 0, 0).getTime());
 
-        // ❄️ 얼음 이벤트: 11월 7일 ~ 25일 (22일 100일 축제 시작 시 자동 종료)
         window.isIceEvent = (m === 11 && d >= 7 && d <= 25 && !window.is100DayEvent);
 
         if (window.isHiddenAdminEvent) {
-            if (localStorage.getItem('ren_admin_100day_mail_sent') !== 'true') {
-                localStorage.setItem('ren_admin_100day_mail_sent', 'true');
+            let mailKey = window.forceHiddenAdminEvent
+                ? ('ren_admin_xmas_mail_test_' + (window.forceHiddenAdminEventUntil || 0))
+                : ('ren_admin_xmas_mail_sent_' + eventIndex);
+            if (localStorage.getItem(mailKey) !== 'true') {
+                localStorage.setItem(mailKey, 'true');
                 let mList = JSON.parse(localStorage.getItem('ren_mailbox')) || [];
                 mList.push({
                     id: Date.now() + 100,
                     type: 'system',
                     sender: '개발자',
-                    title: '🔥 100일 어드민 이벤트 특별 선물!',
-                    msg: '100일 어드민 이벤트에 참여해 주셔서 감사합니다! 아래 보상을 수령하세요!',
-                    reward: { protectCredit: 3, doubleCredit: 3, hg: 50, roulette: 3, dia: 2 },
+                    title: '🔥🎄 깜짝 어드민 이벤트 특별 선물!',
+                    msg: '깜짝 어드민 이벤트에 참여해 주셔서 감사합니다! 트리 30개와 특별 보상을 수령하세요!',
+                    reward: { protectCredit: 3, doubleCredit: 3, hg: 50, roulette: 3, dia: 2, tree: 30 },
                     time: Date.now(),
                     isRead: false
                 });
                 localStorage.setItem('ren_mailbox', JSON.stringify(mList));
-                window.showToast("📬 어드민 이벤트 특별 선물이 우편함으로 도착했습니다!", "#2ecc71", 4000);
+                window.showToast("📬 깜짝 어드민 이벤트 특별 선물(트리 30개 포함)이 우편함으로 도착했습니다!", "#2ecc71", 4000);
                 window.updateMenuUI();
             }
         }
@@ -28929,19 +29546,17 @@ else if (wId === 48) {
             ban.style.display = 'block';
             if (window.isHiddenAdminEvent) {
                 ban.style.borderColor = '#2ecc71'; ban.style.boxShadow = '0 0 20px #2ecc71';
-                if (bTitle) { bTitle.innerText = "🔥 어드민 이벤트 🔥"; bTitle.style.color = "#2ecc71"; }
-                let endStr = "종료 시까지";
-                if (activeEndTime) {
-                    let ed = new Date(activeEndTime);
-                    endStr = `${pad2(ed.getHours())}시 ${pad2(ed.getMinutes())}분까지`;
-                }
-                bTxt.innerHTML = `<span style="color:#2ecc71; font-weight:bold; font-size:1.35rem;">진행중!-${endStr}</span><br><span style="color:#bdc3c7; font-size:0.95rem;">(코드 [admin2]로 어드민 랩 획득 · 재화 2배 · 랭크 패널티 면제)</span>`;
+                if (bTitle) { bTitle.innerText = "🔥 깜짝 어드민 이벤트 진행 중! 🔥"; bTitle.style.color = "#2ecc71"; }
+                let remMs = Math.max(0, (activeEndTime || nowTime) - nowTime);
+                let rM = Math.floor(remMs / 60000), rS = Math.floor((remMs / 1000) % 60);
+                let endStr = activeEndTime ? `${pad2(new Date(activeEndTime).getHours())}시 ${pad2(new Date(activeEndTime).getMinutes())}분까지` : "종료 시까지";
+                bTxt.innerHTML = `<span style="color:#2ecc71; font-weight:bold; font-size:1.35rem;">⏱️ 종료까지 ${pad2(rM)}분 ${pad2(rS)}초 남음 (${endStr})</span><br><span style="color:#ffdf22; font-size:0.95rem; font-weight:bold;">코드 [admin3] 어드민 랩 · 우편함 30🎄 · 재화 2배 · 랭크 패널티 면제</span>`;
             } else if (nextEventTime) {
                 let diff = nextEventTime - nowTime;
                 let cD = Math.floor(diff / 86400000), cH = Math.floor((diff / 3600000) % 24), cM = Math.floor((diff / 60000) % 60), cS = Math.floor((diff / 1000) % 60);
                 ban.style.borderColor = '#2ecc71'; ban.style.boxShadow = '0 0 15px rgba(46,204,113,0.6)';
-                if (bTitle) { bTitle.innerText = "👑 어드민 이벤트 예고 👑"; bTitle.style.color = "#2ecc71"; }
-                bTxt.innerHTML = `<span style="color:#fff; font-weight:bold; font-size:1.35rem;">${pad2(cD)}일 ${pad2(cH)}시 ${pad2(cM)}분 ${pad2(cS)}초 남음</span>`;
+                if (bTitle) { bTitle.innerText = "👑 깜짝 어드민 이벤트 카운트다운 👑"; bTitle.style.color = "#2ecc71"; }
+                bTxt.innerHTML = `<span style="color:#fff; font-weight:bold; font-size:1.4rem;">${pad2(cD)}일 ${pad2(cH)}시간 ${pad2(cM)}분 ${pad2(cS)}초 남음</span><br><span style="color:#ffdf22; font-size:0.9rem;">📅 다음 일정: ${nextEventLabel}</span>`;
             } else if (window.isIceEvent) {
                 ban.style.borderColor = '#00ffff'; ban.style.boxShadow = '0 0 15px #00ffff';
                 if (bTitle) bTitle.innerText = "❄️ 겨울 얼음 축제 진행 중 ❄️";
@@ -28985,7 +29600,7 @@ else if (wId === 48) {
         }
 
         // 🎄 크리스마스 특급 이벤트 (테스트용: 12월 12일 즉시 오픈 · 12월 16일 배포 시 XMAS_TEST_MODE를 false로 변경!)
-        if (window.XMAS_TEST_MODE === undefined) window.XMAS_TEST_MODE = true;
+        if (window.XMAS_TEST_MODE === undefined) window.XMAS_TEST_MODE = false;
         let xmasStartTs = window.XMAS_TEST_MODE
             ? new Date(y, 11, 12, 0, 0, 0).getTime()
             : new Date(y, 11, 16, 17, 0, 0).getTime();
@@ -31318,7 +31933,8 @@ else if (wId === 48) {
         clocktower: '거대 시계탑',
         time_transcendence: '시간 초월',
         santa_factory: '산타 선물공장',
-        apt_playground: '아파트 놀이터'
+        apt_playground: '아파트 놀이터',
+        village_roof: '마을 지붕'
     };
 
     window.resolveRealMapKey = function(raw) {
@@ -32674,6 +33290,17 @@ else if (wId === 48) {
             c.fillStyle = '#1e8449'; c.fillRect(415, floorY - 52, 62, 52);
             c.fillStyle = '#ffdf22'; c.fillRect(67, floorY - 56, 8, 56); c.fillRect(442, floorY - 52, 8, 52);
             c.fillStyle = '#5c3317'; c.fillRect(0, floorY, W, H - floorY);
+        } else if (mapKey === 'village_roof') {
+            c.fillStyle = '#fff5b8'; c.beginPath(); c.arc(82, 74, 24, 0, Math.PI * 2); c.fill();
+            c.fillStyle = '#0b1636'; c.beginPath(); c.arc(92, 68, 20, 0, Math.PI * 2); c.fill();
+            [[10, floorY - 40, 115, '#3b2438'], [130, floorY - 82, 125, '#243b55'], [265, floorY - 52, 120, '#5a2828'], [392, floorY - 94, 122, '#1f4e3d']].forEach(([rx, ry, rw, col]) => {
+                c.fillStyle = '#241e30'; c.fillRect(rx + 8, ry + 16, rw - 16, H - ry);
+                c.fillStyle = '#ffd97d'; c.fillRect(rx + 26, ry + 34, 18, 22); c.fillRect(rx + rw - 44, ry + 34, 18, 22);
+                c.fillStyle = col; c.fillRect(rx, ry, rw, 18);
+                c.fillStyle = '#eef8ff'; c.fillRect(rx - 2, ry - 3, rw + 4, 6);
+            });
+            c.fillStyle = '#8e2d24'; c.fillRect(440, floorY - 128, 26, 34);
+            c.fillStyle = '#e74c3c'; c.beginPath(); c.arc(453, floorY - 134 - Math.max(0, Math.sin(t)) * 12, 9, 0, Math.PI * 2); c.fill();
         } else if (mapKey === 'zombie_road') {
             c.fillStyle = '#111111';
             for (let s = 0; s < 5; s++) c.fillRect(s * 110, floorY - s * 18, 120, H);
@@ -33840,8 +34467,28 @@ else if (wId === 48) {
         playOnce();
     };
 
+    window.isAnyOfficialPlayerDead = function() {
+        if (!window.isOfficialServer) return false;
+        if (typeof entities !== 'undefined' && Array.isArray(entities)) {
+            for (let i = 0; i < entities.length; i++) {
+                let e = entities[i];
+                if (e && (e.isPlayer || e.isNetworkPlayer) && (e.hp <= 0 || (e.respawnTimer || 0) > 0)) {
+                    return true;
+                }
+            }
+        }
+        if (window.networkPlayers) {
+            for (let id in window.networkPlayers) {
+                if (typeof myPeerId !== 'undefined' && id === myPeerId) continue;
+                let np = window.networkPlayers[id];
+                if (np && (np.hp <= 0 || (np.respawnTimer || 0) > 0)) return true;
+            }
+        }
+        return false;
+    };
+
     window.openDancePicker = function() {
-        if (window.isOfficialServer) return window.showToast("🚫 공식 서버에서는 이모트를 사용할 수 없습니다!", "#e74c3c", 2200);
+        if (window.isAnyOfficialPlayerDead()) return window.showToast("🚫 사망 대기 중인 유저가 있어 지금은 춤을 출 수 없습니다!", "#e74c3c", 2200);
         let hasDung = localStorage.getItem('ren_dance_dungsil') === 'true';
         let hasFreeze = localStorage.getItem('ren_dance_freeze') === 'true';
         let hasXmas = localStorage.getItem('ren_dance_xmas') === 'true';
@@ -33885,7 +34532,7 @@ else if (wId === 48) {
                 ? (localStorage.getItem('ren_dance_xmas') === 'true')
                 : (localStorage.getItem('ren_dance_dungsil') === 'true'));
         if (!owned) return window.showToast("🔒 보유하지 않은 이모트입니다!", "#e74c3c", 2000);
-        if (window.isOfficialServer) return window.showToast("🚫 공식 서버에서는 이모트를 사용할 수 없습니다!", "#e74c3c", 2200);
+        if (window.isAnyOfficialPlayerDead()) return window.showToast("🚫 사망 대기 중인 유저가 있어 지금은 춤을 출 수 없습니다!", "#e74c3c", 2200);
         if (target.freezeTime > 0 || target.healTimer > 0) return;
 
         window.stopXmasDanceMusic();
@@ -33909,9 +34556,12 @@ else if (wId === 48) {
     };
 
     window.stopPlayerDance = function(p = null) {
-        window.closeDancePicker();
-        window.stopXmasDanceMusic();
         let target = p || (typeof myPlayer !== 'undefined' ? myPlayer : null);
+        let isSelfTarget = (!target || (typeof myPlayer !== 'undefined' && target === myPlayer));
+        if (isSelfTarget) {
+            window.closeDancePicker();
+            window.stopXmasDanceMusic();
+        }
         if (target && target.isDancing) {
             if (target.danceType === 'freeze' && typeof spawnParticle === 'function') {
                 spawnParticle(target.x + target.w / 2, target.y + target.h / 2, '#dff9ff', 14, 5);
@@ -33919,8 +34569,11 @@ else if (wId === 48) {
             target.isDancing = false;
             target.danceType = null;
         }
-        if (window.danceAudio) {
+        if (isSelfTarget && window.danceAudio) {
             try { window.danceAudio.pause(); window.danceAudio.currentTime = 0; } catch (e) {}
+        }
+        if (isSelfTarget && window.isOfficialServer && typeof window.sendMyNetworkSync === 'function') {
+            window.sendMyNetworkSync();
         }
     };
 
@@ -37296,87 +37949,7 @@ else if (wId === 48) {
             window.xmasTrees = (parseInt(localStorage.getItem('ren_xmas_trees')) || 0) + rw.val;
             localStorage.setItem('ren_xmas_trees', window.xmasTrees);
         } else if (rw.type === 'outfit') {
-            if (!window.ownedOutfits) window.isRudolphCharEnabled = localStorage.getItem('ren_rudolph_char') === 'true';
-    window.isRudolphAntlersEnabled = localStorage.getItem('ren_rudolph_antlers') === 'true';
-
-    // 🦌 루돌프 캐릭터 공통 렌더러 (기본 캐릭터 비율 + 사슴색 + 크림 배 + 사슴 귀/꼬리 + 빨간 코)
-    window.drawRudolphCharacter = function(c, x, y, w, h, dir = 1) {
-        c.save();
-        // 뒤쪽 몽글몽글한 사슴 꼬리
-        let tailX = dir === 1 ? (x - 2) : (x + w + 2);
-        c.fillStyle = '#8b5022';
-        c.beginPath(); c.ellipse(tailX, y + h - 14, 4.5, 3.2, dir * -0.4, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#f5e1c0';
-        c.beginPath(); c.arc(tailX + (dir === 1 ? -1 : 1), y + h - 13, 2, 0, Math.PI * 2); c.fill();
-
-        // 사슴 귀 (머리 양옆 위)
-        let earX = dir === 1 ? (x + 5) : (x + w - 5);
-        c.fillStyle = '#8b5022';
-        c.beginPath(); c.ellipse(earX, y + 3, 5.5, 3.4, dir * -0.5, 0, Math.PI * 2); c.fill();
-        c.fillStyle = '#f5e1c0';
-        c.beginPath(); c.ellipse(earX, y + 3.4, 3.2, 1.7, dir * -0.5, 0, Math.PI * 2); c.fill();
-
-        // 사슴 갈색 메인 몸통
-        let bG = c.createLinearGradient(x, y, x, y + h);
-        bG.addColorStop(0, '#b5743c'); bG.addColorStop(1, '#8b5022');
-        c.fillStyle = bG;
-        c.fillRect(x, y, w, h);
-        c.strokeStyle = '#633513'; c.lineWidth = 1.1; c.strokeRect(x + 0.5, y + 0.5, w - 1, h - 1);
-
-        // 귀여운 크림색 사슴의 배
-        let bellyX = dir === 1 ? (x + w * 0.62) : (x + w * 0.38);
-        c.fillStyle = '#f5e1c0';
-        c.beginPath(); c.ellipse(bellyX, y + h * 0.66, w * 0.34, h * 0.25, 0, 0, Math.PI * 2); c.fill();
-
-        // 발굽 포인트
-        c.fillStyle = '#3e2008';
-        c.fillRect(x, y + h - 4.5, w, 4.5);
-
-        // 반짝이는 루돌프 빨간 코
-        let noseX = dir === 1 ? (x + w + 1.5) : (x - 1.5);
-        let noseY = y + 21;
-        c.shadowBlur = 10; c.shadowColor = '#ff1744';
-        c.fillStyle = '#ff1744';
-        c.beginPath(); c.arc(noseX, noseY, 4.3, 0, Math.PI * 2); c.fill();
-        c.shadowBlur = 0;
-        c.fillStyle = 'rgba(255,255,255,0.85)';
-        c.beginPath(); c.arc(noseX - dir * 1.1, noseY - 1.3, 1.3, 0, Math.PI * 2); c.fill();
-        c.restore();
-    };
-
-    // 🦌 루돌프 뿔 모자 공통 렌더러 (갈색 양갈래 사슴 뿔 + 빨간 리본 머리띠)
-    window.drawRudolphAntlers = function(c, cx, topY, dir = 1) {
-        c.save();
-        c.translate(cx, topY);
-        if (dir === -1) c.scale(-1, 1);
-
-        // 머리띠 밴드
-        c.fillStyle = '#c0392b';
-        c.beginPath(); c.roundRect(-15, -3.5, 30, 4.5, 2.2); c.fill();
-
-        // 양갈래 갈색 사슴 뿔
-        c.strokeStyle = '#5c3317'; c.lineWidth = 3.6; c.lineCap = 'round'; c.lineJoin = 'round';
-        [-1, 1].forEach(s => {
-            c.beginPath();
-            c.moveTo(s * 6, -3); c.lineTo(s * 12, -14); c.lineTo(s * 16, -24);
-            c.moveTo(s * 10, -11); c.lineTo(s * 18, -14);
-            c.moveTo(s * 13, -17); c.lineTo(s * 8, -22);
-            c.stroke();
-        });
-        c.strokeStyle = '#8b5a2b'; c.lineWidth = 1.6;
-        [-1, 1].forEach(s => {
-            c.beginPath();
-            c.moveTo(s * 6, -3); c.lineTo(s * 12, -14); c.lineTo(s * 16, -24);
-            c.stroke();
-        });
-
-        // 중앙 황금 방울 포인트
-        c.fillStyle = '#ffdf22';
-        c.beginPath(); c.arc(0, -1.5, 3, 0, Math.PI * 2); c.fill();
-        c.restore();
-    };
-
-    window.ownedOutfits = JSON.parse(localStorage.getItem('ren_owned_outfits')) || [];
+            if (!window.ownedOutfits) window.ownedOutfits = JSON.parse(localStorage.getItem('ren_owned_outfits')) || [];
             if (!window.ownedOutfits.includes(rw.id)) window.ownedOutfits.push(rw.id);
             localStorage.setItem('ren_owned_outfits', JSON.stringify(window.ownedOutfits));
         } else if (rw.type === 'acc') {
@@ -37630,6 +38203,598 @@ else if (wId === 48) {
         c.beginPath(); c.arc(0, -1.7, 3.2, 0, Math.PI * 2); c.fill();
         c.restore();
     };
+window.OFFICIAL_PORTAL_URL = 'https://여기에-공식포털-주소-입력';
+
+    window.openOfficialPortal = function() {
+        let url = (window.OFFICIAL_PORTAL_URL || '').trim();
+        if (!url || url.includes('여기에-공식포털-주소-입력')) {
+            return window.showToast("🌐 공식 포털 주소가 아직 설정되지 않았습니다.", "#f1c40f", 2500);
+        }
+        window.open(url, '_blank', 'noopener,noreferrer');
+    };
+
+    (function mountOfficialPortalBtn() {
+        if (document.getElementById('btnOfficialPortal')) return;
+        let lvlEl = document.getElementById('valLevel');
+        if (!lvlEl) return;
+        let lvlBox = lvlEl.closest('div') || lvlEl.parentElement;
+        if (!lvlBox || !lvlBox.parentElement) return;
+
+        let btn = document.createElement('button');
+        btn.type = 'button';
+        btn.id = 'btnOfficialPortal';
+        btn.innerText = '🌐 공식 포털';
+        btn.onclick = window.openOfficialPortal;
+        btn.style.cssText = 'background:linear-gradient(135deg,#1e88e5,#00bcd4); color:#fff; border:2px solid #74f0ff; border-radius:10px; padding:6px 12px; font-size:0.95rem; font-weight:900; cursor:pointer; box-shadow:0 3px 0 #0d47a1, 0 0 12px rgba(0,229,255,0.4); white-space:nowrap; text-shadow:1px 1px 2px rgba(0,0,0,0.6); margin-right:8px;';
+
+        let pStyle = window.getComputedStyle(lvlBox.parentElement);
+        if (pStyle.display === 'flex') {
+            lvlBox.parentElement.insertBefore(btn, lvlBox);
+        } else {
+            let wrap = document.createElement('div');
+            wrap.style.cssText = 'display:inline-flex; align-items:center; gap:8px;';
+            lvlBox.parentElement.insertBefore(wrap, lvlBox);
+            wrap.appendChild(btn);
+            wrap.appendChild(lvlBox);
+        }
+    })();
+// =========================================================================
+    // 🌙 신규 맵: 한밤중 꼬불꼬불 마을 지붕 (village_roof) + 🎁 선물포장 피니셔 (christmars2)
+    // =========================================================================
+    if (typeof MAP_DATA !== 'undefined') {
+        MAP_DATA['village_roof'] = {
+            name: '마을 지붕',
+            width: 2400,
+            height: 900,
+            bgTop: '#060b21',
+            bgBot: '#16274f',
+            init: function() {
+                decorations.push({ type: 'vr_night_sky' });
+
+                const houses = [
+                    { x: 30,   y: 660, w: 270, roofCol: '#3d2842', wallCol: '#2a2238' },
+                    { x: 315,  y: 585, w: 250, roofCol: '#243b55', wallCol: '#1f2d40' },
+                    { x: 580,  y: 505, w: 270, roofCol: '#5e2727', wallCol: '#332024' },
+                    { x: 865,  y: 615, w: 260, roofCol: '#1f4e3d', wallCol: '#1b302a' },
+                    { x: 1140, y: 530, w: 285, roofCol: '#4a3525', wallCol: '#2e241d' },
+                    { x: 1440, y: 455, w: 255, roofCol: '#2c3e66', wallCol: '#1e2842' },
+                    { x: 1710, y: 560, w: 290, roofCol: '#6b2323', wallCol: '#361e22', isSantaHouse: true },
+                    { x: 2015, y: 645, w: 350, roofCol: '#264653', wallCol: '#1c2f38' }
+                ];
+
+                houses.forEach((h, idx) => {
+                    decorations.push({ type: 'vr_house_body', x: h.x, y: h.y, w: h.w, wallCol: h.wallCol });
+                    if (h.isSantaHouse) {
+                        decorations.push({ type: 'vr_santa_chimney', x: h.x + h.w - 75, y: h.y });
+                    } else if (idx === 1 || idx === 4) {
+                        decorations.push({ type: 'vr_chimney', x: h.x + 56, y: h.y });
+                    }
+                    platforms.push({ x: h.x, y: h.y, w: h.w, h: 36, color: h.roofCol, roofCol: h.roofCol, isVillageRoof: true });
+                });
+
+                // 고지대 교전용 다락 지붕 2개 + 골목에서 지붕 복귀용 나무 상자
+                platforms.push({ x: 645,  y: 410, w: 135, h: 22, color: '#243b55', roofCol: '#243b55', isVillageRoof: true });
+                platforms.push({ x: 1210, y: 430, w: 145, h: 22, color: '#5e2727', roofCol: '#5e2727', isVillageRoof: true });
+
+                platforms.push({ x: 465,  y: 738, w: 92, h: 24, color: '#8d6e63', isCrate: true });
+                platforms.push({ x: 1020, y: 738, w: 92, h: 24, color: '#8d6e63', isCrate: true });
+                platforms.push({ x: 1615, y: 738, w: 92, h: 24, color: '#8d6e63', isCrate: true });
+
+                // 하단 눈 덮인 밤골목 바닥
+                platforms.push({ x: 0, y: 810, w: 2400, h: 100, color: '#162033', isFloor: true });
+            }
+        };
+    }
+
+    // 일반전·랭크전 랜덤 전장 풀에 마을 지붕 자동 합류
+    if (typeof initGame === 'function' && !window._villageRoofInitHooked) {
+        window._villageRoofInitHooked = true;
+        const _origInitGameVR = initGame;
+        initGame = function() {
+            let isRandomStd = !isArcade && !window.isZombieMode && !window.isSurvivalMode && !window.isTrainingMode && !window.isMapMakerBattle && !window.isOfficialServer && !window.isPrivateRoom && !window.isFirebaseOfficial;
+            if (isRandomStd && currentMap !== 'station' && currentMap !== 'village_roof' && Math.random() < 0.16) {
+                currentMap = 'village_roof';
+            }
+            return _origInitGameVR.apply(this, arguments);
+        };
+    }
+
+    // 🎁 선물포장 피니셔 등록 (무기고 피니셔 목록 연동)
+    if (typeof FINISHERS !== 'undefined') {
+        if (Array.isArray(FINISHERS)) {
+            if (!FINISHERS.some(f => f && f.id === 'gift_wrap')) {
+                FINISHERS.push({ id: 'gift_wrap', name: '🎁 선물포장 피니셔', desc: '[코드 christmas2 한정] 처치한 적을 크리스마스 선물상자로 포장했다가 팡! 터뜨립니다.', cost: 0, isEvent: true });
+            }
+        } else if (!FINISHERS['gift_wrap']) {
+            FINISHERS['gift_wrap'] = { name: '🎁 선물포장 피니셔', desc: '[코드 christmas2 한정] 처치한 적을 크리스마스 선물상자로 포장했다가 팡! 터뜨립니다.', cost: 0, isEvent: true };
+        }
+    }
+
+    // 🎟️ 신규 코드 [christmas2] ➔ 선물포장 피니셔 지급
+    if (typeof window.redeemCode === 'function' && !window._christmas2CodeHooked) {
+        window._christmas2CodeHooked = true;
+        const _origRedeemCodeC2 = window.redeemCode;
+        window.redeemCode = function() {
+            let inp = document.getElementById('codeInput');
+            let raw = (inp ? inp.value : '').trim().toLowerCase();
+            if (raw === 'christmas2') {
+                if (localStorage.getItem('ren_code_christmas2') === 'true') {
+                    return window.showToast("이미 사용한 코드입니다!", "#e74c3c");
+                }
+                localStorage.setItem('ren_code_christmas2', 'true');
+                let ownF = [];
+                try { ownF = JSON.parse(localStorage.getItem('ren_owned_finishers')) || []; } catch (e) {}
+                if (!ownF.includes('gift_wrap')) ownF.push('gift_wrap');
+                localStorage.setItem('ren_owned_finishers', JSON.stringify(ownF));
+                if (typeof ownedFinishers !== 'undefined' && Array.isArray(ownedFinishers) && !ownedFinishers.includes('gift_wrap')) {
+                    ownedFinishers.push('gift_wrap');
+                }
+                if (inp) inp.value = '';
+                if (typeof Snd !== 'undefined') { try { Snd.init(); Snd.p('pickup'); } catch (e) {} }
+                if (typeof window.markLocalProgressChanged === 'function') window.markLocalProgressChanged(true);
+                else if (typeof window.saveCurrentAccount === 'function') window.saveCurrentAccount(true);
+                if (typeof window.updateMenuUI === 'function') window.updateMenuUI();
+                window.showToast("🎁 코드 [christmas2] 성공! [선물포장 피니셔] 획득! (무기고 ➔ 피니셔에서 장착)", "#2ecc71", 4500);
+                return;
+            }
+            if (raw === 'christmas3') {
+                if (localStorage.getItem('ren_code_christmas3') === 'true') {
+                    return window.showToast("이미 사용한 비밀 코드입니다!", "#e74c3c");
+                }
+                localStorage.setItem('ren_code_christmas3', 'true');
+                window.xmasTrees = (parseInt(localStorage.getItem('ren_xmas_trees')) || 0) + 10;
+                localStorage.setItem('ren_xmas_trees', window.xmasTrees);
+                if (typeof window.syncLobbyTreeCurrencyUI === 'function') window.syncLobbyTreeCurrencyUI();
+                if (inp) inp.value = '';
+                if (typeof Snd !== 'undefined') { try { Snd.init(); Snd.p('pickup'); } catch (e) {} }
+                if (typeof window.markLocalProgressChanged === 'function') window.markLocalProgressChanged(true);
+                else if (typeof window.saveCurrentAccount === 'function') window.saveCurrentAccount(true);
+                if (typeof window.updateMenuUI === 'function') window.updateMenuUI();
+                window.showToast("🤫 비밀 코드 [christmas3] 발견! 🎄 10 트리 획득!!", "#2ecc71", 4500);
+                return;
+            }
+            return _origRedeemCodeC2.apply(this, arguments);
+        };
+    }
+    // 🎁 선물포장 피니셔 애니메이션 엔진
+    window.giftWrapFinishers = [];
+
+    window.spawnGiftWrapFinisher = function(x, y, w = 36, h = 54) {
+        window.giftWrapFinishers.push({
+            x: x,
+            y: y,
+            w: Math.max(46, w + 16),
+            h: Math.max(52, h + 6),
+            tick: 0,
+            ribbonSound: false,
+            exploded: false,
+            lidY: 0,
+            lidVy: -10,
+            lidRot: 0
+        });
+    };
+
+    window.drawGiftWrapFinishers = function(c, timeScale = 1) {
+        if (!window.giftWrapFinishers || window.giftWrapFinishers.length === 0) return;
+
+        for (let i = window.giftWrapFinishers.length - 1; i >= 0; i--) {
+            let fx = window.giftWrapFinishers[i];
+            fx.tick += timeScale;
+
+            if (fx.tick < 62) {
+                // 1단계(0~24): 포장지 감싸기 + 리본 묶기 / 2단계(24~62): 들썩거리며 팽창
+                let wrapP = Math.min(1, fx.tick / 18);
+                let ribP = Math.max(0, Math.min(1, (fx.tick - 14) / 10));
+                if (ribP >= 1 && !fx.ribbonSound) {
+                    fx.ribbonSound = true;
+                    if (typeof Snd !== 'undefined') { try { Snd.p('pickup'); } catch (e) {} }
+                    if (typeof spawnParticle === 'function') spawnParticle(fx.x, fx.y - fx.h / 2, '#ffdf22', 10, 5);
+                }
+
+                let isShake = fx.tick >= 24;
+                let shakeX = isShake ? (Math.random() - 0.5) * (fx.tick > 44 ? 9 : 4) : 0;
+                let bounceY = isShake ? -Math.abs(Math.sin((fx.tick - 24) * 0.35)) * 10 : 0;
+                let swell = fx.tick > 42 ? (1 + ((fx.tick - 42) / 20) * 0.25) : 1;
+
+                let curH = fx.h * wrapP;
+                let bx = fx.x + shakeX;
+                let by = fx.y + fx.h / 2 + bounceY;
+
+                c.save();
+                c.translate(bx, by);
+                c.scale(swell, swell);
+
+                // 빨간 선물상자 본체
+                c.fillStyle = '#c0392b';
+                c.strokeStyle = '#641e16'; c.lineWidth = 2.5;
+                c.beginPath(); c.roundRect(-fx.w / 2, -curH, fx.w, curH, 6); c.fill(); c.stroke();
+
+                // 상단 뚜껑
+                if (wrapP > 0.75) {
+                    c.fillStyle = '#e74c3c';
+                    c.beginPath(); c.roundRect(-fx.w / 2 - 4, -curH - 4, fx.w + 8, 13, 4); c.fill(); c.stroke();
+                }
+
+                // 황금 십자 리본 & 위쪽 나비 리본
+                if (ribP > 0) {
+                    c.fillStyle = '#ffdf22';
+                    c.fillRect(-5, -curH - 4, 10, (curH + 4) * ribP);
+                    c.fillRect(-fx.w / 2, -curH / 2 - 4, fx.w * ribP, 9);
+                    if (ribP > 0.7) {
+                        c.strokeStyle = '#ffdf22'; c.lineWidth = 4; c.lineCap = 'round';
+                        c.beginPath();
+                        c.moveTo(0, -curH - 4); c.bezierCurveTo(-18, -curH - 22, -22, -curH - 2, 0, -curH - 4);
+                        c.moveTo(0, -curH - 4); c.bezierCurveTo(18, -curH - 22, 22, -curH - 2, 0, -curH - 4);
+                        c.stroke();
+                    }
+                }
+
+                if (fx.tick >= 24) {
+                    c.font = 'bold 13px "Malgun Gothic"'; c.textAlign = 'center';
+                    c.fillStyle = '#ffdf22'; c.shadowColor = '#000'; c.shadowBlur = 5;
+                    c.fillText('🎁 선물 포장!', 0, -curH - 22);
+                }
+                c.restore();
+            } else {
+                // 3단계: 팡! 폭발 + 색종이·리본 파편 + 뚜껑 날아감
+                if (!fx.exploded) {
+                    fx.exploded = true;
+                    fx.lidY = fx.y - fx.h / 2;
+                    if (typeof explosions !== 'undefined') {
+                        explosions.push({ x: fx.x, y: fx.y, radius: 95, life: 1.0, color: '#ffdf22' });
+                        explosions.push({ x: fx.x, y: fx.y, radius: 60, life: 1.0, color: '#e74c3c' });
+                    }
+                    if (typeof spawnParticle === 'function') {
+                        ['#e74c3c', '#2ecc71', '#ffdf22', '#00e5ff', '#ffffff'].forEach(col => {
+                            spawnParticle(fx.x, fx.y, col, 8, 9);
+                        });
+                    }
+                    if (typeof screenShake !== 'undefined') screenShake = Math.max(screenShake, 10);
+                    if (typeof Snd !== 'undefined') { try { Snd.p('hit'); } catch (e) {} }
+                }
+
+                fx.lidY += fx.lidVy * timeScale;
+                fx.lidVy += 0.48 * timeScale;
+                fx.lidRot += 0.16 * timeScale;
+                let alpha = Math.max(0, 1 - (fx.tick - 62) / 36);
+                if (alpha <= 0) {
+                    window.giftWrapFinishers.splice(i, 1);
+                    continue;
+                }
+                c.save();
+                c.globalAlpha = alpha;
+                c.translate(fx.x, fx.lidY);
+                c.rotate(fx.lidRot);
+                c.fillStyle = '#e74c3c'; c.strokeStyle = '#641e16'; c.lineWidth = 2;
+                c.fillRect(-fx.w / 2 - 4, -7, fx.w + 8, 13); c.strokeRect(-fx.w / 2 - 4, -7, fx.w + 8, 13);
+                c.fillStyle = '#ffdf22'; c.fillRect(-5, -7, 10, 13);
+                c.restore();
+            }
+        }
+    };
+
+    // 처치 시 선물포장 피니셔 자동 발동 연결
+    if (typeof checkDeath === 'function' && !window._giftWrapDeathHooked) {
+        window._giftWrapDeathHooked = true;
+        const _origCheckDeathGW = checkDeath;
+        checkDeath = function(victim, killer) {
+            let curFin = (typeof equippedFinisher !== 'undefined' && equippedFinisher)
+                || (typeof currentFinisher !== 'undefined' && currentFinisher)
+                || localStorage.getItem('ren_equipped_finisher')
+                || localStorage.getItem('ren_finisher')
+                || localStorage.getItem('ren_cur_finisher') || '';
+            if (victim && !victim._gwFinLock && killer && killer.isPlayer && curFin === 'gift_wrap') {
+                victim._gwFinLock = true;
+                setTimeout(() => { if (victim) victim._gwFinLock = false; }, 500);
+                window.spawnGiftWrapFinisher(victim.x + victim.w / 2, victim.y + victim.h / 2, victim.w, victim.h);
+            }
+            return _origCheckDeathGW.apply(this, arguments);
+        };
+    }
+// =========================================================================
+    // 📰 v1.14 뉴스 라이브 캔버스 (마을 지붕 파노라마 + 어드민 랩 쇼케이스) & 정독 보상 (10🎄 + 4💎)
+    // =========================================================================
+    window._news114AnimRunning = false;
+    window._news114WaitTimer = null;
+
+    window.startNews114Canvases = function() {
+        if (window._news114AnimRunning) return;
+        window._news114AnimRunning = true;
+
+        let matrixCols = [];
+        for (let i = 0; i < 42; i++) {
+            matrixCols.push({ x: i * 19 + 4, y: Math.random() * 180, spd: 1.1 + Math.random() * 1.6, len: 5 + Math.floor(Math.random() * 6) });
+        }
+
+        let tick = 0;
+        (function frame114() {
+            let modal = document.getElementById('newsModal');
+            if (!window._news114AnimRunning || !modal || modal.style.display === 'none') {
+                window._news114AnimRunning = false;
+                return;
+            }
+            tick++;
+
+            // 1) 상단 캔버스: 신규 맵 [마을 지붕] 한밤중 + 산타 굴뚝 라이브 쇼케이스
+            let roofCvs = document.getElementById('news114RoofCvs');
+            if (roofCvs) {
+                let c = roofCvs.getContext('2d');
+                let W = roofCvs.width, H = roofCvs.height;
+
+                let sky = c.createLinearGradient(0, 0, 0, H);
+                sky.addColorStop(0, '#050a1f');
+                sky.addColorStop(0.65, '#12224a');
+                sky.addColorStop(1, '#1d325f');
+                c.fillStyle = sky;
+                c.fillRect(0, 0, W, H);
+
+                // 초승달 & 별빛
+                c.fillStyle = 'rgba(255,245,180,0.16)';
+                c.beginPath(); c.arc(92, 54, 44, 0, Math.PI * 2); c.fill();
+                c.fillStyle = '#fff5b8'; c.shadowBlur = 18; c.shadowColor = '#ffeaa7';
+                c.beginPath(); c.arc(92, 54, 24, 0, Math.PI * 2); c.fill();
+                c.shadowBlur = 0;
+                c.fillStyle = '#09112b';
+                c.beginPath(); c.arc(102, 48, 21, 0, Math.PI * 2); c.fill();
+
+                for (let s = 0; s < 42; s++) {
+                    let sx = (s * 83 + 29) % W;
+                    let sy = 12 + ((s * 37) % 105);
+                    let tw = 0.4 + 0.6 * Math.sin(tick * 0.06 + s * 1.4);
+                    c.fillStyle = `rgba(255,250,210,${tw})`;
+                    c.beginPath(); c.arc(sx, sy, (s % 3 === 0) ? 2 : 1.3, 0, Math.PI * 2); c.fill();
+                }
+
+                // 먼 설산 실루엣
+                c.fillStyle = 'rgba(12, 22, 48, 0.85)';
+                c.beginPath(); c.moveTo(0, H);
+                c.lineTo(130, 118); c.lineTo(270, 165); c.lineTo(420, 108); c.lineTo(575, 162); c.lineTo(700, 114); c.lineTo(W, 155); c.lineTo(W, H);
+                c.closePath(); c.fill();
+
+                // 꼬불꼬불 마을 집들 & 눈 덮인 지붕
+                const miniHouses = [
+                    { x: 10,  y: 162, w: 112, rCol: '#3d2842', wCol: '#261e33' },
+                    { x: 126, y: 136, w: 108, rCol: '#243b55', wCol: '#1d2b3e' },
+                    { x: 238, y: 112, w: 114, rCol: '#5e2727', wCol: '#311d22' },
+                    { x: 356, y: 148, w: 108, rCol: '#1f4e3d', wCol: '#192d27' },
+                    { x: 468, y: 122, w: 112, rCol: '#4a3525', wCol: '#2c221a' },
+                    { x: 584, y: 142, w: 166, rCol: '#6b2323', wCol: '#341c20', santa: true }
+                ];
+
+                miniHouses.forEach(h => {
+                    c.fillStyle = h.wCol;
+                    c.fillRect(h.x + 5, h.y + 12, h.w - 10, H - h.y);
+                    c.strokeStyle = 'rgba(0,0,0,0.45)'; c.lineWidth = 2;
+                    c.strokeRect(h.x + 5, h.y + 12, h.w - 10, H - h.y);
+
+                    // 따뜻한 불빛 창문
+                    for (let wx = h.x + 18; wx < h.x + h.w - 24; wx += 34) {
+                        c.fillStyle = '#ffd97d'; c.shadowBlur = 10; c.shadowColor = 'rgba(255,217,125,0.75)';
+                        c.fillRect(wx, h.y + 24, 18, 22);
+                        c.shadowBlur = 0;
+                        c.strokeStyle = '#3b2416'; c.lineWidth = 1.6;
+                        c.strokeRect(wx, h.y + 24, 18, 22);
+                    }
+
+                    // 눈 덮인 지붕
+                    c.fillStyle = h.rCol;
+                    c.beginPath();
+                    c.moveTo(h.x - 4, h.y + 16); c.lineTo(h.x + 4, h.y); c.lineTo(h.x + h.w - 4, h.y); c.lineTo(h.x + h.w + 4, h.y + 16);
+                    c.closePath(); c.fill();
+                    c.fillStyle = '#eef8ff';
+                    c.beginPath(); c.roundRect(h.x - 2, h.y - 2, h.w + 4, 6, 3); c.fill();
+
+                    // 오른쪽 집 굴뚝에서 들어갔다 나왔다 하는 산타!
+                    if (h.santa) {
+                        let cx = h.x + h.w - 58, rimY = h.y - 36;
+                        let cyc = (tick % 240) / 240;
+                        let pop = cyc < 0.22 ? Math.sin((cyc / 0.22) * (Math.PI / 2))
+                            : (cyc < 0.58 ? 1 : (cyc < 0.78 ? 1 - Math.sin(((cyc - 0.58) / 0.20) * (Math.PI / 2)) : 0));
+                        let waving = (cyc >= 0.22 && cyc < 0.58);
+
+                        c.save();
+                        c.beginPath(); c.rect(cx - 50, rimY - 70, 100, 72); c.clip();
+                        let sy = rimY + 26 - pop * 40 + (waving ? Math.sin(tick * 0.22) * 1.8 : 0);
+                        c.fillStyle = '#d92626'; c.beginPath(); c.roundRect(cx - 12, sy + 2, 24, 28, 6); c.fill();
+                        c.fillStyle = '#fff'; c.fillRect(cx - 2.5, sy + 3, 5, 26);
+                        c.fillStyle = '#111'; c.fillRect(cx - 12, sy + 16, 24, 4);
+                        c.fillStyle = '#ffdf22'; c.fillRect(cx - 3.5, sy + 15.5, 7, 5);
+                        c.fillStyle = '#ffe0bd'; c.beginPath(); c.arc(cx, sy - 5, 8.5, 0, Math.PI * 2); c.fill();
+                        c.fillStyle = '#fff'; c.beginPath(); c.arc(cx, sy + 1.5, 8.5, 0, Math.PI); c.fill();
+                        c.fillStyle = '#d92626';
+                        c.beginPath(); c.moveTo(cx - 9, sy - 9); c.quadraticCurveTo(cx, sy - 24, cx + 12, sy - 14); c.lineTo(cx + 8, sy - 9); c.closePath(); c.fill();
+                        c.fillStyle = '#fff'; c.fillRect(cx - 10, sy - 11.5, 20, 4);
+                        c.beginPath(); c.arc(cx + 12.5, sy - 13.5, 3, 0, Math.PI * 2); c.fill();
+                        c.restore();
+
+                        c.fillStyle = '#8e2d24'; c.fillRect(cx - 17, rimY + 3, 34, 33);
+                        c.fillStyle = '#a93226'; c.fillRect(cx - 21, rimY - 2, 42, 8);
+                        c.fillStyle = '#fff'; c.beginPath(); c.roundRect(cx - 22, rimY - 5, 44, 5, 3); c.fill();
+
+                        if (waving) {
+                            c.fillStyle = 'rgba(0,0,0,0.75)';
+                            c.beginPath(); c.roundRect(cx - 34, rimY - 54, 68, 19, 8); c.fill();
+                            c.strokeStyle = '#ffdf22'; c.lineWidth = 1.3; c.stroke();
+                            c.fillStyle = '#ffdf22'; c.font = 'bold 10.5px "Malgun Gothic"'; c.textAlign = 'center';
+                            c.fillText('호호호! 🎁', cx, rimY - 41);
+                        }
+                    }
+                });
+
+                // 흩날리는 밤눈
+                c.fillStyle = 'rgba(255,255,255,0.85)';
+                for (let f = 0; f < 46; f++) {
+                    let fx = (f * 61 + tick * 0.85) % W;
+                    let fy = (f * 39 + tick * 1.45) % H;
+                    c.beginPath(); c.arc(fx, fy, 1.5 + (f % 2), 0, Math.PI * 2); c.fill();
+                }
+
+                // 상단 중앙 배지 라벨
+                c.fillStyle = 'rgba(5, 12, 32, 0.78)';
+                c.beginPath(); c.roundRect(W / 2 - 158, 10, 316, 30, 15); c.fill();
+                c.strokeStyle = '#74f0ff'; c.lineWidth = 1.6; c.stroke();
+                c.fillStyle = '#ffdf22'; c.font = '900 14px "Malgun Gothic"'; c.textAlign = 'center';
+                c.fillText('🌙 NEW MAP · 한밤중 꼬불꼬불 [마을 지붕]', W / 2, 30);
+            }
+
+            // 2) 어드민 이벤트 부근 캔버스: [💻 어드민 랩] 매트릭스 라이브 쇼케이스
+            let admCvs = document.getElementById('news114AdminWrapCvs');
+            if (admCvs) {
+                let c = admCvs.getContext('2d');
+                let W = admCvs.width, H = admCvs.height;
+
+                let bg = c.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, '#041208');
+                bg.addColorStop(0.5, '#092412');
+                bg.addColorStop(1, '#041208');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, W, H);
+
+                // 흐르는 초록색 이진수(0101) 매트릭스 비
+                c.font = 'bold 12px monospace';
+                c.textAlign = 'left';
+                matrixCols.forEach((mc, idx) => {
+                    mc.y += mc.spd;
+                    if (mc.y - mc.len * 14 > H) mc.y = -10;
+                    for (let k = 0; k < mc.len; k++) {
+                        let py = mc.y - k * 14;
+                        if (py < 0 || py > H) continue;
+                        c.fillStyle = k === 0 ? 'rgba(180,255,200,0.92)' : `rgba(46,204,113,${Math.max(0.08, 0.55 - k * 0.08)})`;
+                        c.fillText(((idx + k + Math.floor(tick / 8)) % 2 === 0) ? '1' : '0', mc.x, py);
+                    }
+                });
+
+                // 좌측 어드민 랩 패턴 스와치 카드
+                c.save();
+                c.fillStyle = 'rgba(8, 20, 12, 0.9)';
+                c.beginPath(); c.roundRect(20, 24, 152, 128, 14); c.fill();
+                c.strokeStyle = '#2ecc71'; c.lineWidth = 2.5; c.shadowBlur = 14; c.shadowColor = '#2ecc71'; c.stroke();
+                c.shadowBlur = 0;
+
+                c.fillStyle = '#07140a';
+                c.fillRect(36, 36, 120, 74);
+                c.strokeStyle = '#55efc4'; c.lineWidth = 1.5;
+                c.strokeRect(36, 36, 120, 74);
+                c.fillStyle = '#2ecc71'; c.font = 'bold 11px monospace'; c.textAlign = 'center';
+                for (let row = 0; row < 5; row++) {
+                    let s = '';
+                    for (let col = 0; col < 14; col++) s += ((col * 3 + row * 5 + Math.floor(tick / 10)) % 2 === 0) ? '0' : '1';
+                    c.fillText(s, 96, 51 + row * 13);
+                }
+                c.fillStyle = '#ffdf22'; c.font = '900 13px "Malgun Gothic"';
+                c.fillText('💻 비밀 [어드민 랩]', 96, 132);
+                c.fillStyle = '#a9dfbf'; c.font = 'bold 11px "Malgun Gothic"';
+                c.fillText('코드: admin3', 96, 146);
+                c.restore();
+
+                // 우측: 어드민 랩이 입혀진 인기 무기 3종 실시간 렌더링
+                const demoWeps = [
+                    { id: 1,  name: 'AK47 (어드민 랩)',     x: 288, y: 98, sc: 2.0 },
+                    { id: 9,  name: '저격소총 (어드민 랩)', x: 472, y: 98, sc: 1.55 },
+                    { id: 25, name: '카타나 (어드민 랩)',   x: 652, y: 98, sc: 2.0 }
+                ];
+                let prevKrs = window.equippedKeyrings;
+                window.equippedKeyrings = {};
+                demoWeps.forEach((dw, idx) => {
+                    let bob = Math.sin(tick * 0.06 + idx * 1.4) * 5;
+                    c.save();
+                    c.fillStyle = 'rgba(0, 0, 0, 0.52)';
+                    c.beginPath(); c.roundRect(dw.x - 76, 46, 152, 108, 12); c.fill();
+                    c.strokeStyle = 'rgba(46, 204, 113, 0.72)'; c.lineWidth = 1.6; c.stroke();
+
+                    c.translate(dw.x, dw.y + bob);
+                    c.scale(dw.sc, dw.sc);
+                    try {
+                        if (typeof window.drawWeaponArt === 'function') {
+                            window.drawWeaponArt(c, dw.id, false, null, 'admin', null);
+                        }
+                    } catch (e) {}
+                    c.restore();
+
+                    c.fillStyle = '#d5f5e3'; c.font = 'bold 11.5px "Malgun Gothic"'; c.textAlign = 'center';
+                    c.fillText(dw.name, dw.x, 146);
+                });
+                window.equippedKeyrings = prevKrs;
+
+                // 상단 우측 헤더 라벨
+                c.fillStyle = 'rgba(6, 20, 10, 0.86)';
+                c.beginPath(); c.roundRect(195, 10, 545, 28, 12); c.fill();
+                c.strokeStyle = '#2ecc71'; c.lineWidth = 1.5; c.stroke();
+                c.fillStyle = '#2ecc71'; c.font = '900 13px "Malgun Gothic"'; c.textAlign = 'center';
+                c.fillText('🔥 ADMIN EVENT LIMITED · 코드 [admin3] 어드민 랩 & 우편함 30 🎄 지급!', 467, 29);
+            }
+
+            requestAnimationFrame(frame114);
+        })();
+    };
+
+    window.claimNewsReward114 = function() {
+        if (localStorage.getItem('ren_news_114') === 'true') {
+            return window.showToast("이미 v1.14 정독 보상을 수령했습니다!", "#f1c40f");
+        }
+        localStorage.setItem('ren_news_114', 'true');
+        localStorage.setItem('ren_news_113', 'true');
+
+        window.xmasTrees = (parseInt(localStorage.getItem('ren_xmas_trees')) || 0) + 10;
+        localStorage.setItem('ren_xmas_trees', window.xmasTrees);
+        diamonds = (parseInt(diamonds) || 0) + 4;
+        localStorage.setItem('ren_diamonds', diamonds);
+
+        let btn = document.getElementById('btnNewsReward');
+        let waitTxt = document.getElementById('newsWaitTxt');
+        let noti = document.getElementById('newsNoti');
+        if (btn) btn.style.display = 'none';
+        if (waitTxt) { waitTxt.style.display = 'block'; waitTxt.innerText = '✅ v1.14 패치노트 정독 보상 (10 🎄 + 4 💎) 수령 완료!'; waitTxt.style.color = '#2ecc71'; }
+        if (noti) noti.style.display = 'none';
+
+        if (typeof Snd !== 'undefined') { try { Snd.init(); Snd.p('pickup'); } catch (e) {} }
+        if (typeof window.syncLobbyTreeCurrencyUI === 'function') window.syncLobbyTreeCurrencyUI();
+        if (typeof window.markLocalProgressChanged === 'function') window.markLocalProgressChanged(true);
+        else if (typeof window.saveCurrentAccount === 'function') window.saveCurrentAccount(true);
+        if (typeof window.updateMenuUI === 'function') window.updateMenuUI();
+        window.showToast("🎉 v1.14 정독 보상! 10 🎄 트리 + 4 💎 다이아를 받았습니다!", "#2ecc71", 4000);
+    };
+
+    window.openNews = function() {
+        let modal = document.getElementById('newsModal');
+        if (!modal) return;
+        document.getElementById('game-wrapper').appendChild(modal);
+        modal.style.display = 'flex';
+        window.startNews114Canvases();
+
+        let btn = document.getElementById('btnNewsReward');
+        let waitTxt = document.getElementById('newsWaitTxt');
+        if (window._news114WaitTimer) { clearTimeout(window._news114WaitTimer); window._news114WaitTimer = null; }
+
+        if (localStorage.getItem('ren_news_114') === 'true') {
+            if (btn) btn.style.display = 'none';
+            if (waitTxt) { waitTxt.style.display = 'block'; waitTxt.innerText = '✅ v1.14 패치노트 정독 보상 (10 🎄 + 4 💎) 수령 완료!'; waitTxt.style.color = '#2ecc71'; }
+        } else {
+            if (btn) btn.style.display = 'none';
+            if (waitTxt) { waitTxt.style.display = 'block'; waitTxt.innerText = '(1.14 크리스마스 2차 패치노트를 읽어보시면 5초 뒤 정독 보상이 등장합니다...)'; waitTxt.style.color = '#bdc3c7'; }
+            window._news114WaitTimer = setTimeout(() => {
+                if (localStorage.getItem('ren_news_114') !== 'true') {
+                    if (waitTxt) waitTxt.style.display = 'none';
+                    if (btn) btn.style.display = 'block';
+                }
+            }, 5000);
+        }
+    };
+
+    window.closeNews = function() {
+        window._news114AnimRunning = false;
+        if (window._news114WaitTimer) { clearTimeout(window._news114WaitTimer); window._news114WaitTimer = null; }
+        let modal = document.getElementById('newsModal');
+        if (modal) modal.style.display = 'none';
+        let noti = document.getElementById('newsNoti');
+        if (noti) noti.style.display = (localStorage.getItem('ren_news_114') === 'true') ? 'none' : 'inline';
+    };
+
+    // 로비 뉴스 빨간 점 알림을 v1.14 정독 여부와 동기화
+    setTimeout(() => {
+        let noti = document.getElementById('newsNoti');
+        if (noti) noti.style.display = (localStorage.getItem('ren_news_114') === 'true') ? 'none' : 'inline';
+    }, 500);
 </script>
 </body>
 </html>
