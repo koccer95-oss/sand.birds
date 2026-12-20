@@ -2693,7 +2693,7 @@
 
         let secretSkins = ['hourglass_ak', 'hourglass_tomahawk', 'zephyr_reflect_ak', 'zephyr_reflect_sniper', 'glowing_hourglass', 'legendary_twin_key', 'expert_sniper', 'secret_ice_bow', 'secret_ice_boomerang', 'secret_ice_c4', 'glowing_hourglass_spray', 'crystal_katana', 'crystal_wildcat', 'crystal_icicle'];
         let legendarySkins = ['tactical_gunblade','halloween_ak', 'ranked_burst', 'ranked_crossbow', 's_ship_burst', 'rollingblock', 'dot_atk', 'hyper_crossbow', 'ghost_vacuum', 's_laser_rifle', 'ice_kam', 'sheriff', 's_laser_uzi', 'ancient_sawedoff', 's_laser_pistol', 'soul_matchlock', 'vampire_hp', 'luxury_mauser', 'karambit', 'pencil_knife', 'demon_scythe', 'red_saber', 'lucky_tomahawk', 'west_tomahawk', 'pumpkin_c4', 'monster_hand', 'luxury_mine', 'ghost_absorber', 'skull_blaster', 'zombie_crossbow', 'zombie_tomahawk', 'hyper_bow', 'fish_bun_grenade', 'icicle_spear', 'siberian_chainsaw', 'frozen_wildcat', 'bone_minigun', 'bone_chainsaw', 'bone_sniper', 'frozen_frost', 'nuke_missile', 'hyper_rifle13', 'harpoon_grappler', 'fossil_warpstone', 'angel_exogun', 'distortion_hourglass', 'time_chronos_rifle', 'time_gum_beam', 'distortion_heal_rifle', 'distortion_firestaff', 'time_energy_dual', 'wifi_ice_beam', 'barrier_shield', 'clock_c4', 'giant_money_gun', 'snowman_firework', 'candycane_ak', 'christmas_shotgun', 'snowball_flash', 'tree_cluster', 'xmas_8mm_sniper', 'candycane_dagger', 'candycane_spear', 'xmas_horn'];
-        let heroSkins = ['tommy', 'shark', 'assault_ak', 'ghost_burst', 'killer_whale', 'hyper', 'ghost_sniper', 'hyper_wildcat', 'dark_shotgun', 'witch_broom', 'luxury_atk', 'modern_crossbow', 'dark_flame', 'hangul_energy_rifle', 'lava_launcher', 'shark_minigun', 'syringe_heal', 'modern_kam', 'desert_eagle', 'taegeukgi_pistol', 'tomato_spray', 'bat_sawedoff', 'dokdo_dagger', 'hacker_dual', 'hyper_warper', 'golddagger', 'luxury_katana', 'ancient_tomahawk', 'eraser_shield', 'energy_sword_skin', 'giant_pencil', 'lunchbox_grenade', 'ice_molotov', 'tkd_beam', 'notebook_c4', 'compass_magnet', 'skewer_heal', 'ocean_repeater', 'ocean_gunblade', 'ocean_spray', 'boxing_glove', 'frozen_exogun', 'frozen_battle_axe', 'pickaxe_axe', 'cyber_colt', 'cyber_revolver', 'cyber_kam', 'holo_energy_rifle', 'holo_energy_dual', 'hyper_frost', 'white_warpstone', 'flying_disc', 'kunai_shuriken', 'caltrop_spiked_ball', 'leaf_teargas', 'hamburger_heal', 'cyber_frost', 'time_ice_beam', 'wifi_hourglass', 'money_gun_uzi', 'candycane_scythe', 'spacetime_warper', 'xmas_sleigh_shield', 'nail_launcher', 'snowball_slingshot'];
+        let heroSkins = ['tommy', 'shark', 'assault_ak', 'ghost_burst', 'killer_whale', 'hyper', 'ghost_sniper', 'hyper_wildcat', 'dark_shotgun', 'witch_broom', 'luxury_atk', 'modern_crossbow', 'dark_flame', 'hangul_energy_rifle', 'lava_launcher', 'shark_minigun', 'syringe_heal', 'modern_kam', 'desert_eagle', 'taegeukgi_pistol', 'tomato_spray', 'bat_sawedoff', 'dokdo_dagger', 'hacker_dual', 'hyper_warper', 'golddagger', 'luxury_katana', 'ancient_tomahawk', 'eraser_shield', 'energy_sword_skin', 'giant_pencil', 'lunchbox_grenade', 'ice_molotov', 'tkd_beam', 'notebook_c4', 'compass_magnet', 'skewer_heal', 'ocean_repeater', 'ocean_gunblade', 'ocean_spray', 'boxing_glove', 'frozen_exogun', 'frozen_battle_axe', 'pickaxe_axe', 'cyber_colt', 'cyber_revolver', 'cyber_kam', 'holo_energy_rifle', 'holo_energy_dual', 'hyper_frost', 'white_warpstone', 'flying_disc', 'kunai_shuriken', 'caltrop_spiked_ball', 'leaf_teargas', 'hamburger_heal', 'cyber_frost', 'time_ice_beam', 'wifi_hourglass', 'money_gun_uzi', 'candycane_scythe', 'spacetime_warper', 'xmas_sleigh_shield', 'nail_launcher', 'snowball_slingshot', 'burger_pad', 'fries_icicle', 'cola_heal'];
         let celestialSkins = window.CELESTIAL_SKINS || ['dev_energy_dual'];
         let specialSkins = ['day100_rifle13', 'day100_energy_rifle', 'day100_ak', 'ox_tomahawk', 'share_rpg', 'snowball_launcher_uzi'];
         let getRarityScore = (id) => {
@@ -15066,6 +15066,7 @@ else if (wId === 48) {
                     else if(b.id === 'bundle_school') { cMain = '#d35400'; cSub = '#f39c12'; }
                     else if(b.id === 'bundle_sketch') { cMain = '#7f8c8d'; cSub = '#bdc3c7'; }
                     else if(b.id === 'bundle_starwars') { cMain = '#c0392b'; cSub = '#e74c3c'; }
+                    else if(b.id === 'bundle_burger_set') { cMain = '#e67e22'; cSub = '#f1c40f'; }
 
                     // 💡 가로 크기를 무조건 33.3%에서 여백을 뺀 크기로 고정! (calc 사용)
                     let cHtml = `<div class="shop-card" style="position:relative; width: calc(33.33% - 14px); height: 280px; box-sizing: border-box; background:rgba(20,20,20,0.9); border:3px solid ${cMain}; box-shadow: 0 0 25px ${cMain}66; display:flex; flex-direction:column; justify-content:space-between; align-items:center;">
@@ -21620,7 +21621,7 @@ else if (wId === 48) {
         else if (wId === 34 && (skin === 'crystal_wildcat' || skin === 'frozen_wildcat')) { bColor = skin === 'crystal_wildcat' ? '#2980ff' : '#00e5ff'; }
         else if (wId === 77 && skin === 'crystal_icicle') { bColor = '#40e0ff'; }
         else if (wId === 77 && skin === 'nail_launcher') { bColor = '#cfd8dc'; }
-        else if (wId === 70 && skin === 'snowball_slingshot') { bColor = '#ffffff'; }
+        else if (wId === 77 && skin === 'fries_icicle') { bColor = '#f1c40f'; }        else if (wId === 70 && skin === 'snowball_slingshot') { bColor = '#ffffff'; }
         else if (wId === 48 && skin === 'gingerbread_atk') { bColor = '#d28c45'; }
         else if (wId === 19 && skin === 'dev_energy_dual') { bColor = '#000000'; } // 🌑 개발자 에너지 쌍권총 칠흑 탄환!
         
@@ -21907,7 +21908,7 @@ else if (wId === 48) {
             if (p.mags[wep.cat] <= 0 && p.reloading <= 0) { p.reloading = wep.reload; p.isScoping = false; }
             if(p.isPlayer && slotIdx===p.activeSlot) updateAmmoUI(); 
             
-            bullets.push({ x: cx, y: cy, vx: Math.cos(angle) * wep.speed, vy: Math.sin(angle) * wep.speed, life: 60, dmg: wep.dmg, team: p.team, color: bColor, wId: wId, ownerId: p.id, isGhostB: isGhostB, isHangul: isHangulB, hChar: hChar, isChronosRifle: (wId === 76), isIcicle: (wId === 77), isCrystalIcicle: (wId === 77 && skin === 'crystal_icicle'), isNailLauncher: (wId === 77 && skin === 'nail_launcher') }); 
+            bullets.push({ x: cx, y: cy, vx: Math.cos(angle) * wep.speed, vy: Math.sin(angle) * wep.speed, life: 60, dmg: wep.dmg, team: p.team, color: bColor, wId: wId, ownerId: p.id, isGhostB: isGhostB, isHangul: isHangulB, hChar: hChar, isChronosRifle: (wId === 76), isIcicle: (wId === 77), isCrystalIcicle: (wId === 77 && skin === 'crystal_icicle'), isNailLauncher: (wId === 77 && skin === 'nail_launcher'), isFriesIcicle: (wId === 77 && skin === 'fries_icicle') }); 
             if(p.isPlayer && slotIdx===p.activeSlot) screenShake = wep.camShake; 
             spawnParticle(cx + Math.cos(angle)*30, cy + Math.sin(angle)*30, bColor, 4, 3);  
         } else if (wep.type.startsWith('melee')) {
@@ -23542,7 +23543,7 @@ else if (wId === 48) {
                             bullets.push({ x: cx, y: cy, startX: cx, startY: cy, vx: Math.cos(cAng)*wep.speed, vy: Math.sin(cAng)*wep.speed, life: 65, dmg: wep.dmg, team: p.team, color: wep.color || '#f1c40f', wId: 901, ownerId: p.id, distMode: wep.distMode || 'none', customSize: wep.bulletSize || 7 });
                         }
                     } else {
-                        bullets.push({ x: cx, y: cy, vx: Math.cos(angle)*wep.speed, vy: Math.sin(angle)*wep.speed, life: 60, dmg: wep.dmg, team: p.team, color: bCol, wId: wId, ownerId: p.id, isGhostB: isG, isChronosRifle: (wId === 76), isIcicle: (wId === 77), isCrystalIcicle: (wId === 77 && p.isPlayer && equippedSkins[77] === 'crystal_icicle'), isNailLauncher: (wId === 77 && p.isPlayer && equippedSkins[77] === 'nail_launcher') });
+                        bullets.push({ x: cx, y: cy, vx: Math.cos(angle)*wep.speed, vy: Math.sin(angle)*wep.speed, life: 60, dmg: wep.dmg, team: p.team, color: bCol, wId: wId, ownerId: p.id, isGhostB: isG, isChronosRifle: (wId === 76), isIcicle: (wId === 77), isCrystalIcicle: (wId === 77 && p.isPlayer && equippedSkins[77] === 'crystal_icicle'), isNailLauncher: (wId === 77 && p.isPlayer && equippedSkins[77] === 'nail_launcher'), isFriesIcicle: (wId === 77 && p.isPlayer && equippedSkins[77] === 'fries_icicle') });
                     }
                     p.vx -= Math.cos(angle)*wep.recoil; 
                     if(p.isPlayer) { screenShake = wep.camShake; if (wId === 76) Snd.p('chronos_fire'); } 
@@ -24723,9 +24724,10 @@ else if (wId === 48) {
                         team: b.team,
                         ownerId: b.ownerId,
                         isCrystal: !!b.isCrystalIcicle,
-                        isNail: !!b.isNailLauncher
+                        isNail: !!b.isNailLauncher,
+                        isFries: !!b.isFriesIcicle
                     });
-                    spawnParticle(b.x, onTop ? hitPlat.y : b.y, b.isNailLauncher ? '#cfd8dc' : (b.isCrystalIcicle ? '#40e0ff' : '#b2ebf2'), b.isCrystalIcicle ? 9 : 6, 3.5);
+                    spawnParticle(b.x, onTop ? hitPlat.y : b.y, b.isFriesIcicle ? '#f1c40f' : (b.isNailLauncher ? '#cfd8dc' : (b.isCrystalIcicle ? '#40e0ff' : '#b2ebf2')), b.isCrystalIcicle ? 9 : 6, 3.5);
                 } else if (b.isExoGun) {
                     let exoCol = b.isAngelExo ? '#ffdf22' : '#00ffcc';
                     explosions.push({x: b.x, y: b.y, radius: 205, life: 1.0, color: exoCol}); Snd.p('hit');
@@ -26339,6 +26341,16 @@ else if (wId === 48) {
                     ctx.fillStyle = '#cfd8dc';
                     ctx.beginPath(); ctx.moveTo(3, -2.2); ctx.lineTo(18, -1.2); ctx.lineTo(23, 0); ctx.lineTo(18, 1.2); ctx.lineTo(3, 2.2); ctx.closePath(); ctx.fill();
                     ctx.fillStyle = '#ffffff'; ctx.fillRect(3, -1.6, 15, 0.9);
+                } else if (sp.isFries) {
+                    ctx.shadowBlur = 0;
+                    ctx.fillStyle = '#d35400';
+                    ctx.fillRect(0, -3.6, 22, 7.2);
+                    ctx.fillStyle = '#ffdf22';
+                    ctx.fillRect(1, -2.5, 20, 5);
+                    ctx.fillStyle = '#fff9c4';
+                    ctx.fillRect(2, -1.9, 17, 1.4);
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(6, -0.5, 1.8, 1.8); ctx.fillRect(14, 0.4, 1.8, 1.8);
                 } else if (sp.isCrystal) {
                     ctx.fillStyle = '#29b6f6';
                     ctx.beginPath(); ctx.moveTo(0, -8); ctx.lineTo(14, -5); ctx.lineTo(26, 0); ctx.lineTo(14, 5); ctx.lineTo(0, 8); ctx.closePath(); ctx.fill();
@@ -26381,6 +26393,32 @@ else if (wId === 48) {
                     c.stroke();
                     c.fillStyle = '#ffdf22';
                     c.fillRect(ox - 4, oy - 17 - flex * 0.5, 8, 2);
+                } else if (jp.skin === 'burger_pad') {
+                    let sq = Math.max(-0.22, Math.min(0.28, flex * 0.032));
+                    c.save();
+                    c.translate(ox, oy);
+                    c.scale(1 + sq, 1 - sq);
+                    c.fillStyle = '#d98a36';
+                    c.beginPath(); c.roundRect(-24, -7, 48, 7, [2, 2, 5, 5]); c.fill();
+                    c.fillStyle = '#5d2e1c';
+                    c.beginPath(); c.roundRect(-26, -13, 52, 6.5, 3); c.fill();
+                    c.fillStyle = '#f1c40f';
+                    c.fillRect(-25, -15, 50, 2.8);
+                    c.beginPath(); c.moveTo(-16, -12.5); c.lineTo(-9, -7.5); c.lineTo(-2, -12.5); c.fill();
+                    c.beginPath(); c.moveTo(6, -12.5); c.lineTo(13, -7); c.lineTo(20, -12.5); c.fill();
+                    c.fillStyle = '#2ecc71';
+                    for (let lx = -22; lx <= 22; lx += 9) { c.beginPath(); c.arc(lx, -15.5, 4.2, 0, Math.PI * 2); c.fill(); }
+                    c.fillStyle = '#e74c3c';
+                    c.fillRect(-21, -18.5, 42, 3);
+                    c.fillStyle = '#e59a3c';
+                    c.beginPath(); c.arc(0, -17.5, 24, Math.PI, 0); c.closePath(); c.fill();
+                    c.fillStyle = '#f5b962';
+                    c.beginPath(); c.arc(-5, -24, 12, Math.PI * 1.1, Math.PI * 1.8); c.fill();
+                    c.fillStyle = '#fff8dc';
+                    [[-11, -24], [-3, -29], [6, -27], [13, -22], [1, -22]].forEach(([sx, sy]) => {
+                        c.beginPath(); c.ellipse(sx, sy, 2.2, 1.1, 0.3, 0, Math.PI * 2); c.fill();
+                    });
+                    c.restore();
                 } else {
                     c.fillStyle = '#2c3e50'; c.fillRect(ox - 24, oy - 6, 48, 6);
                     c.fillStyle = '#f39c12'; c.fillRect(ox - 16, oy - 8 - lift, 32, 3 + lift);
@@ -27487,6 +27525,77 @@ else if (wId === 48) {
                         let crumbs = ['#e59a3c', '#f1c40f', '#2ecc71', '#5d2e1c'];
                         spawnParticle(bx, by, crumbs[Math.floor(Math.random() * crumbs.length)], 2, 3);
                     }
+                } else if (skin === 'cola_heal') {
+                    // 🥤 콜라를 빨대로 쭈욱 빨아먹으며 아래 콜라가 점점 줄어드는 애니메이션
+                    let drinkProg = Math.max(0, Math.min(1, 1 - (p.healTimer / 300)));
+                    let remain = Math.max(0.04, 1 - drinkProg);
+                    let sipPulse = Math.sin(timeTick * 0.34);
+                    let cupX = cx + p.dir * 16;
+                    let cupY = cy - 2 + sipPulse * 1.4;
+
+                    ctx.translate(cupX, cupY);
+                    ctx.scale(p.dir, 1);
+                    ctx.rotate(-0.14 + sipPulse * 0.04);
+
+                    // 1. 투명 컵 외곽
+                    ctx.beginPath();
+                    ctx.moveTo(-9, -11); ctx.lineTo(9, -11); ctx.lineTo(6.5, 13); ctx.lineTo(-6.5, 13); ctx.closePath();
+                    ctx.fillStyle = 'rgba(235, 245, 255, 0.24)';
+                    ctx.fill();
+
+                    // 2. 컵 내부 콜라 (마실수록 점점 줄어듦)
+                    ctx.save();
+                    ctx.clip();
+                    let liquidTop = 13 - (22 * remain);
+                    let wave = Math.sin(timeTick * 0.42) * 1.1;
+
+                    let cGrad = ctx.createLinearGradient(0, liquidTop, 0, 13);
+                    cGrad.addColorStop(0, '#5a240e');
+                    cGrad.addColorStop(0.35, '#3b1507');
+                    cGrad.addColorStop(1, '#1a0803');
+                    ctx.fillStyle = cGrad;
+                    ctx.beginPath();
+                    ctx.moveTo(-10, liquidTop + wave);
+                    ctx.quadraticCurveTo(0, liquidTop - wave, 10, liquidTop + wave);
+                    ctx.lineTo(10, 15); ctx.lineTo(-10, 15); ctx.closePath();
+                    ctx.fill();
+
+                    // 탄산 거품 띠 & 얼음 조각
+                    ctx.fillStyle = 'rgba(245, 215, 175, 0.85)';
+                    ctx.fillRect(-10, liquidTop - 1.3 + wave * 0.5, 20, 2);
+                    if (remain > 0.16) {
+                        ctx.fillStyle = 'rgba(220, 248, 255, 0.65)';
+                        ctx.fillRect(-4.5, liquidTop + 1.5, 4, 4);
+                        ctx.fillRect(1, liquidTop + 2.5, 3.8, 3.8);
+                    }
+                    // 빨대 속으로 빨려 올라가는 콜라 흐름
+                    ctx.fillStyle = '#ffffff';
+                    ctx.fillRect(-1.3, -11, 2.6, 22);
+                    ctx.fillStyle = 'rgba(72, 26, 8, 0.85)';
+                    let suckPos = (timeTick * 1.4) % 18;
+                    ctx.fillRect(-0.8, 10 - suckPos, 1.6, 5);
+                    ctx.restore();
+
+                    // 3. 컵 테두리 & 빨간 띠
+                    ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 1.4;
+                    ctx.beginPath();
+                    ctx.moveTo(-9, -11); ctx.lineTo(9, -11); ctx.lineTo(6.5, 13); ctx.lineTo(-6.5, 13); ctx.closePath();
+                    ctx.stroke();
+                    ctx.fillStyle = 'rgba(231, 76, 60, 0.72)';
+                    ctx.fillRect(-7.6, -2.5, 15.2, 4.2);
+
+                    // 4. 뚜껑 & 입 쪽으로 꺾인 빨대
+                    ctx.fillStyle = '#ecf0f1';
+                    ctx.fillRect(-10.5, -13.5, 21, 3);
+                    ctx.strokeStyle = '#ffffff'; ctx.lineWidth = 3; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+                    ctx.beginPath(); ctx.moveTo(0, -13.5); ctx.lineTo(0, -21); ctx.lineTo(-10, -18.5); ctx.stroke();
+                    ctx.strokeStyle = '#e74c3c'; ctx.lineWidth = 1.4; ctx.setLineDash([2.5, 2.5]);
+                    ctx.beginPath(); ctx.moveTo(0, -13.5); ctx.lineTo(0, -21); ctx.lineTo(-10, -18.5); ctx.stroke();
+                    ctx.setLineDash([]);
+
+                    if (Math.random() < 0.28) {
+                        spawnParticle(cupX - p.dir * 6, cupY - 17, Math.random() < 0.5 ? '#f5cba7' : '#ffffff', 1, 2);
+                    }
                 } else if (skin === 'skewer_heal') {
                     // 닭꼬치를 입으로 가져가는 애니메이션
                     ctx.translate(cx + 15 + Math.cos(timeTick * 0.2) * 10, cy + animOffset);
@@ -27749,6 +27858,12 @@ else if (wId === 48) {
                         ctx.fillStyle = '#cfd8dc';
                         ctx.beginPath(); ctx.moveTo(-9.5, -1.6); ctx.lineTo(10, -1.0); ctx.lineTo(14.5, 0); ctx.lineTo(10, 1.0); ctx.lineTo(-9.5, 1.6); ctx.closePath(); ctx.fill();
                         ctx.fillStyle = '#ffffff'; ctx.fillRect(-9, -1.1, 18, 0.7);
+                    } else if (b.isFriesIcicle) {
+                        ctx.shadowBlur = 6; ctx.shadowColor = '#f1c40f';
+                        ctx.fillStyle = '#d35400'; ctx.fillRect(-12, -3.2, 24, 6.4);
+                        ctx.fillStyle = '#ffdf22'; ctx.fillRect(-11, -2.2, 22, 4.4);
+                        ctx.fillStyle = '#fff9c4'; ctx.fillRect(-10, -1.7, 19, 1.3);
+                        ctx.fillStyle = '#ffffff'; ctx.fillRect(-4, -0.5, 1.8, 1.8); ctx.fillRect(5, 0.3, 1.8, 1.8);
                     } else if (b.isCrystalIcicle) {
                         ctx.shadowColor = '#00e5ff'; ctx.shadowBlur = 14;
                         ctx.fillStyle = '#29b6f6';
@@ -38748,6 +38863,62 @@ window.OFFICIAL_PORTAL_URL = 'https://여기에-공식포털-주소-입력';
                 c.fillText('🔥 ADMIN EVENT LIMITED · 코드 [admin3] 어드민 랩 & 우편함 30 🎄 지급!', 467, 29);
             }
 
+            // 3) 햄버거 세트 번들 영웅 스킨 3종 라이브 쇼케이스
+            let brgCvs = document.getElementById('news114BurgerCvs');
+            if (brgCvs) {
+                let c = brgCvs.getContext('2d');
+                let W = brgCvs.width, H = brgCvs.height;
+
+                let bg = c.createLinearGradient(0, 0, W, H);
+                bg.addColorStop(0, '#2a1207');
+                bg.addColorStop(0.5, '#471e0a');
+                bg.addColorStop(1, '#210e06');
+                c.fillStyle = bg;
+                c.fillRect(0, 0, W, H);
+
+                // 상단 헤더 바
+                c.fillStyle = 'rgba(0, 0, 0, 0.52)';
+                c.fillRect(0, 0, W, 32);
+                c.fillStyle = '#f39c12';
+                c.fillRect(0, 0, W, 3);
+                c.fillStyle = '#ffdf22';
+                c.font = '900 13.5px "Malgun Gothic"';
+                c.textAlign = 'center';
+                c.fillText('🍔 NEW SKIN BUNDLE · 스킨 판매소 [햄버거 세트 번들] 60 ⏳ (+ 보너스 3 💎 · 전부 영웅 등급!)', W / 2, 22);
+
+                const burgerItems = [
+                    { id: 74, skin: 'burger_pad',   name: '햄버거 점프패드',       sub: '점프 패드',   x: 138, ox: 0,   oy: 2, sc: 2.1 },
+                    { id: 77, skin: 'fries_icicle', name: '감자튀김 고드름 투척기', sub: '고드름 투척기', x: 380, ox: -10, oy: 0, sc: 1.9 },
+                    { id: 31, skin: 'cola_heal',    name: '콜라 구급상자',         sub: '구급상자',    x: 622, ox: 0,   oy: 4, sc: 2.0 }
+                ];
+
+                let prevKrs = window.equippedKeyrings;
+                window.equippedKeyrings = {};
+                burgerItems.forEach((item, idx) => {
+                    let bob = Math.sin(tick * 0.06 + idx * 1.5) * 4;
+                    c.save();
+                    c.fillStyle = 'rgba(0, 0, 0, 0.48)';
+                    c.beginPath(); c.roundRect(item.x - 108, 42, 216, 110, 12); c.fill();
+                    c.strokeStyle = '#3498db'; c.lineWidth = 2; c.stroke();
+
+                    c.translate(item.x + item.ox, 86 + item.oy + bob);
+                    c.scale(item.sc, item.sc);
+                    try {
+                        if (typeof window.drawWeaponArt === 'function') {
+                            window.drawWeaponArt(c, item.id, false, item.skin, false, null);
+                        }
+                    } catch (e) {}
+                    c.restore();
+
+                    c.textAlign = 'center';
+                    c.fillStyle = '#5dade2'; c.font = 'bold 10.5px "Malgun Gothic"';
+                    c.fillText(`⚡ 영웅 · ${item.sub}`, item.x, 128);
+                    c.fillStyle = '#ffdf22'; c.font = '900 12.5px "Malgun Gothic"';
+                    c.fillText(item.name, item.x, 145);
+                });
+                window.equippedKeyrings = prevKrs;
+            }
+
             requestAnimationFrame(frame114);
         })();
     };
@@ -38783,6 +38954,59 @@ window.OFFICIAL_PORTAL_URL = 'https://여기에-공식포털-주소-입력';
         let modal = document.getElementById('newsModal');
         if (!modal) return;
         document.getElementById('game-wrapper').appendChild(modal);
+
+        if (!document.getElementById('news114BurgerTutBox')) {
+            let box = document.createElement('div');
+            box.id = 'news114BurgerTutBox';
+            box.style.cssText = 'margin:14px 0 8px 0; display:flex; flex-direction:column; gap:12px; text-align:left;';
+            box.innerHTML = `
+                <div style="background:linear-gradient(135deg, rgba(230,126,34,0.22), rgba(28,14,8,0.92)); border:2px solid #f39c12; border-radius:14px; padding:14px 16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:8px;">
+                        <h3 style="margin:0; color:#ffdf22; font-size:1.18rem;">🍔 스킨 판매소 신규 입고 — [햄버거 세트 번들]</h3>
+                        <span style="background:#3498db; color:#fff; font-size:0.78rem; font-weight:900; padding:2px 9px; border-radius:8px;">60 ⏳ · ⚡ 영웅 3종 + 3 💎</span>
+                    </div>
+                    <canvas id="news114BurgerCvs" width="760" height="162" style="width:100%; height:auto; border-radius:10px; border:1.5px solid rgba(243,156,18,0.7); display:block; margin-bottom:10px;"></canvas>
+                    <ul style="margin:0; padding-left:18px; color:#ecf0f1; font-size:0.92rem; line-height:1.65;">
+                        <li><b style="color:#5dade2;">[영웅] 햄버거 점프패드</b>: 밟을 때마다 햄버거가 쫀득하게 눌렸다 튕겨 오르는 점프 패드 스킨</li>
+                        <li><b style="color:#5dade2;">[영웅] 감자튀김 고드름 투척기</b>: 빨간 감자튀김 팩에서 바삭한 감자튀김 3연발 발사 &amp; 벽·바닥 감자튀김 함정 설치</li>
+                        <li><b style="color:#5dade2;">[영웅] 콜라 구급상자</b>: 4번 치료 시 빨대로 쭈욱 마시며 컵 안의 콜라가 점점 줄어드는 전용 애니메이션!</li>
+                        <li><b style="color:#00ffff;">구매 보너스</b>: <b>60 ⏳</b> 구매 시 위 영웅 스킨 3종과 함께 <b>3 💎 다이아</b> 즉시 지급!</li>
+                    </ul>
+                </div>
+
+                <div style="background:linear-gradient(135deg, rgba(46,204,113,0.18), rgba(12,24,38,0.92)); border:2px solid #2ecc71; border-radius:14px; padding:14px 16px;">
+                    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:6px; margin-bottom:6px;">
+                        <h3 style="margin:0; color:#2ecc71; font-size:1.18rem;">🎓 신규 시스템 — [초반 자동 튜토리얼] &amp; 버그 수정</h3>
+                        <span style="background:#2ecc71; color:#000; font-size:0.78rem; font-weight:900; padding:2px 9px; border-radius:8px;">완료 보상 20 ⏳</span>
+                    </div>
+                    <ul style="margin:0; padding-left:18px; color:#ecf0f1; font-size:0.92rem; line-height:1.65;">
+                        <li><b>1단계 튜토리얼 룸</b>: 이동 · 점프 · 무기 교체/장전 · <b>🎯 무적 샌드백 공격</b>을 단계별로 안내 (PC/모바일 모두 지원, 건너뛰기 가능)</li>
+                        <li><b>2단계 초급 1대1 실전 대결</b>: 초급 봇과 3점 선승 대결 완료 시 <b style="color:#ffdf22;">모래시계 20 ⏳</b> 보상 지급!</li>
+                        <li><b>버그 수정</b>: 연습장 입장 시 이전 경기 점수가 남던 현상, 뉴스 닫기 후 출석체크 연결 누락 등 개선 완료</li>
+                    </ul>
+                </div>
+            `;
+
+            let admCvs = document.getElementById('news114AdminWrapCvs');
+            let waitEl = document.getElementById('newsWaitTxt');
+            let scrollBox = admCvs ? admCvs.closest('[style*="overflow"]') : null;
+            if (scrollBox) {
+                if (waitEl && scrollBox.contains(waitEl)) {
+                    let directChild = waitEl;
+                    while (directChild.parentElement && directChild.parentElement !== scrollBox) {
+                        directChild = directChild.parentElement;
+                    }
+                    scrollBox.insertBefore(box, directChild);
+                } else {
+                    scrollBox.appendChild(box);
+                }
+            } else if (waitEl && waitEl.parentElement) {
+                waitEl.parentElement.insertBefore(box, waitEl);
+            } else if (admCvs && admCvs.parentElement) {
+                admCvs.parentElement.insertAdjacentElement('afterend', box);
+            }
+        }
+
         modal.style.display = 'flex';
         window.startNews114Canvases();
 
@@ -38907,6 +39131,519 @@ window.OFFICIAL_PORTAL_URL = 'https://여기에-공식포털-주소-입력';
                 return res;
             };
         }
+    })();
+// =========================================================================
+    // 🎓 초반 자동 튜토리얼 (버그 수정판) + 연습장 점수 잔존 수정 + 뉴스 출석 연결
+    // =========================================================================
+    (function initTutorialSystem() {
+        if (window._tutorialSysLoaded) return;
+        window._tutorialSysLoaded = true;
+
+        window.isTutorialRoom = false;
+        window.isTutorialMatch = false;
+        window.tutStep = 0; // 0: 이동, 1: 점프, 2: 무기교체/장전, 3: 샌드백 공격, 4: 완료
+        window.tutSandbagHits = 0;
+        let tutBotTimer = null;
+        let tutPollTimer = null;
+        let tutInitSlot = 1;
+
+        function ensureTutorialHud() {
+            if (document.getElementById('tutorialHud')) return;
+            const hud = document.createElement('div');
+            hud.id = 'tutorialHud';
+            hud.style.cssText = [
+                'display:none', 'position:fixed', 'top:68px', 'left:50%', 'transform:translateX(-50%)',
+                'z-index:2200', 'background:rgba(10,16,30,0.92)', 'border:2.5px solid #ffdf22',
+                'border-radius:14px', 'padding:12px 18px', 'min-width:320px', 'max-width:92vw',
+                'color:#fff', 'text-align:center', 'box-shadow:0 0 24px rgba(255,223,34,0.35)',
+                'font-family:"Malgun Gothic",sans-serif', 'pointer-events:auto'
+            ].join(';');
+            hud.innerHTML = `
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:12px; margin-bottom:6px;">
+                    <span id="tutBadge" style="background:#ffdf22; color:#000; font-weight:900; font-size:0.78rem; padding:2px 10px; border-radius:99px;">🎓 튜토리얼 1 / 4</span>
+                    <button id="tutSkipBtn" type="button" style="background:rgba(255,255,255,0.14); color:#ddd; border:1px solid rgba(255,255,255,0.28); border-radius:8px; padding:3px 9px; font-size:0.76rem; cursor:pointer;">건너뛰기 ⏭️</button>
+                </div>
+                <div id="tutTitle" style="font-size:1.12rem; font-weight:900; color:#74f0ff; margin-bottom:3px;"></div>
+                <div id="tutDesc" style="font-size:0.88rem; color:#ecf0f1; line-height:1.45;"></div>
+                <div id="tutProg" style="margin-top:6px; font-size:0.84rem; font-weight:bold; color:#2ecc71;"></div>
+            `;
+            document.body.appendChild(hud);
+            document.getElementById('tutSkipBtn').onclick = () => {
+                localStorage.setItem('ren_tutorial_done', 'true');
+                stopTutorialState();
+                if (typeof window.exitGameToLobby === 'function') window.exitGameToLobby();
+                if (typeof window.showToast === 'function') window.showToast('튜토리얼을 건너뛰었습니다.', '#bdc3c7');
+            };
+        }
+
+        function updateTutorialHud() {
+            ensureTutorialHud();
+            const hud = document.getElementById('tutorialHud');
+            if (!window.isTutorialRoom && !window.isTutorialMatch) {
+                hud.style.display = 'none';
+                return;
+            }
+            hud.style.display = 'block';
+            const badge = document.getElementById('tutBadge');
+            const title = document.getElementById('tutTitle');
+            const desc = document.getElementById('tutDesc');
+            const prog = document.getElementById('tutProg');
+
+            if (window.isTutorialMatch) {
+                badge.innerText = '⚔️ 실전 테스트 · 초급 1대1';
+                badge.style.background = '#2ecc71';
+                title.innerText = '초급 봇을 상대로 3점을 먼저 따내세요!';
+                desc.innerText = 'A/D 이동 · W 점프 · 마우스 조준 사격으로 첫 승리에 도전해 보세요.';
+                prog.innerText = '🎁 완료 보상: 모래시계 20 ⏳';
+                return;
+            }
+
+            badge.style.background = '#ffdf22';
+            const steps = [
+                { b: '🎓 튜토리얼 1 / 4', t: '좌우로 이동해 보세요', d: 'PC: [A] / [D] 키 · 모바일: 왼쪽 조이스틱', p: '이동 입력 대기 중...' },
+                { b: '🎓 튜토리얼 2 / 4', t: '점프해 보세요', d: 'PC: [W] / [Space] 키 · 모바일: 왼쪽 조이스틱 위로', p: '점프 입력 대기 중...' },
+                { b: '🎓 튜토리얼 3 / 4', t: '무기 교체 또는 장전을 해보세요', d: '숫자 [1~3] 키(하단 무기 슬롯)로 무기 전환 또는 [R] 키로 장전', p: '무기 교체 / 장전 대기 중...' },
+                { b: '🎓 튜토리얼 4 / 4', t: '🎯 무적 샌드백을 공격하세요!', d: '오른쪽 무적 샌드백을 조준해서 3회 명중시키세요.', p: `명중 진행도: ${window.tutSandbagHits} / 3` },
+                { b: '✅ 기초 훈련 완료!', t: '잠시 후 초급 1대1 대결이 시작됩니다!', d: '이제 방금 익힌 조작으로 초급 봇과 실전 대결을 펼쳐보세요.', p: '⏳ 2초 뒤 자동 입장...' }
+            ];
+            const cur = steps[Math.min(window.tutStep, steps.length - 1)];
+            badge.innerText = cur.b;
+            title.innerText = cur.t;
+            desc.innerText = cur.d;
+            prog.innerText = cur.p;
+        }
+
+        function advanceTutorialStep() {
+            if (!window.isTutorialRoom) return;
+            window.tutStep++;
+            if (window.tutStep === 2 && typeof myPlayer !== 'undefined' && myPlayer) {
+                tutInitSlot = myPlayer.activeSlot;
+            }
+            if (typeof Snd !== 'undefined') { try { Snd.p('pickup'); } catch (e) {} }
+            updateTutorialHud();
+
+            if (window.tutStep >= 4) {
+                setTimeout(() => {
+                    if (window.isTutorialRoom) window.startTutorialBeginner1v1();
+                }, 2000);
+            }
+        }
+
+        function stopTutorialState() {
+            window.isTutorialRoom = false;
+            window.isTutorialMatch = false;
+            if (tutBotTimer) { clearInterval(tutBotTimer); tutBotTimer = null; }
+            if (tutPollTimer) { clearInterval(tutPollTimer); tutPollTimer = null; }
+            const hud = document.getElementById('tutorialHud');
+            if (hud) hud.style.display = 'none';
+        }
+
+        window.startTutorialRoom = function() {
+            stopTutorialState();
+            window.isTutorialRoom = true;
+            window.tutStep = 0;
+            window.tutSandbagHits = 0;
+
+            const newsM = document.getElementById('newsModal');
+            if (newsM) newsM.style.display = 'none';
+
+            isArcade = false;
+            window.isOfficialServer = false;
+            window.isFirebaseOfficial = false;
+            window.isPrivateRoom = false;
+            window.isRankedMode = false;
+            window.isZombieMode = false;
+            window.isSurvivalMode = false;
+            window.isSnowballCoop = false;
+            window.isOnline2v2Coop = false;
+            window.isMapMakerBattle = false;
+            window.isTrainingMode = true;
+
+            teamSize = 1;
+            targetScore = 999999;
+            currentMap = 'training';
+            score = { 1: 0, 2: 0 };
+
+            window.switchScreen('gameUI');
+            initGame();
+
+            entities = entities.filter(e => e && e.isPlayer);
+            if (myPlayer) {
+                myPlayer.x = 220;
+                myPlayer.y = 100;
+                tutInitSlot = myPlayer.activeSlot;
+                let dummy = createEntity(2, false);
+                dummy.isDummy = true;
+                dummy.maxHp = 999999;
+                dummy.hp = 999999;
+                dummy.x = myPlayer.x + 350;
+                dummy.y = 100;
+                dummy.startX = dummy.x;
+                dummy.dpsTimer = 0;
+                dummy.dpsDamage = 0;
+                dummy.currentDps = 0;
+                dummy.color = '#dfb18b';
+                entities.push(dummy);
+            }
+
+            updateScoreUI();
+            const tTxt = document.getElementById('targetScoreTxt');
+            if (tTxt) tTxt.innerText = '🎓 튜토리얼 룸 (기초 조작 훈련)';
+            updateTutorialHud();
+
+            tutPollTimer = setInterval(() => {
+                if (!window.isTutorialRoom || !myPlayer) {
+                    clearInterval(tutPollTimer); tutPollTimer = null;
+                    return;
+                }
+                if (window.tutStep === 0 && (window.keys['KeyA'] || window.keys['KeyD'] || Math.abs(myPlayer.vx) > 1.5)) {
+                    advanceTutorialStep();
+                } else if (window.tutStep === 1 && (window.keys['KeyW'] || window.keys['Space'] || myPlayer.vy < -5)) {
+                    advanceTutorialStep();
+                } else if (window.tutStep === 2 && (myPlayer.activeSlot !== tutInitSlot || myPlayer.reloading > 0 || window.keys['KeyR'])) {
+                    advanceTutorialStep();
+                }
+            }, 100);
+        };
+
+        window.startTutorialBeginner1v1 = function() {
+            if (tutPollTimer) { clearInterval(tutPollTimer); tutPollTimer = null; }
+            window.isTutorialRoom = false;
+            window.isTutorialMatch = true;
+            window.isTrainingMode = false;
+            isArcade = false;
+            teamSize = 1;
+            targetScore = 3;
+            currentMap = 'forest';
+            score = { 1: 0, 2: 0 };
+
+            window.switchScreen('gameUI');
+            initGame();
+            updateScoreUI();
+            const tTxt = document.getElementById('targetScoreTxt');
+            if (tTxt) tTxt.innerText = '3 (🎓 초급 1대1 대결)';
+            updateTutorialHud();
+
+            if (tutBotTimer) clearInterval(tutBotTimer);
+            tutBotTimer = setInterval(() => {
+                if (!window.isTutorialMatch) { clearInterval(tutBotTimer); tutBotTimer = null; return; }
+                entities.forEach(e => {
+                    if (e && !e.isPlayer && e.team === 2) {
+                        e.botType = 'noob';
+                        if (e.ai) e.ai.aimError = Math.max(e.ai.aimError || 0, 140);
+                        if (e.maxHp > 220) e.maxHp = 220;
+                        if (e.hp > 220) e.hp = 220;
+                    }
+                });
+
+                if (score[1] >= 3 || score[2] >= 3 || gameState === 'GAMEOVER') {
+                    clearInterval(tutBotTimer); tutBotTimer = null;
+                    if (localStorage.getItem('ren_tutorial_done') !== 'true') {
+                        localStorage.setItem('ren_tutorial_done', 'true');
+                        hourglasses = (parseInt(hourglasses) || 0) + 20;
+                        localStorage.setItem('ren_hourglass', hourglasses);
+                        if (typeof window.markLocalProgressChanged === 'function') window.markLocalProgressChanged(true);
+                        if (typeof window.updateMenuUI === 'function') window.updateMenuUI();
+                        if (typeof window.showToast === 'function') {
+                            window.showToast('🎉 튜토리얼 완료! 보상 모래시계 20 ⏳ 지급!', '#2ecc71', 4500);
+                        }
+                    }
+                    window.isTutorialMatch = false;
+                    updateTutorialHud();
+                }
+            }, 250);
+        };
+
+        if (typeof window.showDamageText === 'function' && !window._tutDmgHooked) {
+            window._tutDmgHooked = true;
+            const _origShowDmgTut = window.showDamageText;
+            window.showDamageText = function(victim, amount, type, ownerId) {
+                if (
+                    window.isTutorialRoom && window.tutStep === 3 &&
+                    victim && victim.isDummy && type !== 'heal' &&
+                    myPlayer && ownerId === myPlayer.id
+                ) {
+                    window.tutSandbagHits++;
+                    updateTutorialHud();
+                    if (window.tutSandbagHits >= 3) advanceTutorialStep();
+                }
+                return _origShowDmgTut.apply(this, arguments);
+            };
+        }
+
+        if (typeof window.startTrainingMode === 'function' && !window._trScoreFixHooked) {
+            window._trScoreFixHooked = true;
+            const _origStartTraining = window.startTrainingMode;
+            window.startTrainingMode = function() {
+                targetScore = 999999;
+                const res = _origStartTraining.apply(this, arguments);
+                score = { 1: 0, 2: 0 };
+                updateScoreUI();
+                const tTxt = document.getElementById('targetScoreTxt');
+                if (tTxt) tTxt.innerText = '🎯 연습장 (나가려면 좌상단 버튼)';
+                return res;
+            };
+        }
+
+        if (typeof window.exitGameToLobby === 'function' && !window._tutExitHooked) {
+            window._tutExitHooked = true;
+            const _origExitTut = window.exitGameToLobby;
+            window.exitGameToLobby = function() {
+                stopTutorialState();
+                return _origExitTut.apply(this, arguments);
+            };
+        }
+
+        if (typeof window.closeNews === 'function' && !window._closeNewsAttHooked) {
+            window._closeNewsAttHooked = true;
+            const _origCloseNewsAtt = window.closeNews;
+            window.closeNews = function() {
+                const res = _origCloseNewsAtt.apply(this, arguments);
+                if (localStorage.getItem('ren_claimed_today') !== 'true' && typeof window.openAttendanceModal === 'function') {
+                    setTimeout(() => window.openAttendanceModal(), 200);
+                }
+                return res;
+            };
+        }
+
+        if (typeof window.enterLobby === 'function' && !window._tutLobbyHooked) {
+            window._tutLobbyHooked = true;
+            const _origEnterLobbyTut = window.enterLobby;
+            window.enterLobby = function() {
+                const res = _origEnterLobbyTut.apply(this, arguments);
+                if (localStorage.getItem('ren_tutorial_done') !== 'true') {
+                    setTimeout(() => {
+                        if (localStorage.getItem('ren_tutorial_done') !== 'true' && !window.isTutorialRoom && !window.isTutorialMatch) {
+                            window.startTutorialRoom();
+                        }
+                    }, 600);
+                }
+                return res;
+            };
+        }
+    })();
+
+    // =========================================================================
+    // 🍔 스킨 판매소 신규 입고: [햄버거 세트 번들] (60⏳ · 일반 스킨 3종 + 3💎)
+    // =========================================================================
+    (function initBurgerSetBundle() {
+        if (window._burgerSetLoaded) return;
+        window._burgerSetLoaded = true;
+
+        if (typeof SKINS !== 'undefined') {
+            SKINS['burger_pad'] = {
+                wId: 74,
+                name: '햄버거 점프패드',
+                desc: '[햄버거 세트 번들] 참깨 번과 두툼한 패티가 통통 튀는 영웅 등급 점프 패드 스킨입니다.'
+            };
+            SKINS['fries_icicle'] = {
+                wId: 77,
+                name: '감자튀김 고드름 투척기',
+                desc: '[햄버거 세트 번들] 빨간 감자튀김 팩에서 바삭한 감자튀김을 3연발로 발사하는 영웅 등급 스킨입니다.'
+            };
+            SKINS['cola_heal'] = {
+                wId: 31,
+                name: '콜라 구급상자',
+                desc: '[햄버거 세트 번들] 시원한 콜라를 빨대로 쭈욱 마시며 체력을 회복하는 영웅 등급 스킨입니다.'
+            };
+        }
+
+        if (typeof SKIN_BUNDLES !== 'undefined' && Array.isArray(SKIN_BUNDLES)) {
+            if (!SKIN_BUNDLES.some(b => b && b.id === 'bundle_burger_set')) {
+                SKIN_BUNDLES.unshift({
+                    id: 'bundle_burger_set',
+                    name: '🍔 햄버거 세트 번들',
+                    cost: 60,
+                    desc: '햄버거 점프패드 + 감자튀김 고드름 투척기 + 콜라 구급상자 (전부 영웅 등급)<br><b style="color:#00ffff;">+ 보너스 3 💎 지급!</b>',
+                    items: [
+                        { t: 'skin', id: 'burger_pad', wId: 74 },
+                        { t: 'skin', id: 'fries_icicle', wId: 77 },
+                        { t: 'skin', id: 'cola_heal', wId: 31 }
+                    ]
+                });
+            }
+        }
+
+        const _burgerArtCache = {};
+        const _origDrawWeaponArtBurger = window.drawWeaponArt;
+        window.drawWeaponArt = function(renderCtx, wId, isShowcase = false, skin = null, isGold = false, entity = null) {
+            const isBurgerSkin =
+                (wId === 74 && skin === 'burger_pad') ||
+                (wId === 77 && skin === 'fries_icicle') ||
+                (wId === 31 && skin === 'cola_heal');
+
+            if (!isBurgerSkin) {
+                return _origDrawWeaponArtBurger.apply(this, arguments);
+            }
+
+            const isDynamic = (isGold === 'dark_matter' || isGold === 'time_secret' || isGold === 'admin');
+            const key = `${wId}_${skin}_${isShowcase}_${isGold}`;
+            const sz = isShowcase ? 600 : 100;
+            const offset = isShowcase ? 300 : 50;
+
+            let cvs = !isDynamic ? _burgerArtCache[key] : null;
+            if (!cvs) {
+                cvs = document.createElement('canvas');
+                cvs.width = sz; cvs.height = sz;
+                const tCtx = cvs.getContext('2d');
+                tCtx.translate(sz / 2, sz / 2);
+                if (isShowcase) tCtx.scale(5.5, 5.5);
+
+                if (wId === 74 && skin === 'burger_pad') {
+                    tCtx.fillStyle = '#d98a36';
+                    tCtx.beginPath(); tCtx.roundRect(-13, 3.5, 26, 5, [1.5, 1.5, 4, 4]); tCtx.fill();
+                    tCtx.fillStyle = '#5d2e1c';
+                    tCtx.beginPath(); tCtx.roundRect(-14.5, -1, 29, 5, 2); tCtx.fill();
+                    tCtx.fillStyle = '#f1c40f';
+                    tCtx.fillRect(-13.5, -2.5, 27, 2);
+                    tCtx.beginPath(); tCtx.moveTo(-8, -0.8); tCtx.lineTo(-4, 3); tCtx.lineTo(0, -0.8); tCtx.fill();
+                    tCtx.beginPath(); tCtx.moveTo(4, -0.8); tCtx.lineTo(8, 3.2); tCtx.lineTo(12, -0.8); tCtx.fill();
+                    tCtx.fillStyle = '#2ecc71';
+                    for (let lx = -12; lx <= 12; lx += 5) { tCtx.beginPath(); tCtx.arc(lx, -3, 2.8, 0, Math.PI * 2); tCtx.fill(); }
+                    tCtx.fillStyle = '#e74c3c';
+                    tCtx.fillRect(-11.5, -5.2, 23, 2.2);
+                    tCtx.fillStyle = '#e59a3c';
+                    tCtx.beginPath(); tCtx.arc(0, -4.5, 13, Math.PI, 0); tCtx.closePath(); tCtx.fill();
+                    tCtx.fillStyle = '#fff8dc';
+                    [[-6, -9.5], [-1, -12.5], [5, -10.5], [1, -8]].forEach(([sx, sy]) => {
+                        tCtx.beginPath(); tCtx.ellipse(sx, sy, 1.4, 0.7, 0.25, 0, Math.PI * 2); tCtx.fill();
+                    });
+                } else if (wId === 77 && skin === 'fries_icicle') {
+                    tCtx.fillStyle = '#2c3e50'; tCtx.fillRect(-8, 4.5, 6.5, 11);
+                    tCtx.fillStyle = '#1a252f'; tCtx.fillRect(-2, 4.5, 4, 4.5);
+                    const sticks = [
+                        [6, -8.5, 16, 2.8], [8, -5.2, 19, 2.8], [7, -2.0, 21, 3.0],
+                        [9, 1.4, 18.5, 2.8], [6, 4.5, 15, 2.7]
+                    ];
+                    sticks.forEach(([fx, fy, fw, fh], idx) => {
+                        tCtx.fillStyle = idx % 2 === 0 ? '#f39c12' : '#d35400';
+                        tCtx.fillRect(fx, fy, fw, fh);
+                        tCtx.fillStyle = '#ffdf22';
+                        tCtx.fillRect(fx + 0.5, fy + 0.4, fw - 1.2, fh - 1.0);
+                    });
+                    tCtx.fillStyle = '#c0392b';
+                    tCtx.beginPath();
+                    tCtx.moveTo(-14, -7.5); tCtx.lineTo(11, -10); tCtx.quadraticCurveTo(6.5, 0, 11, 10);
+                    tCtx.lineTo(-14, 7.5); tCtx.closePath(); tCtx.fill();
+                    tCtx.fillStyle = '#e74c3c';
+                    tCtx.beginPath();
+                    tCtx.moveTo(-12.5, -6); tCtx.lineTo(8.5, -8); tCtx.quadraticCurveTo(4.5, 0, 8.5, 8);
+                    tCtx.lineTo(-12.5, 6); tCtx.closePath(); tCtx.fill();
+                    tCtx.strokeStyle = '#ffdf22'; tCtx.lineWidth = 2; tCtx.lineCap = 'round';
+                    tCtx.beginPath();
+                    tCtx.moveTo(-8, -3.5); tCtx.quadraticCurveTo(-2, -6, 1, 0);
+                    tCtx.quadraticCurveTo(-2, 6, -8, 3.5);
+                    tCtx.stroke();
+                } else if (wId === 31 && skin === 'cola_heal') {
+                    tCtx.beginPath();
+                    tCtx.moveTo(-8, -7); tCtx.lineTo(8, -7); tCtx.lineTo(5.8, 12); tCtx.lineTo(-5.8, 12); tCtx.closePath();
+                    tCtx.fillStyle = '#d9ecf8'; tCtx.fill();
+                    tCtx.save();
+                    tCtx.clip();
+                    tCtx.fillStyle = '#3b1507'; tCtx.fillRect(-9, -4.5, 18, 17);
+                    tCtx.fillStyle = '#e74c3c'; tCtx.fillRect(-9, -0.5, 18, 5.5);
+                    tCtx.fillStyle = '#ffffff'; tCtx.fillRect(-9, 1.6, 18, 1.3);
+                    tCtx.fillStyle = 'rgba(245,215,175,0.85)'; tCtx.fillRect(-9, -5.5, 18, 1.8);
+                    tCtx.restore();
+                    tCtx.strokeStyle = '#ffffff'; tCtx.lineWidth = 1.1;
+                    tCtx.beginPath();
+                    tCtx.moveTo(-8, -7); tCtx.lineTo(8, -7); tCtx.lineTo(5.8, 12); tCtx.lineTo(-5.8, 12); tCtx.closePath();
+                    tCtx.stroke();
+                    tCtx.fillStyle = '#ecf0f1'; tCtx.fillRect(-9.5, -9.5, 19, 2.8);
+                    tCtx.strokeStyle = '#ffffff'; tCtx.lineWidth = 2.6; tCtx.lineCap = 'round'; tCtx.lineJoin = 'round';
+                    tCtx.beginPath(); tCtx.moveTo(0, -9.5); tCtx.lineTo(0, -16.5); tCtx.lineTo(6.5, -18.5); tCtx.stroke();
+                    tCtx.strokeStyle = '#e74c3c'; tCtx.lineWidth = 1.2; tCtx.setLineDash([2.2, 2.2]);
+                    tCtx.beginPath(); tCtx.moveTo(0, -9.5); tCtx.lineTo(0, -16.5); tCtx.lineTo(6.5, -18.5); tCtx.stroke();
+                    tCtx.setLineDash([]);
+                }
+
+                if (isGold) {
+                    tCtx.globalCompositeOperation = 'source-atop';
+                    tCtx.save();
+                    tCtx.setTransform(1, 0, 0, 1, 0, 0);
+                    if (isGold === 'dark_matter' && typeof window.drawDarkMatterPattern === 'function') {
+                        window.drawDarkMatterPattern(tCtx, 0, 0, sz, sz);
+                    } else if (isGold === 'time_secret' && typeof window.drawTimeWrapPattern === 'function') {
+                        window.drawTimeWrapPattern(tCtx, 0, 0, sz, sz);
+                    } else if (isGold === 'red_dia') {
+                        let g = tCtx.createLinearGradient(0, 0, sz, sz);
+                        g.addColorStop(0, 'rgba(255,100,100,0.9)'); g.addColorStop(0.5, 'rgba(255,0,0,0.8)'); g.addColorStop(1, 'rgba(139,0,0,0.9)');
+                        tCtx.fillStyle = g; tCtx.fillRect(0, 0, sz, sz);
+                    } else if (isGold === 'dia') {
+                        let g = tCtx.createLinearGradient(0, 0, sz, sz);
+                        g.addColorStop(0, 'rgba(255,255,255,0.9)'); g.addColorStop(0.4, 'rgba(224,247,250,0.8)'); g.addColorStop(1, 'rgba(0,255,255,0.8)');
+                        tCtx.fillStyle = g; tCtx.fillRect(0, 0, sz, sz);
+                    } else if (isGold === 'rank') {
+                        tCtx.fillStyle = 'rgba(155,89,182,0.85)'; tCtx.fillRect(0, 0, sz, sz);
+                    } else if (isGold === 'ice') {
+                        tCtx.fillStyle = 'rgba(0,200,255,0.5)'; tCtx.fillRect(0, 0, sz, sz);
+                    } else if (isGold === 'admin') {
+                        tCtx.fillStyle = 'rgba(15,20,15,0.95)'; tCtx.fillRect(0, 0, sz, sz);
+                        tCtx.fillStyle = '#2ecc71'; tCtx.font = 'bold 12px monospace';
+                        for (let y = 0; y < sz; y += 12) {
+                            let s = ''; for (let x = 0; x < sz / 7; x++) s += Math.random() > 0.5 ? '0' : '1';
+                            tCtx.fillText(s, 0, y);
+                        }
+                    } else if (isGold === 'zombie') {
+                        tCtx.fillStyle = 'rgba(15,5,5,0.95)'; tCtx.fillRect(0, 0, sz, sz);
+                    } else if (isGold === 'gift_wrap') {
+                        tCtx.fillStyle = '#c0392b'; tCtx.fillRect(0, 0, sz, sz);
+                        tCtx.fillStyle = '#ffea00';
+                        let rw = Math.max(4, Math.round(sz * 0.04));
+                        tCtx.fillRect(0, sz / 2 - rw / 2, sz, rw); tCtx.fillRect(sz / 2 - rw / 2, 0, rw, sz);
+                    } else if (isGold === 'gold' || isGold === true) {
+                        tCtx.fillStyle = 'rgba(241,196,15,0.7)'; tCtx.fillRect(0, 0, sz, sz);
+                    } else if (isGold === 'hyper') {
+                        tCtx.translate(sz / 2, sz / 2); tCtx.rotate(-Math.PI / 4);
+                        const hc = ['#8e44ad', '#ff6bcb', '#4ce8ff', '#111116'];
+                        let sw = Math.max(4, Math.round(sz / 22)), sp = Math.ceil(sz * 1.1);
+                        for (let sx = -sp, idx = 0; sx <= sp; sx += sw, idx++) { tCtx.fillStyle = hc[idx % 4]; tCtx.fillRect(sx, -sp, sw + 0.6, sp * 2); }
+                    }
+                    tCtx.restore();
+                    tCtx.globalCompositeOperation = 'source-over';
+                }
+
+                if (!isDynamic) _burgerArtCache[key] = cvs;
+            }
+
+            renderCtx.save();
+            renderCtx.drawImage(cvs, -offset, -offset);
+            renderCtx.restore();
+        };
+
+        if (typeof window.buyBundle === 'function') {
+            const _origBuyBundleBurger = window.buyBundle;
+            window.buyBundle = function(bundleId, cost) {
+                if (bundleId !== 'bundle_burger_set') {
+                    return _origBuyBundleBurger.apply(this, arguments);
+                }
+                if (hourglasses < cost) return window.showToast('모래시계가 부족합니다!', '#e74c3c');
+                window.cConfirm(`🍔 <b style="color:#f1c40f;">햄버거 세트 번들</b>을 진짜 구매하시겠습니까?<br><span style="color:#3498db; font-size:0.95rem;">(⚡ 영웅 스킨 3종 + 보너스 3 💎 지급!)</span>`, () => {
+                    hourglasses -= cost;
+                    diamonds += 3;
+                    localStorage.setItem('ren_bundle_burger_set', 'true');
+                    if (typeof window.unlockMedal === 'function') window.unlockMedal('startup');
+                    ['burger_pad', 'fries_icicle', 'cola_heal'].forEach(s => {
+                        if (!ownedSkins.includes(s)) ownedSkins.push(s);
+                    });
+                    localStorage.setItem('ren_hourglass', hourglasses);
+                    localStorage.setItem('ren_diamonds', diamonds);
+                    if (typeof window.protectAndSaveOwnedSkins === 'function') window.protectAndSaveOwnedSkins();
+                    else localStorage.setItem('ren_owned_skins', JSON.stringify(ownedSkins));
+                    if (typeof window.markLocalProgressChanged === 'function') window.markLocalProgressChanged(true);
+                    window.showToast('🍔 햄버거 세트 번들 획득! (⚡ 영웅 스킨 3종 + 3 💎 지급!)', '#3498db', 3500);
+                    window.updateMenuUI();
+                }, () => {
+                    if (cost === 0) {
+                        bundleTickets += 10;
+                        localStorage.setItem('ren_bundle_tickets', bundleTickets);
+                        window.updateMenuUI();
+                    }
+                });
+            };
+        }
+
+        if (typeof window.updateMenuUI === 'function') window.updateMenuUI();
     })();
 </script>
 </body>
